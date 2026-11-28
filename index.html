@@ -1502,29 +1502,54 @@
   .case-cover[data-thumb-entrance="arrived"] [data-work-kind] {
     animation: case-thumb-arrival 620ms cubic-bezier(.2,.72,.28,1) var(--thumb-delay) both;
   }
+  .mobile-case .case-cover {
+    --thumb-arrival-start: 176px 48px;
+    --thumb-arrival-overshoot: -7px -5px;
+  }
   @keyframes case-thumb-arrival {
-    0% { opacity: 0; translate: 0 230px; }
-    64% { opacity: 1; translate: 0 -12px; }
+    0% { opacity: 0; translate: var(--thumb-arrival-start, 0 230px); }
+    64% { opacity: 1; translate: var(--thumb-arrival-overshoot, 0 -12px); }
     100% { opacity: 1; translate: 0 0; }
   }
   .case-cover [data-work-kind] > * { transition: translate 160ms ease-out; }
   .case-cover [data-thumb-active] > * { translate: 0 -8px; }
-  .case-cover [data-work-kind]::after {
+  .mobile-case .mobile-thumb[data-work-kind]::after {
     content: attr(data-work-kind);
     position: absolute;
     z-index: -1;
-    top: 100%;
+    bottom: 100%;
     left: 50%;
-    translate: -50% -100%;
+    translate: -50% 100%;
     opacity: 0;
     transition: translate 160ms ease-out, opacity 160ms ease-out;
     color: white;
     font: 12px Arial, sans-serif;
+    white-space: nowrap;
     pointer-events: none;
   }
-  .case-cover [data-thumb-active]::after {
-    translate: -50% 0;
+  .mobile-case .mobile-thumb[data-thumb-active]::after {
+    translate: -50% -12px;
     opacity: 1;
+  }
+  .case:not(.mobile-case) :is(.case-cover-plane, .case-caption-layer)::after {
+    content: attr(data-preview-kind);
+    position: absolute;
+    z-index: 21;
+    left: 15.5%;
+    top: 46%;
+    translate: -50% -50%;
+    visibility: hidden;
+    color: white;
+    font: 14px Arial, sans-serif;
+    pointer-events: none;
+  }
+  .case:not(.mobile-case) .case-cover[data-preview-open] :is(.case-cover-plane, .case-caption-layer)::after { visibility: visible; }
+  .case:not(.mobile-case) .case-caption-layer::after {
+    left: var(--case-caption-left);
+    top: var(--case-caption-top);
+    translate: none;
+    text-align: left;
+    font-size: var(--case-caption-size);
   }
   @keyframes case-vinyl-spin { to { rotate: 1turn; } }
   .case-cover .case-hover-art.case-hover-vinyl {
@@ -1708,7 +1733,7 @@
   .mobile-thumb-scroll {
     touch-action: pan-x;
     position: absolute;
-    top: 555px;
+    top: calc(var(--mobile-thumb-top, 555px) - 10px);
     bottom: 0;
     inset-inline: 0;
     overflow-x: auto;
@@ -1720,9 +1745,10 @@
   .mobile-thumb-scroll::-webkit-scrollbar { display: none; }
   .mobile-thumb-row {
     position: relative;
+    top: 10px;
     left: 50%;
     width: calc(var(--mobile-thumb-span, 940px) + 50%);
-    height: 100%;
+    height: calc(100% - 10px);
   }
   .mobile-thumb-row::before {
     content: "";
@@ -1758,10 +1784,8 @@
   .mobile-case .case-hover-preview { clip-path: inset(0 0 17%); }
   .mobile-case .case-hover-art { inset: 20% 10% auto; width: 80%; height: 60%; }
 
-  [data-case="euphoria"]:not(.mobile-case) [data-cover-thumbnail] { margin-top: 40px; }
-  .mobile-case[data-case="euphoria"] .mobile-thumb-scroll { top: 567px; }
+  .mobile-case[data-case="euphoria"] { --mobile-thumb-top: 567px; }
   .mobile-case[data-case="euphoria"] .case-cover-plane::after { top: 593px; }
-  .mobile-case[data-case="euphoria"] .mobile-thumb[data-work-kind]::after { top: calc(100% - 8px); }
   [data-case="euphoria"] .case-hover-preview { clip-path: inset(0 0 19%); }
   [data-case="euphoria"] .case-cover .case-hover-art {
     inset: 6% 15% auto;
@@ -1935,9 +1959,8 @@
 </script>
 
 <script type="module">
-import { CASE_COVERS } from './design/case-covers/cases.js?v=euphoria-football';
-import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=euphoria-football';
-import { revealPoster } from './design/case-covers/poster-reveal.js?v=recycled';
+import { CASE_COVERS } from './design/case-covers/cases.js?v=capitalized-labels';
+import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=capitalized-labels';
 import { preparePreviewVideos } from './design/case-covers/video-preview.js?v=cold-start';
 import { loadPortfolioMedia } from './design/case-covers/preload.js?v=cold-start';
 
@@ -1987,6 +2010,7 @@ function mountCaseCovers(root, tapOnly = false) {
   }, { threshold: entranceThreshold });
   for (const cover of covers) {
     const plane = cover.querySelector('.case-cover-plane');
+    const captionHost = cover.querySelector('.case-caption-layer') || plane;
     const overlay = document.createElement('div');
     overlay.className = 'case-hover-preview';
     overlay.hidden = true;
@@ -2002,10 +2026,10 @@ function mountCaseCovers(root, tapOnly = false) {
     });
     const showVideo = preparePreviewVideos(plane, false);
     let active = null;
-    let stopReveal = () => {};
+    let stopVideo = null;
     const hide = () => {
-      stopReveal();
-      stopReveal = () => {};
+      stopVideo?.();
+      stopVideo = null;
       if (tapOnly) active?.setAttribute('aria-pressed', 'false');
       tileFor(active)?.removeAttribute('data-thumb-active');
       active = null;
@@ -2015,15 +2039,17 @@ function mountCaseCovers(root, tapOnly = false) {
       overlay.replaceChildren();
     };
     const show = thumb => {
-      stopReveal();
-      stopReveal = () => {};
+      stopVideo?.();
+      stopVideo = null;
       if (tapOnly) {
         active?.setAttribute('aria-pressed', 'false');
         thumb.setAttribute('aria-pressed', 'true');
       }
       tileFor(active)?.removeAttribute('data-thumb-active');
       active = thumb;
-      tileFor(active)?.setAttribute('data-thumb-active', '');
+      const tile = tileFor(thumb);
+      tile?.setAttribute('data-thumb-active', '');
+      if (!tapOnly) captionHost.dataset.previewKind = tile?.dataset.workKind ?? '';
       root.dataset.previewHover = '';
       cover.dataset.previewOpen = '';
       if (thumb.hasAttribute('data-preview-group')) {
@@ -2050,20 +2076,17 @@ function mountCaseCovers(root, tapOnly = false) {
         }
         overlay.replaceChildren(composite);
       } else if (thumb.dataset.previewVideo) {
-        stopReveal = showVideo(thumb, overlay, 'case-hover-art');
+        stopVideo = showVideo(thumb, overlay, 'case-hover-art');
       } else {
         const art = new Image();
         art.alt = '';
         art.className = 'case-hover-art';
         const fullSize = new URL(thumb.dataset.preview, document.baseURI).href;
-        const isPoster = thumb.hasAttribute('data-poster-reveal');
         const thumbnail = thumb instanceof HTMLImageElement ? thumb : thumb.querySelector('img');
         if (thumbnail?.classList.contains('case-vinyl')) art.classList.add('case-hover-vinyl');
         art.src = thumbnail?.currentSrc || thumbnail?.src || fullSize;
         overlay.replaceChildren(art);
-        if (isPoster) {
-          stopReveal = revealPoster(art, fullSize);
-        } else if (art.src !== fullSize) {
+        if (art.src !== fullSize) {
           const highRes = new Image();
           highRes.src = fullSize;
           highRes.decode().then(() => {
@@ -2436,18 +2459,21 @@ function mountEscalator(root, settings, mobile = false) {
 
   function placeLead() {
     const zoom = Number(settings.scale) || 1;
-    const target = viewport.clientHeight * settings.introStairsY / 100;
+    const target = viewport.clientHeight * settings.introStairsY / 100 + (mobile ? 2 * unit : 0);
     const savedY = y;
     y = 0;
     track.style.transform = 'translate3d(0, 0, 0)';
     let pad = target;
     track.style.paddingTop = pad + 'px';
     const riser = originals[0] && originals[0].querySelector('.step-riser');
+    const tread = mobile && originals[0]?.querySelector('.step-tread');
     if (riser) {
       placeStage();
       for (let i = 0; i < 6; i++) {
         articulate();
-        const visual = riser.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+        const riserTop = riser.getBoundingClientRect().top;
+        const leadingEdge = tread ? Math.min(riserTop, tread.getBoundingClientRect().top) : riserTop;
+        const visual = leadingEdge - viewport.getBoundingClientRect().top;
         const error = target - visual;
         if (Math.abs(error) < 1.5 * unit) break;
         pad = Math.max(0, pad + error / zoom);
@@ -2842,7 +2868,7 @@ function updateLayout() {
 mobileLayout.addEventListener('change', updateLayout);
 addEventListener('portfolio-revealed', () => {
   paint(parseRoute());
-  import('./design/assets/header-apple.js?v=repeat-roll').then(({ mountHeaderApple }) => {
+  import('./design/assets/header-apple.js?v=interrupt-roll').then(({ mountHeaderApple }) => {
     mountHeaderApple(() => introScrollProgress);
   }).catch(error => console.warn('The header apple could not start.', error));
 }, { once: true });
@@ -2858,7 +2884,7 @@ const [THREE, {GLTFLoader}, {RoomEnvironment}, BufferGeometryUtils, {cloneMateri
   import('three/addons/loaders/GLTFLoader.js'),
   import('three/addons/environments/RoomEnvironment.js'),
   import('three/addons/utils/BufferGeometryUtils.js'),
-  import('./design/assets/header-apple.js?v=repeat-roll'),
+  import('./design/assets/header-apple.js?v=interrupt-roll'),
 ]);
 const DESIGN_MID = 400;
 const APPLE_CX = 609;

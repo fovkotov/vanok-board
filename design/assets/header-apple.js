@@ -123,8 +123,8 @@ export function mountHeaderApple(getIntroScrollProgress) {
     distance: 6.5422,
     intensity: 4.45,
     ambient: 0.72,
-    shadowDark: 0.09,
-    shadowRadius: 11,
+    shadowDark: 0.15,
+    shadowRadius: 2,
   };
   const TURN_Y = -11;
   const TURN_SCALE = 1.248;
@@ -209,6 +209,8 @@ export function mountHeaderApple(getIntroScrollProgress) {
   const gazeYaw = new THREE.Quaternion();
   const rollQuat = new THREE.Quaternion();
   const rollAxis = new THREE.Vector3();
+  const restartOrientation = new THREE.Quaternion();
+  const restartOffset = new THREE.Quaternion();
   const axisX = new THREE.Vector3(1, 0, 0);
   const axisUp = new THREE.Vector3(0, 0, -1);
   const GAZE = 8 * Math.PI / 180;
@@ -225,7 +227,7 @@ export function mountHeaderApple(getIntroScrollProgress) {
   const APPLE_ROLL_STEPS = 480;
   let appleEnter = null;
   let appleRoll = null;
-  let repeatRoll = false;
+  let nextRollSide = 1;
 
   function cubicBezierEase(x1, y1, x2, y2) {
     const calc = (t, a1, a2) => t * (3 * (1 - t) * ((1 - t) * a1 + t * a2) + t * t);
@@ -286,9 +288,14 @@ export function mountHeaderApple(getIntroScrollProgress) {
     }
     return appleScreenRadius() * TURN_SCALE;
   }
-  function appleRollSpec() {
+  function appleRollSpec(side) {
     const h = Math.max(innerHeight, 1);
-    return { radius: h * 0.21, theta0: -160 * Math.PI / 180, dir: -1 };
+    const angle = (-160 + (Math.random() - .5) * 24) * Math.PI / 180;
+    return {
+      radius: h * (.18 + Math.random() * .06),
+      theta0: side > 0 ? angle : -Math.PI - angle,
+      dir: -side,
+    };
   }
   function appleRollEaseInverse(u) {
     if (u <= 0) return 0;
@@ -347,15 +354,13 @@ export function mountHeaderApple(getIntroScrollProgress) {
     const ease = clock.easeAt[lo - 1] + (clock.easeAt[lo] - clock.easeAt[lo - 1]) * f;
     return easeSlow(Math.min(1, Math.max(0, ease)));
   }
-  function appleRollSample() {
-    if (!appleRoll) return null;
-    const elapsed = performance.now() - appleRoll.start;
+  function sampleRollMotion(elapsed) {
     if (appleRoll.sample) {
       const progress = elapsed / appleRoll.clock.duration;
       return progress < 1 ? appleRoll.sample(easeMobileRoll(Math.max(0, progress))) : null;
     }
     const u = appleRollParam(appleRoll.clock, elapsed);
-    if (!(u > 0) || u >= 1) return null;
+    if (u >= 1) return null;
     const spec = appleRoll.spec;
     const theta = spec.theta0 + spec.dir * Math.PI * 2 * u;
     const turns = Math.max(1, Math.round(spec.radius / appleScreenRadius()));
@@ -367,15 +372,38 @@ export function mountHeaderApple(getIntroScrollProgress) {
       angle: Math.PI * 2 * turns * u,
     };
   }
-  function startAppleRoll() {
-    const spec = appleRollSpec();
+  function rollOrientation(roll, target) {
+    if (roll.orientation) return target.copy(roll.orientation);
+    const length = Math.hypot(roll.tx, roll.ty) || 1;
+    rollAxis.set(roll.ty / length, 0, -roll.tx / length);
+    return target.setFromAxisAngle(rollAxis, roll.angle);
+  }
+  function appleRollSample() {
+    if (!appleRoll) return null;
+    const elapsed = performance.now() - appleRoll.start;
+    const roll = sampleRollMotion(elapsed);
+    const from = appleRoll.from;
+    if (!roll || !from) return roll;
+
+    // Start with the current pose and fade its offset out as the new loop closes.
+    const t = Math.min(1, Math.max(0, elapsed / appleRoll.clock.duration));
+    const weight = 1 - t * t * (3 - 2 * t);
+    const orientation = rollOrientation(roll, restartOrientation);
+    orientation.premultiply(restartOffset.identity().slerp(from.orientation, weight));
+    return { dx: roll.dx + from.dx * weight, dy: roll.dy + from.dy * weight, orientation };
+  }
+  function startAppleRoll(side) {
+    const spec = appleRollSpec(side);
     appleRoll = { start: performance.now(), spec, clock: appleRollClock(spec) };
   }
-  function startMobileRoll() {
-    const unit = mobileUnit();
-    const point = (x, y) => new THREE.Vector2(x * unit, y * unit);
+  function startMobileRoll(side) {
+    const margin = appleRollMargin();
+    const edge = side > 0 ? innerWidth - pose.xPx : pose.xPx;
+    const width = (edge + margin * 1.2) * (.95 + Math.random() * .18);
+    const verticalScale = mobileUnit() * (.9 + Math.random() * .2);
+    const point = (x, y) => new THREE.Vector2(side * x * width / 294, y * verticalScale);
     const path = new THREE.CurvePath();
-    // Roll out of view to the right, loop above the resting spot, then descend.
+    // Loop above the resting spot and descend from the same side of the screen.
     path.add(new THREE.CubicBezierCurve(point(0, 0), point(76, 58), point(179, 98), point(254, 31)));
     path.add(new THREE.CubicBezierCurve(point(254, 31), point(298, -8), point(294, -70), point(294, -106)));
     path.add(new THREE.CubicBezierCurve(point(294, -106), point(294, -175), point(185, -216), point(91, -215)));
@@ -383,7 +411,6 @@ export function mountHeaderApple(getIntroScrollProgress) {
 
     const steps = 96;
     const radius = appleScreenRadius();
-    const offscreenX = innerWidth + appleRollMargin() - pose.xPx;
     const times = [0];
     const orientations = [new THREE.Quaternion()];
     const orientation = new THREE.Quaternion();
@@ -399,7 +426,8 @@ export function mountHeaderApple(getIntroScrollProgress) {
         orientation.premultiply(rollQuat).normalize();
       }
       // Spend less of the loop completely out of view.
-      const visible = (next.x + previous.x) / 2 <= offscreenX;
+      const x = pose.xPx + (next.x + previous.x) / 2;
+      const visible = x >= -margin && x <= innerWidth + margin;
       times.push(times[i - 1] + (visible ? 1 : .38));
       orientations.push(orientation.clone());
       previous = next;
@@ -425,13 +453,17 @@ export function mountHeaderApple(getIntroScrollProgress) {
   }
   function requestAppleRoll() {
     if (reduced) return;
-    if (appleRolling()) {
-      repeatRoll = true;
-      return;
-    }
-    repeatRoll = false;
-    if (isMobile()) startMobileRoll();
-    else startAppleRoll();
+    const current = appleRollSample();
+    const from = current && {
+      dx: current.dx,
+      dy: current.dy,
+      orientation: rollOrientation(current, new THREE.Quaternion()),
+    };
+    const side = nextRollSide;
+    nextRollSide *= -1;
+    if (isMobile()) startMobileRoll(side);
+    else startAppleRoll(side);
+    appleRoll.from = from;
   }
   function clampDrag(angle) {
     return Math.max(-DRAG_LIMIT, Math.min(DRAG_LIMIT, angle));
@@ -469,14 +501,7 @@ export function mountHeaderApple(getIntroScrollProgress) {
     const scrollDistance = getIntroScrollProgress() * (innerHeight * .5 + 7 * restingPosition().unit);
     rollQuat.setFromAxisAngle(axisX, -scrollDistance / radius);
     gazeBase.premultiply(rollQuat);
-    if (roll?.orientation) {
-      gazeBase.premultiply(roll.orientation);
-    } else if (roll) {
-      const len = Math.hypot(roll.tx, roll.ty) || 1;
-      rollAxis.set(roll.ty / len, 0, -roll.tx / len);
-      rollQuat.setFromAxisAngle(rollAxis, roll.angle);
-      gazeBase.premultiply(rollQuat);
-    }
+    if (roll) gazeBase.premultiply(rollOrientation(roll, rollQuat));
     gazePitch.setFromAxisAngle(axisX, gaze.sy * GAZE + drag.pitch);
     gazeYaw.setFromAxisAngle(axisUp, gaze.sx * GAZE + drag.yaw);
     gazeYaw.multiply(gazePitch);
@@ -621,7 +646,6 @@ export function mountHeaderApple(getIntroScrollProgress) {
   addEventListener('resize', () => {
     if (isMobile()) {
       appleRoll = null;
-      repeatRoll = false;
       drag.active = false;
       drag.yaw = drag.pitch = 0;
       onPointerLeave();
@@ -659,7 +683,6 @@ export function mountHeaderApple(getIntroScrollProgress) {
     const introChanged = progress !== lastIntroProgress;
     lastIntroProgress = progress;
     if (progress > 1.5 && !introChanged) return;
-    if (repeatRoll && !appleRolling()) requestAppleRoll();
     const landed = wasFlying && !flying;
     wasFlying = flying;
     if (introChanged || !appleModel || flying || landed || appleRolling() || drag.active || Math.abs(drag.yaw) > 0.0004 || Math.abs(drag.pitch) > 0.0004 || Math.abs(gaze.x - gaze.sx) > 0.002 || Math.abs(gaze.y - gaze.sy) > 0.002) {
