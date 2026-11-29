@@ -78,7 +78,7 @@ export const CASE_COVERS = [
         <div data-node-id="936:1941" data-cover-thumbnail data-work-kind="Merch" style="position:relative;flex:none;width:46.088px;height:61.45px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/wild-east/78e4d.webp" data-src="design/case-covers/current/wild-east/78e4d.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
-        <div data-node-id="936:1942" data-cover-thumbnail data-work-kind="Merc" style="position:relative;flex:none;width:65.435px;height:65.435px">
+        <div data-node-id="936:1942" data-cover-thumbnail data-work-kind="Merch" style="position:relative;flex:none;width:65.435px;height:65.435px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/wild-east/merch-shirt.webp" data-src="design/case-covers/current/wild-east/merch-shirt.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
       </div>

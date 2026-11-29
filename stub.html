@@ -1761,6 +1761,25 @@ if (embedParams.get('embed') === 'stamps') {
     document.documentElement.classList.add('signoff-stamps');
     document.documentElement.dataset.signLayout = embedParams.get('layout') === 'mobile' ? 'mobile' : 'desktop';
   }
+  if (document.documentElement.matches('.signoff-stamps[data-sign-layout="mobile"]') && parent !== window) {
+    const touchPoints = touches => Array.from(touches, touch => ({
+      identifier: touch.identifier,
+      clientX: touch.screenX,
+      clientY: touch.screenY,
+    }));
+    const relayTouch = event => {
+      if (event.target.closest?.('a, button, input, textarea, select, label, .sig-modal, .stamp-panel')) return;
+      parent.postMessage({
+        type: 'vanok-signoff-touch',
+        phase: event.type,
+        touches: touchPoints(event.touches),
+        changedTouches: touchPoints(event.changedTouches),
+      }, location.origin);
+    };
+    for (const phase of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+      addEventListener(phase, relayTouch, { passive: true });
+    }
+  }
   addEventListener('wheel', e => {
     e.preventDefault();
     parent.postMessage({type:'vanok-scroll', delta:e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1)}, location.origin);
@@ -4270,6 +4289,9 @@ function mountSignStamp(host) {
     return !!(under && under.closest && under.closest(stampBlock));
   }
 
+  const tapOnlySignoff = document.documentElement.matches('.signoff-stamps[data-sign-layout="mobile"]');
+  const tapDistance = 10;
+  const tapDuration = 500;
   const trail = { on: false, id: -1, x: 0, y: 0, lastX: 0, lastY: 0, lastAt: 0, placed: 0 };
 
   function dropAt(x, y) {
@@ -4299,16 +4321,20 @@ function mountSignStamp(host) {
     trail.y = trail.lastY = p.y;
     trail.lastAt = performance.now();
     trail.placed = 0;
-    armStampPress(e);
+    if (!tapOnlySignoff) armStampPress(e);
   }
 
   function onTrailMove(e) {
     if (!trail.on) return;
     if (e.pointerId != null && trail.id !== -1 && e.pointerId !== trail.id) return;
+    const p = eventPoint(e);
+    if (tapOnlySignoff) {
+      if (Math.hypot(p.x - trail.x, p.y - trail.y) > tapDistance) trail.on = false;
+      return;
+    }
     if (e.cancelable) e.preventDefault();
     clearPageSelection();
     if (e.pointerType === 'mouse' && (e.buttons & 1) === 0) return;
-    const p = eventPoint(e);
     if (pointBlocked(p.x, p.y, e)) return;
     const now = performance.now();
     if (!trail.placed) {
@@ -4351,6 +4377,10 @@ function mountSignStamp(host) {
       return;
     }
     const p = eventPoint(e);
+    if (tapOnlySignoff && (
+      !mine || e.type.endsWith('cancel') || performance.now() - lastAt > tapDuration
+      || Math.hypot(p.x - trail.x, p.y - trail.y) > tapDistance
+    )) return;
     if (pointBlocked(p.x, p.y, e) || stampBlocked(e)) return;
     stampGesture = Date.now();
     if (placed > 0) {
@@ -4362,6 +4392,7 @@ function mountSignStamp(host) {
   }
 
   function onClick(e) {
+    if (tapOnlySignoff) return;
     if (introGesture || !(performance.now() >= (window.__vanokStampsAt || Infinity))) {
       introGesture = false;
       return;
@@ -4403,7 +4434,7 @@ function mountSignStamp(host) {
   // Safari does not fire selectstart, and cancelling pointerdown does not
   // stop the compatibility mousedown/mousemove that paints the highlight.
   function onStampMouseDown(e) {
-    if (!alive || (e.button != null && e.button !== 0)) return;
+    if (tapOnlySignoff || !alive || (e.button != null && e.button !== 0)) return;
     if (stampEditTarget(e.target) || stampBlocked(e)) return;
     const p = eventPoint(e);
     if (!appleUnder(e) && pointBlocked(p.x, p.y, e)) return;
