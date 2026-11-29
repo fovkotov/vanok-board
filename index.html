@@ -1512,25 +1512,7 @@
     100% { opacity: 1; translate: 0 0; }
   }
   .case-cover [data-work-kind] > * { transition: translate 160ms ease-out; }
-  .case-cover [data-thumb-active] > * { translate: 0 -8px; }
-  .mobile-case .mobile-thumb[data-work-kind]::after {
-    content: attr(data-work-kind);
-    position: absolute;
-    z-index: -1;
-    bottom: 100%;
-    left: 50%;
-    translate: -50% 100%;
-    opacity: 0;
-    transition: translate 160ms ease-out, opacity 160ms ease-out;
-    color: white;
-    font: 12px Arial, sans-serif;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-  .mobile-case .mobile-thumb[data-thumb-active]::after {
-    translate: -50% -12px;
-    opacity: 1;
-  }
+  .case:not(.mobile-case) .case-cover [data-thumb-active] > * { translate: 0 -8px; }
   .case:not(.mobile-case) :is(.case-cover-plane, .case-caption-layer)::after {
     content: attr(data-preview-kind);
     position: absolute;
@@ -1560,13 +1542,12 @@
     translate: -50% -50%;
     animation: case-vinyl-spin 7s linear infinite;
   }
-  .mobile-case .case-cover .case-hover-art.case-hover-vinyl { inset: 50% auto auto 50%; width: 80%; }
   @media (prefers-reduced-motion: reduce) {
     .case-cover[data-thumb-entrance] [data-work-kind], .case-cover .case-hover-art.case-hover-vinyl {
       opacity: 1;
       animation: none;
     }
-    .case-cover [data-work-kind] > *, .case-cover [data-work-kind]::after { transition: none; }
+    .case-cover [data-work-kind] > * { transition: none; }
   }
   .case-cover [data-preview] { pointer-events: auto !important; cursor: zoom-in; }
   .case-hover-preview[hidden], .case-hover-art[hidden] { display: none !important; }
@@ -1732,80 +1713,81 @@
     font: 12px Arial, sans-serif;
   }
   .mobile-thumb-scroll {
+    z-index: 21;
     touch-action: pan-x;
     position: absolute;
-    top: calc(var(--mobile-thumb-top, 555px) - 10px);
+    top: var(--mobile-thumb-top, 555px);
     bottom: 0;
     inset-inline: 0;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
     overscroll-behavior-x: none;
-    scroll-snap-type: x proximity;
   }
   .mobile-thumb-scroll::-webkit-scrollbar { display: none; }
   .mobile-thumb-row {
     position: relative;
-    top: 10px;
-    left: 50%;
-    width: calc(var(--mobile-thumb-span, 940px) + 50%);
-    height: calc(100% - 10px);
-  }
-  .mobile-thumb-row::before {
-    content: "";
-    position: absolute;
-    left: -.5px;
-    width: 1px;
+    width: var(--mobile-thumb-span, 100%);
     height: 100%;
-    scroll-snap-align: center;
-    pointer-events: none;
   }
   .mobile-thumb {
     position: absolute;
+    top: 52px;
+    transform: translateY(-50%);
     margin: 0;
     padding: 0;
     border: 0;
     background: transparent;
     cursor: pointer;
-    scroll-snap-align: center;
   }
   .mobile-thumb:focus-visible { outline: 1px solid white; outline-offset: 3px; }
+  .mobile-case .case-cover-plane::before,
   .mobile-case .case-cover-plane::after {
     content: "";
     position: absolute;
-    z-index: 21;
-    top: 581px;
-    bottom: 0;
+    z-index: 22;
+    top: calc(var(--mobile-thumb-top, 555px) + 52px);
     left: 50%;
-    width: 1px;
+    translate: -50% 0;
     background: white;
-    box-shadow: 0 0 1px #0008;
     pointer-events: none;
   }
-  .mobile-case .case-hover-preview { clip-path: inset(0 0 17%); }
-  .mobile-case .case-hover-art { inset: 20% 10% auto; width: 80%; height: 60%; }
+  .mobile-case .case-cover-plane::before { width: 1px; bottom: 0; }
+  .mobile-case .case-cover-plane::after {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    translate: -50% -50%;
+  }
+  .mobile-case .case-hover-preview { background: black; clip-path: none; }
+  .mobile-preview-media { position: absolute; inset: 0 0 auto; height: 512px; overflow: hidden; }
+  .mobile-preview-media .case-hover-art { inset: 0; width: 100%; height: 100%; }
+  .mobile-case .case-cover .mobile-preview-media .case-hover-art.case-hover-vinyl {
+    inset: 50% auto auto 50%;
+    width: 100%;
+    height: auto;
+  }
+  .mobile-case .mobile-preview-label {
+    position: absolute;
+    inset: calc(var(--mobile-thumb-top, 555px) - 16px) 0 auto;
+    translate: 0 -50%;
+    margin: 0;
+    max-width: none;
+    color: white;
+    font: 16px Arial, sans-serif;
+    text-align: center;
+  }
 
   .mobile-case[data-case="euphoria"] { --mobile-thumb-top: 567px; }
-  .mobile-case[data-case="euphoria"] .case-cover-plane::after { top: 593px; }
-  [data-case="euphoria"] .case-hover-preview { clip-path: inset(0 0 19%); }
-  [data-case="euphoria"] .case-cover .case-hover-art {
+  [data-case="euphoria"]:not(.mobile-case) .case-hover-preview { clip-path: inset(0 0 19%); }
+  [data-case="euphoria"]:not(.mobile-case) .case-cover .case-hover-art {
     inset: 6% 15% auto;
     width: 70%;
     height: 74%;
   }
-  [data-case="euphoria"] .case-cover .case-hover-art.case-hover-vinyl {
+  [data-case="euphoria"]:not(.mobile-case) .case-cover .case-hover-art.case-hover-vinyl {
     inset: 43% auto auto 50%;
     width: min(60%, 520px);
-    height: auto;
-  }
-  .mobile-case[data-case="euphoria"] .case-cover .case-hover-art {
-    inset: 7% 5% auto;
-    width: 90%;
-    height: 69%;
-  }
-  .mobile-case[data-case="euphoria"] .case-cover .case-hover-art.case-hover-vinyl {
-    inset: 42% auto auto 50%;
-    width: 87%;
     height: auto;
   }
   @media (max-width: 700px) {
@@ -1995,6 +1977,125 @@ function loadCoverImages(cover) {
   }
 }
 
+function mountMobileThumbRail(rail, thumbs, select) {
+  if (!thumbs.length) return () => {};
+  const row = rail.querySelector('.mobile-thumb-row');
+  const pitch = 82;
+  const cycle = pitch * thumbs.length;
+  const copies = [thumbs.map(thumb => thumb.cloneNode(true)), thumbs, thumbs.map(thumb => thumb.cloneNode(true))];
+  const slots = copies.flat();
+  const centers = slots.map((_, index) => (index + .5) * pitch);
+  const halfWidths = thumbs.map(thumb => parseFloat(thumb.style.width) / 2);
+  row.style.setProperty('--mobile-thumb-span', `${cycle * 3}px`);
+  slots.forEach((thumb, index) => {
+    thumb.dataset.railSlot = index;
+    thumb.style.left = `${centers[index] - halfWidths[index % thumbs.length]}px`;
+    thumb.style.removeProperty('top');
+    if (copies[1].includes(thumb)) thumb.setAttribute('aria-pressed', 'false');
+    else {
+      thumb.tabIndex = -1;
+      thumb.setAttribute('aria-hidden', 'true');
+    }
+  });
+  row.replaceChildren(...slots);
+  rail.scrollLeft = cycle + Math.floor(thumbs.length / 2) * pitch - rail.clientWidth / 2;
+
+  let drag = null;
+  let dragged = false;
+  let touching = false;
+  let settleTimer = 0;
+  let frame = 0;
+  const centeredSlot = () => {
+    const cursor = rail.scrollLeft + rail.clientWidth / 2;
+    const slot = Math.floor(cursor / pitch);
+    const index = slot % thumbs.length;
+    const hit = Math.abs(cursor - centers[slot]) <= halfWidths[index];
+    return { cursor, slot, index, hit };
+  };
+  const queueSettle = () => {
+    clearTimeout(settleTimer);
+    if (touching || drag) return;
+    settleTimer = setTimeout(() => {
+      const { cursor, slot, hit } = centeredSlot();
+      const center = hit ? centers[slot] : Math.round(cursor / pitch) * pitch;
+      rail.scrollLeft = center - rail.clientWidth / 2;
+    }, 120);
+  };
+  const onScroll = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const halfViewport = rail.clientWidth / 2;
+      const end = rail.scrollWidth - rail.clientWidth;
+      if (rail.scrollLeft < halfViewport) rail.scrollLeft += cycle;
+      else if (rail.scrollLeft > end - halfViewport) rail.scrollLeft -= cycle;
+      const { index, hit } = centeredSlot();
+      select(hit ? thumbs[index] : null);
+      queueSettle();
+    });
+  };
+
+  const touchStart = () => {
+    touching = true;
+    clearTimeout(settleTimer);
+  };
+  const touchEnd = event => {
+    touching = event.touches.length > 0;
+    queueSettle();
+  };
+  const pointerDown = event => {
+    dragged = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    clearTimeout(settleTimer);
+    drag = { id: event.pointerId, x: event.clientX };
+  };
+  const pointerMove = event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const distance = event.clientX - drag.x;
+    if (!dragged && Math.abs(distance) < 5) return;
+    if (!dragged) rail.setPointerCapture(event.pointerId);
+    dragged = true;
+    rail.scrollLeft -= distance * rail.clientWidth / rail.getBoundingClientRect().width;
+    drag.x = event.clientX;
+  };
+  const pointerEnd = event => {
+    if (drag?.id !== event.pointerId) return;
+    drag = null;
+    queueSettle();
+  };
+  const onClick = event => {
+    const thumb = event.target.closest('[data-rail-slot]');
+    if (!thumb || (dragged && event.detail !== 0)) return;
+    const slot = Number(thumb.dataset.railSlot);
+    rail.scrollLeft = centers[slot] - rail.clientWidth / 2;
+    select(thumbs[slot % thumbs.length]);
+  };
+  rail.addEventListener('scroll', onScroll, { passive: true });
+  rail.addEventListener('touchstart', touchStart, { passive: true });
+  rail.addEventListener('touchend', touchEnd, { passive: true });
+  rail.addEventListener('touchcancel', touchEnd, { passive: true });
+  rail.addEventListener('click', onClick);
+  rail.addEventListener('pointerdown', pointerDown);
+  rail.addEventListener('pointermove', pointerMove);
+  rail.addEventListener('pointerup', pointerEnd);
+  rail.addEventListener('pointercancel', pointerEnd);
+  rail.addEventListener('pointerleave', pointerEnd);
+  return () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(settleTimer);
+    rail.removeEventListener('scroll', onScroll);
+    rail.removeEventListener('touchstart', touchStart);
+    rail.removeEventListener('touchend', touchEnd);
+    rail.removeEventListener('touchcancel', touchEnd);
+    rail.removeEventListener('click', onClick);
+    rail.removeEventListener('pointerdown', pointerDown);
+    rail.removeEventListener('pointermove', pointerMove);
+    rail.removeEventListener('pointerup', pointerEnd);
+    rail.removeEventListener('pointercancel', pointerEnd);
+    rail.removeEventListener('pointerleave', pointerEnd);
+  };
+}
+
 function mountCaseCovers(root, tapOnly = false) {
   const covers = [...root.querySelectorAll('.case-cover')];
   const hoverTargets = [];
@@ -2017,9 +2118,17 @@ function mountCaseCovers(root, tapOnly = false) {
     overlay.hidden = true;
     overlay.setAttribute('aria-hidden', 'true');
     plane.append(overlay);
+    const media = tapOnly ? document.createElement('div') : overlay;
+    const label = tapOnly ? document.createElement('p') : null;
+    if (tapOnly) {
+      media.className = 'mobile-preview-media';
+      label.className = 'mobile-preview-label';
+      overlay.append(media, label);
+    }
     const thumbs = [...plane.querySelectorAll('[data-preview], [data-preview-group]')];
     const tileFor = thumb => thumb?.closest('[data-work-kind]');
-    const entranceTarget = tileFor(thumbs[tapOnly ? 0 : Math.floor(thumbs.length / 2)]);
+    const rail = tapOnly ? plane.querySelector('.mobile-thumb-scroll') : null;
+    const entranceTarget = rail || tileFor(thumbs[Math.floor(thumbs.length / 2)]);
     if (entranceTarget) entranceTargets.push(entranceTarget);
     cover.dataset.thumbEntrance = 'waiting';
     thumbs.forEach((thumb, index) => {
@@ -2037,7 +2146,7 @@ function mountCaseCovers(root, tapOnly = false) {
       delete root.dataset.previewHover;
       delete cover.dataset.previewOpen;
       overlay.hidden = true;
-      overlay.replaceChildren();
+      media.replaceChildren();
     };
     const show = thumb => {
       stopVideo?.();
@@ -2050,9 +2159,12 @@ function mountCaseCovers(root, tapOnly = false) {
       active = thumb;
       const tile = tileFor(thumb);
       tile?.setAttribute('data-thumb-active', '');
-      if (!tapOnly) captionHost.dataset.previewKind = tile?.dataset.workKind ?? '';
+      const kind = tile?.dataset.workKind ?? '';
+      if (label) label.textContent = kind;
+      else captionHost.dataset.previewKind = kind;
       root.dataset.previewHover = '';
       cover.dataset.previewOpen = '';
+      overlay.hidden = false;
       if (thumb.hasAttribute('data-preview-group')) {
         const composite = document.createElement('div');
         if (thumb.dataset.previewGroup === 'self') {
@@ -2063,7 +2175,7 @@ function mountCaseCovers(root, tapOnly = false) {
           if (clone instanceof HTMLButtonElement) clone.tabIndex = -1;
           const width = thumb.offsetWidth;
           const height = thumb.offsetHeight;
-          const scale = Math.min((tapOnly ? 300 : 1440 * .56) / width, (tapOnly ? 399 : 800 * .59) / height);
+          const scale = Math.min((tapOnly ? media.clientWidth : 1440 * .56) / width, (tapOnly ? media.clientHeight : 800 * .59) / height);
           Object.assign(clone.style, {
             inset: '50% auto auto 50%',
             width: width + 'px',
@@ -2075,9 +2187,9 @@ function mountCaseCovers(root, tapOnly = false) {
           composite.className = 'case-hover-group';
           composite.append(thumb.parentElement.cloneNode(true));
         }
-        overlay.replaceChildren(composite);
+        media.replaceChildren(composite);
       } else if (thumb.dataset.previewVideo) {
-        stopVideo = showVideo(thumb, overlay, 'case-hover-art');
+        stopVideo = showVideo(thumb, media, 'case-hover-art');
       } else {
         const art = new Image();
         art.alt = '';
@@ -2086,65 +2198,35 @@ function mountCaseCovers(root, tapOnly = false) {
         const thumbnail = thumb instanceof HTMLImageElement ? thumb : thumb.querySelector('img');
         if (thumbnail?.classList.contains('case-vinyl')) art.classList.add('case-hover-vinyl');
         art.src = thumbnail?.currentSrc || thumbnail?.src || fullSize;
-        overlay.replaceChildren(art);
+        media.replaceChildren(art);
         if (art.src !== fullSize) {
           const highRes = new Image();
           highRes.src = fullSize;
           highRes.decode().then(() => {
-            if (active === thumb && art.parentElement === overlay) art.src = fullSize;
+            if (active === thumb && art.parentElement === media) art.src = fullSize;
           }).catch(() => {});
         }
       }
-      overlay.hidden = false;
     };
     const entry = { cover, thumbs, hide, show: thumb => {
       if (active !== thumb) show(thumb);
     }};
     hoverTargets.push(entry);
-    const rail = tapOnly ? plane.querySelector('.mobile-thumb-scroll') : null;
-    const select = thumb => {
-      if (hoveredCover !== entry) clearHover();
-      hoveredCover = entry;
-      entry.show(thumb);
-    };
     if (rail) {
-      const row = rail.querySelector('.mobile-thumb-row');
-      const areas = thumbs.map(thumb => ({
-        thumb, left: thumb.offsetLeft, right: thumb.offsetLeft + thumb.offsetWidth,
-      }));
-      row.style.setProperty('--mobile-thumb-span', `${Math.max(0, ...areas.map(area => area.right))}px`);
-      let frame = 0;
-      const onScroll = () => {
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          const cursor = rail.scrollLeft + rail.clientWidth / 2 - row.offsetLeft;
-          const hit = areas.find(({left, right}) => cursor >= left && cursor < right);
-          if (hit) select(hit.thumb);
-          else if (hoveredCover === entry) clearHover();
-        });
-      };
-      rail.addEventListener('scroll', onScroll, { passive: true });
-      stopRails.push(() => {
-        rail.removeEventListener('scroll', onScroll);
-        cancelAnimationFrame(frame);
-      });
-    }
-    for (const thumb of thumbs) {
-      if (tapOnly) thumb.setAttribute('aria-pressed', 'false');
-      thumb.addEventListener('click', () => {
-        if (!rail) {
-          if (active !== thumb) show(thumb);
-        } else if (active === thumb) {
-          clearHover();
-        } else {
-          rail.scrollLeft = thumb.offsetLeft + thumb.offsetWidth / 2;
-          select(thumb);
+      stopRails.push(mountMobileThumbRail(rail, thumbs, thumb => {
+        if (!thumb) {
+          if (hoveredCover === entry) clearHover();
+          return;
         }
-      });
+        if (hoveredCover !== entry) clearHover();
+        hoveredCover = entry;
+        entry.show(thumb);
+      }));
+    } else {
+      for (const thumb of thumbs) thumb.addEventListener('click', () => entry.show(thumb));
     }
     cover.addEventListener('click', event => {
-      if (!event.target.closest('[data-preview], [data-preview-group]')) {
+      if (!event.target.closest('.mobile-thumb-scroll, [data-preview], [data-preview-group]')) {
         if (tapOnly) clearHover();
         else hide();
       }
