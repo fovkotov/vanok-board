@@ -3,64 +3,63 @@
 export const CASE_COVERS = [
 {
   "slug": "euphoria",
-  "figmaNode": "936:1110",
+  "figmaNode": "948:571",
   "title": "Euphoria",
   "caption": "Vinyl, Merch, Tour Posters, Custom Typeface &amp; Lettering for Saluki’s EUPHORIA Album",
   "html": `
-    <div data-node-id="936:1110" data-name="::" class="case-cover-plane" style="background:#f4f4f4;position:relative;width:100%;height:100%">
+    <div data-node-id="948:571" data-name="::" class="case-cover-plane" style="background:#f4f4f4;position:relative;width:100%;height:100%">
       <div class="case-cover-background">
-        <div data-node-id="936:1111" data-name="eu_post_11 1" style="position:absolute;bottom:0;height:1928px;left:0;width:1440px">
+        <div data-node-id="948:572" data-name="eu_post_11 1" style="position:absolute;bottom:0;height:1928px;left:0;width:1440px">
           <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/euphoria/14b5e.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
       </div>
-      <div data-node-id="936:1114" style="position:absolute;top:670px;left:calc(25% + 7px);width:704px;display:flex;align-items:center;justify-content:space-between">
-        <div data-node-id="936:1115" data-cover-thumbnail data-work-kind="Typeface" data-name="euphoria_1_all" style="position:relative;flex:none;width:80px;height:62.729px">
+      <div data-node-id="948:575" style="position:absolute;top:670px;left:calc(16.67% + 75px);width:808px;display:flex;align-items:center;justify-content:space-between">
+        <div data-node-id="948:576" data-cover-thumbnail data-work-kind="Typeface" data-name="euphoria_1_all" style="position:relative;flex:none;width:80px;height:62.729px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/89c58.webp" data-src="design/case-covers/current/euphoria/89c58.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
-        <div data-node-id="936:1116" data-cover-thumbnail data-work-kind="Tracklist" data-name="05 мерч 416" style="position:relative;flex:none;width:56.295px;height:80px">
+        <div data-node-id="948:577" data-cover-thumbnail data-work-kind="Tracklist" data-name="05 мерч 416" style="position:relative;flex:none;width:56.295px;height:80px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/008da.webp" data-src="design/case-covers/current/euphoria/008da.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
-        <div data-node-id="936:1117" data-cover-thumbnail data-work-kind="Merch" data-name="IMG_3309 1" style="position:relative;flex:none;width:60.182px;height:80.326px">
+        <div data-node-id="948:578" data-cover-thumbnail data-work-kind="Merch" data-name="IMG_3309 1" style="position:relative;flex:none;width:60.182px;height:80.326px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/dfbfb.webp" data-preview-video="design/case-covers/preview-assets/euphoria/football.mp4" data-src="design/case-covers/current/euphoria/dfbfb.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
-        <div data-node-id="936:1118" data-cover-thumbnail data-work-kind="Letterings" data-name="Euphoria Lettering" style="position:relative;flex:none;width:80px;height:70px">
+        <div data-node-id="948:579" data-cover-thumbnail data-work-kind="Letterings" data-name="Euphoria Lettering" style="position:relative;flex:none;width:80px;height:70px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/lettering-grid.webp" data-src="design/case-covers/current/euphoria/lettering-grid.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
-        <div data-node-id="936:1154" data-cover-thumbnail data-work-kind="Campaign" data-name="euphoria_tour_wip_2_2 2" style="position:relative;flex:none;width:64.898px;height:81.123px">
+        <div data-node-id="948:615" data-cover-thumbnail data-work-kind="Campaign" data-name="euphoria_tour_wip_2_2 2" style="position:relative;flex:none;width:64.898px;height:81.123px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/772cc.webp" data-src="design/case-covers/current/euphoria/772cc.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
-        <div data-node-id="936:1155" data-cover-thumbnail data-work-kind="Tour posters" data-name="euphoria_tour_wip_2_2 1" style="position:relative;flex:none;width:58.998px;height:81.123px">
+        <div data-node-id="948:616" data-cover-thumbnail data-work-kind="Merch" data-name="IMG_3307 1" style="position:relative;flex:none;width:60.523px;height:81.12px">
+          <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/1b526.webp" data-src="design/case-covers/current/euphoria/1b526.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
+        </div>
+        <div data-node-id="948:617" data-cover-thumbnail data-work-kind="Tour posters" data-name="euphoria_tour_wip_2_2 3" style="position:relative;flex:none;width:58.998px;height:81.123px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/8a513.webp" data-src="design/case-covers/current/euphoria/8a513.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
-        <div data-node-id="936:1158" data-cover-thumbnail data-work-kind="Tour posters" data-name="euphoria_tour_wip_2_2 3" style="position:relative;flex:none;width:58.998px;height:81.123px">
-          <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/8a513.webp" data-src="design/case-covers/current/euphoria/8a513.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
-        </div>
-        <div data-node-id="936:1156" data-cover-thumbnail data-work-kind="Vinyl" data-name="euphoria_vinyl_a 2" style="position:relative;flex:none;width:79.998px;height:80px">
+        <div data-node-id="948:618" data-cover-thumbnail data-work-kind="Vinyl" data-name="euphoria_vinyl_a 2" style="position:relative;flex:none;width:79.998px;height:80px">
           <img class="case-vinyl" alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/a521a.webp" data-src="design/case-covers/current/euphoria/a521a.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
       </div>
     </div>
-    <div class="case-caption-layer" style="position:absolute;inset:0;z-index:21;pointer-events:none;--caption-unit:calc(100cqw / 1440);--case-caption-left:calc(131.048 * var(--caption-unit));--case-caption-top:calc(392 * var(--caption-unit));--case-caption-size:calc(17 * var(--caption-unit))">
-      <p data-node-id="936:1112" class="case-cover-caption" style="position:absolute;font:var(--case-caption-size) Arial,sans-serif;color:white;top:var(--case-caption-top);white-space:nowrap;margin:0;left:var(--case-caption-left)">Vinyl, Merch, Tour Posters, Custom Typeface &amp; Lettering for Saluki’s EUPHORIA Album</p>
-      <p data-node-id="936:1113" class="case-cover-caption" style="position:absolute;font:var(--case-caption-size) Arial,sans-serif;color:white;top:var(--case-caption-top);white-space:nowrap;margin:0;left:calc(1227 * var(--caption-unit))">Case soon</p>
+    <div class="case-caption-layer" style="position:absolute;inset:0;z-index:21;pointer-events:none;--caption-unit:calc(100cqw / 1440);--case-caption-left:calc(131 * var(--caption-unit));--case-caption-top:calc(392 * var(--caption-unit));--case-caption-size:calc(14 * var(--caption-unit))">
+      <p data-node-id="948:573" class="case-cover-caption" style="position:absolute;font:var(--case-caption-size) Arial,sans-serif;color:white;top:var(--case-caption-top);white-space:nowrap;margin:0;left:calc(449 * var(--caption-unit))">Vinyl, Merch, Tour Posters, Custom Typeface &amp; Lettering for Saluki’s EUPHORIA Album</p>
     </div>`
 },
 {
   "slug": "wild-east",
-  "figmaNode": "904:1343",
+  "figmaNode": "948:619",
   "title": "Wild East",
   "caption": "Cover, Merch, Letterings, Vinyl for SALUKI’s Wild Ea$t Album",
   "html": `
-    <div data-node-id="904:1343" data-name="::" class="case-cover-plane" style="background:#f4f4f4;position:relative;width:100%;height:100%">
+    <div data-node-id="948:619" data-name="::" class="case-cover-plane" style="background:#f4f4f4;position:relative;width:100%;height:100%">
       <div class="case-cover-background">
-        <div data-node-id="904:1344" data-name="we" style="position:absolute;bottom:-27px;left:0;width:1440px;height:1440px">
+        <div data-node-id="948:620" data-name="we" style="position:absolute;bottom:-27px;left:0;width:1440px;height:1440px">
           <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
             <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/wild-east/2609d.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
             <div style="position:absolute;background:rgba(0,0,0,0.48);inset:0"></div>
           </div>
         </div>
       </div>
-      <div data-node-id="936:1763" style="position:absolute;top:670px;left:calc(50% - .02px);translate:-50% 0;display:flex;gap:40px;align-items:center">
+      <div data-node-id="948:703" style="position:absolute;top:670px;left:calc(50% - .02px);translate:-50% 0;display:flex;gap:40px;align-items:center">
         <div data-node-id="936:1764" data-cover-thumbnail data-work-kind="Cover" style="position:relative;flex:none;width:64.899px;height:64.899px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/wild-east/2609d.webp" data-src="design/case-covers/current/wild-east/2609d.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
@@ -69,9 +68,6 @@ export const CASE_COVERS = [
         </div>
         <div data-node-id="936:1791" data-cover-thumbnail data-work-kind="Titles" style="position:relative;flex:none;width:96.982px;height:65.435px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/wild-east/vedma-a.webp" data-preview-video="design/board/vedma.mp4" data-src="design/case-covers/current/wild-east/vedma-a.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
-        </div>
-        <div data-node-id="936:1998" data-cover-thumbnail data-work-kind="Titles" style="position:relative;flex:none;width:96.982px;height:65.435px">
-          <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/wild-east/titles-middle.webp" data-src="design/case-covers/current/wild-east/titles-middle.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
         <div data-node-id="936:2001" data-cover-thumbnail data-work-kind="Titles" style="position:relative;flex:none;width:96.982px;height:65.435px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/wild-east/titles-last.webp" data-preview-video="design/board/vedma-2.mp4" data-src="design/case-covers/current/wild-east/titles-last.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
@@ -87,9 +83,8 @@ export const CASE_COVERS = [
         </div>
       </div>
     </div>
-    <div class="case-caption-layer" style="position:absolute;inset:0;z-index:21;pointer-events:none;--caption-unit:calc(100cqw / 1440);--case-caption-left:calc(131.032 * var(--caption-unit));--case-caption-top:calc(392 * var(--caption-unit));--case-caption-size:calc(17 * var(--caption-unit))">
-      <p data-node-id="936:1161" class="case-cover-caption" style="position:absolute;font:var(--case-caption-size) Arial,sans-serif;color:white;top:var(--case-caption-top);white-space:nowrap;margin:0;left:var(--case-caption-left)">Cover, Merch, Letterings, Vinyl for SALUKI’s Wild Ea$t Album</p>
-      <p data-node-id="936:1162" class="case-cover-caption" style="position:absolute;font:var(--case-caption-size) Arial,sans-serif;color:white;top:var(--case-caption-top);white-space:nowrap;margin:0;left:calc(1226.952 * var(--caption-unit))">Case soon</p>
+    <div class="case-caption-layer" style="position:absolute;inset:0;z-index:21;pointer-events:none;--caption-unit:calc(100cqw / 1440);--case-caption-left:calc(131.032 * var(--caption-unit));--case-caption-top:calc(392 * var(--caption-unit));--case-caption-size:calc(14 * var(--caption-unit))">
+      <p data-node-id="948:701" class="case-cover-caption" style="position:absolute;font:var(--case-caption-size) Arial,sans-serif;color:white;top:var(--case-caption-top);white-space:nowrap;margin:0;left:calc(529 * var(--caption-unit))">Cover, Merch, Letterings, Vinyl for SALUKI’s Wild Ea$t Album</p>
     </div>`
 },
 {
@@ -108,32 +103,32 @@ export const CASE_COVERS = [
         </div>
       </div>
       <p data-node-id="850:9898" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Creative Direction, Art Direction, Design, Education for Kaik </p>
-      <div data-node-id="903:384" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 1" style="position:absolute;left:162.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:384" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 1" style="position:absolute;left:162.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/kaik/0e5ce.webp" data-src="design/case-covers/current/kaik/0e5ce.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:386" data-cover-thumbnail data-work-kind="Calendar" data-name="Thumb 3" style="position:absolute;left:277.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:386" data-cover-thumbnail data-work-kind="Calendar" data-name="Thumb 3" style="position:absolute;left:277.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/kaik/d9c8e.webp" data-src="design/case-covers/current/kaik/d9c8e.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:389" data-cover-thumbnail data-work-kind="Zine" data-name="Thumb 6" style="position:absolute;left:392.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:389" data-cover-thumbnail data-work-kind="Zine" data-name="Thumb 6" style="position:absolute;left:392.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/kaik/739a3.webp" data-src="design/case-covers/current/kaik/739a3.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:391" data-cover-thumbnail data-work-kind="Zine" data-name="Thumb 8" style="position:absolute;left:507.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:391" data-cover-thumbnail data-work-kind="Zine" data-name="Thumb 8" style="position:absolute;left:507.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/kaik/f01da.webp" data-src="design/case-covers/current/kaik/f01da.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-cover-thumbnail data-work-kind="Poster" data-node-id="903:385" style="position:absolute;left:634.236px;top:617.500px;width:56.529px;height:80.000px"><img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/kaik/graphic-highlights.png" data-src="design/case-covers/current/kaik/graphic-highlights.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none"></div>
-      <div data-node-id="903:392" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 9" style="position:absolute;left:737.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-cover-thumbnail data-work-kind="Poster" data-node-id="903:385" style="position:absolute;left:634.236px;top:670.000px;width:56.529px;height:80.000px"><img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/kaik/graphic-highlights.png" data-src="design/case-covers/current/kaik/graphic-highlights.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none"></div>
+      <div data-node-id="903:392" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 9" style="position:absolute;left:737.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/kaik/46eea.webp" data-src="design/case-covers/current/kaik/46eea.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:394" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 11" style="position:absolute;left:852.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:394" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 11" style="position:absolute;left:852.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/kaik/d290b.webp" data-src="design/case-covers/current/kaik/d290b.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:397" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 14" style="position:absolute;left:967.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:397" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 14" style="position:absolute;left:967.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/kaik/5403e.webp" data-src="design/case-covers/current/kaik/5403e.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:399" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 16" style="position:absolute;left:1082.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:399" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 16" style="position:absolute;left:1082.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/kaik/dfb25.webp" data-src="design/case-covers/current/kaik/dfb25.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-cover-thumbnail data-work-kind="Calendar" data-node-id="903:387" style="position:absolute;left:1197.500px;top:617.500px;width:80.000px;height:80.000px"><img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/kaik/d9c8e.webp" data-src="design/case-covers/current/kaik/d9c8e.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div>
+      <div data-cover-thumbnail data-work-kind="Calendar" data-node-id="903:387" style="position:absolute;left:1197.500px;top:670.000px;width:80.000px;height:80.000px"><img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/kaik/d9c8e.webp" data-src="design/case-covers/current/kaik/d9c8e.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div>
     </div>`
 },
 {
@@ -154,36 +149,36 @@ export const CASE_COVERS = [
         </div>
       </div>
       <p data-node-id="850:9974" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Logo, Lettering, Art Direction &amp; Clothing for Saluki’s album Beach Rock Hotel</p>
-      <div data-node-id="903:403" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 1" style="position:absolute;left:162.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:403" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 1" style="position:absolute;left:162.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/beach-rock-hotel/5e734.webp" data-src="design/case-covers/current/beach-rock-hotel/5e734.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:404" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 2" style="position:absolute;left:277.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:404" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 2" style="position:absolute;left:277.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/beach-rock-hotel/75e2a.webp" data-src="design/case-covers/current/beach-rock-hotel/75e2a.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:405" data-cover-thumbnail data-work-kind="Cover" data-name="Thumb 3" style="position:absolute;left:392.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:405" data-cover-thumbnail data-work-kind="Cover" data-name="Thumb 3" style="position:absolute;left:392.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/beach-rock-hotel/2c19f.webp" data-src="design/case-covers/current/beach-rock-hotel/2c19f.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:406" data-cover-thumbnail data-work-kind="Vinyl" data-name="Thumb 4" style="position:absolute;left:507.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:406" data-cover-thumbnail data-work-kind="Vinyl" data-name="Thumb 4" style="position:absolute;left:507.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/beach-rock-hotel/c6e0c.webp" data-src="design/case-covers/current/beach-rock-hotel/c6e0c.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:407" data-cover-thumbnail data-work-kind="Packaging" data-name="Thumb 5" style="position:absolute;left:622.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:407" data-cover-thumbnail data-work-kind="Packaging" data-name="Thumb 5" style="position:absolute;left:622.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/beach-rock-hotel/bd77f.webp" data-src="design/case-covers/current/beach-rock-hotel/bd77f.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:410" data-cover-thumbnail data-work-kind="Signage" data-name="Thumb 8" style="position:absolute;left:737.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:410" data-cover-thumbnail data-work-kind="Signage" data-name="Thumb 8" style="position:absolute;left:737.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/beach-rock-hotel/40a57.webp" data-src="design/case-covers/current/beach-rock-hotel/40a57.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:411" data-cover-thumbnail data-work-kind="Cover" data-name="Thumb 9" style="position:absolute;left:852.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:411" data-cover-thumbnail data-work-kind="Cover" data-name="Thumb 9" style="position:absolute;left:852.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/beach-rock-hotel/dd51e.webp" data-src="design/case-covers/current/beach-rock-hotel/dd51e.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:413" data-cover-thumbnail data-work-kind="Illustration" data-preview="design/case-covers/current/beach-rock-hotel/64337.webp" data-name="Thumb 11" style="position:absolute;left:967.500px;top:625.985px;width:80.000px;height:63.030px;">
+      <div data-node-id="903:413" data-cover-thumbnail data-work-kind="Illustration" data-preview="design/case-covers/current/beach-rock-hotel/64337.webp" data-name="Thumb 11" style="position:absolute;left:967.500px;top:678.485px;width:80.000px;height:63.030px;">
         <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
           <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/beach-rock-hotel/64337.webp" style="position:absolute;height:144.58%;left:-6.95%;max-width:none;top:-30.22%;width:113.91%;display:block">
         </div>
       </div>
-      <div data-node-id="903:415" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 13" style="position:absolute;left:1082.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:415" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 13" style="position:absolute;left:1082.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/beach-rock-hotel/34e13.webp" data-src="design/case-covers/current/beach-rock-hotel/34e13.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:418" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 16" style="position:absolute;left:1197.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:418" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 16" style="position:absolute;left:1197.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/beach-rock-hotel/ab846.webp" data-src="design/case-covers/current/beach-rock-hotel/ab846.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
     </div>`
@@ -203,34 +198,34 @@ export const CASE_COVERS = [
         </div>
       </div>
       <p data-node-id="850:9822" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Art direction &amp; Graphic Design for Karnaval Records</p>
-      <div data-node-id="903:427" data-cover-thumbnail data-work-kind="Logo" data-name="Thumb 1" style="position:absolute;left:162.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:427" data-cover-thumbnail data-work-kind="Logo" data-name="Thumb 1" style="position:absolute;left:162.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/3e5d2.webp" data-src="design/case-covers/current/karnaval-records/3e5d2.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:428" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 2" style="position:absolute;left:277.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:428" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 2" style="position:absolute;left:277.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/33eb3.webp" data-src="design/case-covers/current/karnaval-records/33eb3.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:429" data-cover-thumbnail data-work-kind="Illustration" data-name="Thumb 3" style="position:absolute;left:392.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:429" data-cover-thumbnail data-work-kind="Illustration" data-name="Thumb 3" style="position:absolute;left:392.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/9d9d2.webp" data-src="design/case-covers/current/karnaval-records/9d9d2.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:431" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 5" style="position:absolute;left:507.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:431" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 5" style="position:absolute;left:507.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/fb572.webp" data-src="design/case-covers/current/karnaval-records/fb572.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:433" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 7" style="position:absolute;left:622.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:433" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 7" style="position:absolute;left:622.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/e8578.webp" data-src="design/case-covers/current/karnaval-records/e8578.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:434" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 8" style="position:absolute;left:737.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:434" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 8" style="position:absolute;left:737.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/07383.webp" data-src="design/case-covers/current/karnaval-records/07383.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:435" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 9" style="position:absolute;left:852.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:435" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 9" style="position:absolute;left:852.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/a4fcf.webp" data-src="design/case-covers/current/karnaval-records/a4fcf.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:437" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 11" style="position:absolute;left:967.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:437" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 11" style="position:absolute;left:967.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/6f1d3.webp" data-src="design/case-covers/current/karnaval-records/6f1d3.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:421" data-cover-thumbnail data-work-kind="Lettering" style="position:absolute;left:1082.498px;top:649.778px;width:80.000px;height:15.443px;">
-        <img data-preview="design/case-covers/current/karnaval-records/6ded9.svg" alt="" decoding="async" draggable="false" data-src="design/case-covers/current/karnaval-records/6ded9.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%;display:block">
+      <div data-node-id="903:421" data-cover-thumbnail data-work-kind="Lettering" style="position:absolute;left:1082.498px;top:702.278px;width:80.000px;height:15.443px;">
+        <img data-preview="design/case-covers/current/karnaval-records/ca309.svg" alt="" decoding="async" draggable="false" data-src="design/case-covers/current/karnaval-records/ca309.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:442" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 16" style="position:absolute;left:1197.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:442" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 16" style="position:absolute;left:1197.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/3b878.webp" data-src="design/case-covers/current/karnaval-records/3b878.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
     </div>`
@@ -251,34 +246,34 @@ export const CASE_COVERS = [
       </div>
       <div data-node-id="850:9859" data-name="Cover" style="position:absolute;height:800px;left:0;top:0;width:1440px"></div>
       <p data-node-id="850:9860" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Logo, Font, Lettering, Covers, Vinyl &amp; Artbook for Glukoza’s album HARMONY</p>
-      <div data-node-id="903:447" data-cover-thumbnail data-work-kind="Font" data-name="Thumb 1" style="position:absolute;left:162.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:447" data-cover-thumbnail data-work-kind="Font" data-name="Thumb 1" style="position:absolute;left:162.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/glukoza/b9eab.webp" data-src="design/case-covers/current/glukoza/b9eab.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:448" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 2" style="position:absolute;left:277.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:448" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 2" style="position:absolute;left:277.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/glukoza/976c1.webp" data-src="design/case-covers/current/glukoza/976c1.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:464" data-cover-thumbnail data-work-kind="Logo" data-name="ZLM5VZ.tif" style="position:absolute;left:392.500px;top:640.234px;width:80.000px;height:34.533px;">
-        <img data-preview="design/case-covers/current/glukoza/3cee0.svg" alt="" decoding="async" draggable="false" data-src="design/case-covers/current/glukoza/3cee0.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%;display:block">
+      <div data-node-id="903:464" data-cover-thumbnail data-work-kind="Logo" data-name="ZLM5VZ.tif" style="position:absolute;left:392.500px;top:692.734px;width:80.000px;height:34.533px;">
+        <img data-preview="design/case-covers/current/glukoza/ed41a.svg" alt="" decoding="async" draggable="false" data-src="design/case-covers/current/glukoza/ed41a.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:449" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 4" style="position:absolute;left:507.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:449" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 4" style="position:absolute;left:507.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/glukoza/d70eb.webp" data-src="design/case-covers/current/glukoza/d70eb.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:450" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 5" style="position:absolute;left:622.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:450" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 5" style="position:absolute;left:622.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/glukoza/a52a2.webp" data-src="design/case-covers/current/glukoza/a52a2.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:454" data-cover-thumbnail data-work-kind="Artwork" data-name="Thumb 6" style="position:absolute;left:737.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:454" data-cover-thumbnail data-work-kind="Artwork" data-name="Thumb 6" style="position:absolute;left:737.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/glukoza/73a0b.webp" data-src="design/case-covers/current/glukoza/73a0b.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:453" data-cover-thumbnail data-work-kind="Logo" data-name="IMG_7296" style="position:absolute;left:852.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:453" data-cover-thumbnail data-work-kind="Logo" data-name="IMG_7296" style="position:absolute;left:852.500px;top:670.000px;width:79.875px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/glukoza/888aa.webp" data-src="design/case-covers/current/glukoza/888aa.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:452" data-cover-thumbnail data-work-kind="Cover" data-name="IMG_7296" style="position:absolute;left:967.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:452" data-cover-thumbnail data-work-kind="Cover" data-name="IMG_7296" style="position:absolute;left:967.500px;top:670.000px;width:79.875px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/glukoza/3a06f.webp" data-src="design/case-covers/current/glukoza/3a06f.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:457" data-cover-thumbnail data-work-kind="Lettering" data-name="Group" style="position:absolute;left:1094.526px;top:617.500px;width:55.949px;height:80.000px;">
-        <img data-preview="design/case-covers/current/glukoza/f79d9.svg" alt="" decoding="async" draggable="false" data-src="design/case-covers/current/glukoza/f79d9.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%;display:block">
+      <div data-node-id="903:457" data-cover-thumbnail data-work-kind="Lettering" data-name="Group" style="position:absolute;left:1094.526px;top:670.000px;width:55.949px;height:80.000px;">
+        <img data-preview="design/case-covers/current/glukoza/cb569.svg" alt="" decoding="async" draggable="false" data-src="design/case-covers/current/glukoza/cb569.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:461" data-cover-thumbnail data-work-kind="Artbook" data-name="Thumb 15" style="position:absolute;left:1197.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:461" data-cover-thumbnail data-work-kind="Artbook" data-name="Thumb 15" style="position:absolute;left:1197.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/glukoza/d370d.webp" data-src="design/case-covers/current/glukoza/d370d.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
     </div>`
@@ -302,38 +297,38 @@ export const CASE_COVERS = [
       <p data-node-id="850:9841" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:50%;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(37.5% + 92px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">
         Identity for SUPERMETAL
       </p>
-      <div data-node-id="903:469" data-cover-thumbnail data-work-kind="Logo" data-name="Thumb 1" style="position:absolute;left:162.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:469" data-cover-thumbnail data-work-kind="Logo" data-name="Thumb 1" style="position:absolute;left:162.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/supermetal/ba128.webp" data-src="design/case-covers/current/supermetal/ba128.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:471" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 3" style="position:absolute;left:277.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:471" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 3" style="position:absolute;left:277.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/supermetal/f5ba2.webp" data-src="design/case-covers/current/supermetal/f5ba2.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:473" data-cover-thumbnail data-work-kind="Object" data-preview="design/case-covers/current/supermetal/cc7dd.webp" data-name="Thumb 5" style="position:absolute;left:392.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:473" data-cover-thumbnail data-work-kind="Object" data-preview="design/case-covers/current/supermetal/cc7dd.webp" data-name="Thumb 5" style="position:absolute;left:392.500px;top:670.000px;width:80.000px;height:80.000px;">
         <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
           <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/supermetal/cc7dd.webp" style="position:absolute;height:140.3%;left:-5.49%;max-width:none;top:-24.18%;width:110.54%;display:block">
         </div>
       </div>
-      <div data-node-id="903:475" data-cover-thumbnail data-work-kind="Object" data-preview="design/case-covers/current/supermetal/38055.webp" data-name="Thumb 7" style="position:absolute;left:507.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:475" data-cover-thumbnail data-work-kind="Object" data-preview="design/case-covers/current/supermetal/38055.webp" data-name="Thumb 7" style="position:absolute;left:507.500px;top:670.000px;width:80.000px;height:80.000px;">
         <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
           <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/supermetal/38055.webp" style="position:absolute;height:123.8%;left:-0.1%;max-width:none;top:-24.31%;width:97.54%;display:block">
         </div>
       </div>
-      <div data-node-id="903:476" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 8" style="position:absolute;left:622.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:476" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 8" style="position:absolute;left:622.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/supermetal/b9b59.webp" data-src="design/case-covers/current/supermetal/b9b59.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:477" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 9" style="position:absolute;left:737.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:477" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 9" style="position:absolute;left:737.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/supermetal/daaec.webp" data-src="design/case-covers/current/supermetal/daaec.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:478" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 10" style="position:absolute;left:852.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:478" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 10" style="position:absolute;left:852.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/supermetal/03607.webp" data-src="design/case-covers/current/supermetal/03607.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:479" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 11" style="position:absolute;left:967.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:479" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 11" style="position:absolute;left:967.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/supermetal/b8577.webp" data-src="design/case-covers/current/supermetal/b8577.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:481" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 13" style="position:absolute;left:1082.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:481" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 13" style="position:absolute;left:1082.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/supermetal/80a5e.webp" data-src="design/case-covers/current/supermetal/80a5e.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:484" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 16" style="position:absolute;left:1197.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:484" data-cover-thumbnail data-work-kind="Object" data-name="Thumb 16" style="position:absolute;left:1197.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/supermetal/89d6f.webp" data-src="design/case-covers/current/supermetal/89d6f.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
     </div>`
@@ -359,34 +354,34 @@ export const CASE_COVERS = [
         </div>
       </div>
       <p data-node-id="850:9879" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Identity, lettering, font, posters &amp; merch for Feduk</p>
-      <div data-node-id="903:488" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 1" style="position:absolute;left:162.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:488" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 1" style="position:absolute;left:162.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/feduk/7d173.webp" data-src="design/case-covers/current/feduk/7d173.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:489" data-cover-thumbnail data-work-kind="Font" data-name="Thumb 2" style="position:absolute;left:277.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:489" data-cover-thumbnail data-work-kind="Font" data-name="Thumb 2" style="position:absolute;left:277.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/feduk/744d4.webp" data-src="design/case-covers/current/feduk/744d4.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:491" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 4" style="position:absolute;left:392.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:491" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 4" style="position:absolute;left:392.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/feduk/9a3bf.webp" data-src="design/case-covers/current/feduk/9a3bf.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:493" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 6" style="position:absolute;left:507.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:493" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 6" style="position:absolute;left:507.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/feduk/4723d.webp" data-src="design/case-covers/current/feduk/4723d.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:494" data-cover-thumbnail data-work-kind="Cover" data-name="Thumb 7" style="position:absolute;left:622.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:494" data-cover-thumbnail data-work-kind="Cover" data-name="Thumb 7" style="position:absolute;left:622.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/feduk/c4fdb.webp" data-src="design/case-covers/current/feduk/c4fdb.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:496" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 9" style="position:absolute;left:737.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:496" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 9" style="position:absolute;left:737.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/feduk/002d7.webp" data-src="design/case-covers/current/feduk/002d7.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:497" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 10" style="position:absolute;left:852.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:497" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 10" style="position:absolute;left:852.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/feduk/c76fa.webp" data-src="design/case-covers/current/feduk/c76fa.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:499" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 12" style="position:absolute;left:967.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:499" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 12" style="position:absolute;left:967.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/feduk/3d062.webp" data-src="design/case-covers/current/feduk/3d062.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:500" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 13" style="position:absolute;left:1082.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:500" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 13" style="position:absolute;left:1082.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/feduk/7de0e.webp" data-src="design/case-covers/current/feduk/7de0e.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:501" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 14" style="position:absolute;left:1197.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:501" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 14" style="position:absolute;left:1197.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/feduk/69478.webp" data-src="design/case-covers/current/feduk/69478.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
     </div>`
@@ -407,34 +402,34 @@ export const CASE_COVERS = [
         </div>
       </div>
       <p data-node-id="850:9917" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Logo, lettering, covers, font, posters &amp; merch for OOES</p>
-      <div data-node-id="903:507" data-cover-thumbnail data-work-kind="Artwork" data-name="Thumb 1" style="position:absolute;left:162.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:507" data-cover-thumbnail data-work-kind="Artwork" data-name="Thumb 1" style="position:absolute;left:162.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/a7845.webp" data-src="design/case-covers/current/ooes/a7845.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:509" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 3" style="position:absolute;left:277.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:509" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 3" style="position:absolute;left:277.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/c25eb.webp" data-src="design/case-covers/current/ooes/c25eb.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:510" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 4" style="position:absolute;left:392.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:510" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 4" style="position:absolute;left:392.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/dc4c2.webp" data-src="design/case-covers/current/ooes/dc4c2.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:512" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 6" style="position:absolute;left:507.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:512" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 6" style="position:absolute;left:507.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/40df7.webp" data-src="design/case-covers/current/ooes/40df7.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:513" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 7" style="position:absolute;left:622.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:513" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 7" style="position:absolute;left:622.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/ooes/a2d07.webp" data-src="design/case-covers/current/ooes/a2d07.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:514" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 8" style="position:absolute;left:737.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:514" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 8" style="position:absolute;left:737.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/06af3.webp" data-src="design/case-covers/current/ooes/06af3.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:515" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 9" style="position:absolute;left:852.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:515" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 9" style="position:absolute;left:852.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/9e18f.webp" data-src="design/case-covers/current/ooes/9e18f.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:518" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 12" style="position:absolute;left:967.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:518" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 12" style="position:absolute;left:967.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/d165d.webp" data-src="design/case-covers/current/ooes/d165d.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:520" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 14" style="position:absolute;left:1082.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:520" data-cover-thumbnail data-work-kind="Merch" data-name="Thumb 14" style="position:absolute;left:1082.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/c8597.webp" data-src="design/case-covers/current/ooes/c8597.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:522" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 16" style="position:absolute;left:1197.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:522" data-cover-thumbnail data-work-kind="Lettering" data-name="Thumb 16" style="position:absolute;left:1197.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/90f8a.webp" data-src="design/case-covers/current/ooes/90f8a.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
     </div>`
@@ -450,30 +445,30 @@ export const CASE_COVERS = [
         <div data-node-id="850:9935" data-name="Cover" style="position:absolute;height:800px;left:0;top:0;width:1440px"><video muted loop playsinline preload="none" poster="design/case-covers/current/sub-urban/sub-background.webp" data-src="design/case-covers/current/sub-urban/background.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></video></div>
       </div>
       <p data-node-id="850:9936" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Titles, lettering &amp; posters for Sub Urban</p>
-      <div data-node-id="903:526" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 1" style="position:absolute;left:162.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:526" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 1" style="position:absolute;left:162.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/sub-urban/58846.webp" data-src="design/case-covers/current/sub-urban/58846.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:528" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 3" style="position:absolute;left:277.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:528" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 3" style="position:absolute;left:277.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/e6629.webp" data-src="design/case-covers/current/sub-urban/e6629.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:531" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 6" style="position:absolute;left:392.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:531" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 6" style="position:absolute;left:392.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/sub-urban/eceb0.webp" data-src="design/case-covers/current/sub-urban/eceb0.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:533" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 8" style="position:absolute;left:507.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:533" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 8" style="position:absolute;left:507.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/c023b.webp" data-src="design/case-covers/current/sub-urban/c023b.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-cover-thumbnail data-work-kind="Poster" data-node-id="903:527" style="position:absolute;left:632.500px;top:617.500px;width:60.000px;height:80.000px"><img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/framed-poster.png" data-src="design/case-covers/current/sub-urban/framed-poster.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none"></div>
-      <div data-node-id="903:534" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 9" style="position:absolute;left:737.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-cover-thumbnail data-work-kind="Poster" data-node-id="903:527" style="position:absolute;left:632.500px;top:670.000px;width:60.000px;height:80.000px"><img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/framed-poster.png" data-src="design/case-covers/current/sub-urban/framed-poster.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none"></div>
+      <div data-node-id="903:534" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 9" style="position:absolute;left:737.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/sub-urban/6ab65.webp" data-src="design/case-covers/current/sub-urban/6ab65.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:538" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 13" style="position:absolute;left:852.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:538" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 13" style="position:absolute;left:852.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/0b34e.webp" data-src="design/case-covers/current/sub-urban/0b34e.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="903:541" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 16" style="position:absolute;left:967.500px;top:617.500px;width:80.000px;height:80.000px;">
+      <div data-node-id="903:541" data-cover-thumbnail data-work-kind="Poster" data-name="Thumb 16" style="position:absolute;left:967.500px;top:670.000px;width:80.000px;height:80.000px;">
         <img alt="" decoding="async" draggable="false" data-poster-reveal data-preview="design/case-covers/preview-assets/sub-urban/6a8b2.webp" data-src="design/case-covers/current/sub-urban/6a8b2.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-cover-thumbnail data-work-kind="Poster" data-node-id="903:529" style="position:absolute;left:1082.500px;top:617.500px;width:80.000px;height:80.000px"><img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/58846.webp" data-src="design/case-covers/current/sub-urban/58846.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div>
-      <div data-cover-thumbnail data-work-kind="Poster" data-node-id="903:530" style="position:absolute;left:1197.500px;top:617.500px;width:80.000px;height:80.000px"><img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/eceb0.webp" data-src="design/case-covers/current/sub-urban/eceb0.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div>
+      <div data-cover-thumbnail data-work-kind="Poster" data-node-id="903:529" style="position:absolute;left:1082.500px;top:670.000px;width:80.000px;height:80.000px"><img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/58846.webp" data-src="design/case-covers/current/sub-urban/58846.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div>
+      <div data-cover-thumbnail data-work-kind="Poster" data-node-id="903:530" style="position:absolute;left:1197.500px;top:670.000px;width:80.000px;height:80.000px"><img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/eceb0.webp" data-src="design/case-covers/current/sub-urban/eceb0.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div>
     </div>`
 },
 ];

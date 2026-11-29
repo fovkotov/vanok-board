@@ -1536,8 +1536,8 @@
     position: absolute;
     z-index: 21;
     left: 15.5%;
-    top: 46%;
-    translate: -50% -50%;
+    top: calc(50% - 8px);
+    translate: -50% 0;
     visibility: hidden;
     color: white;
     font: 14px Arial, sans-serif;
@@ -1688,6 +1688,7 @@
     top: calc(50% + .27 * var(--intro-unit));
     transform: translate(-50%, -50%);
   }
+  body[data-layout="mobile"] { -webkit-tap-highlight-color: transparent; }
   body[data-layout="mobile"] #app { width: 100%; overflow-x: clip; }
   .mobile-escalator { --scene-unit: var(--mobile-unit); touch-action: pan-x; }
   body[data-layout="mobile"] .reel .mobile-escalator .mobile-case {
@@ -1739,7 +1740,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
-    overscroll-behavior-x: contain;
+    overscroll-behavior-x: none;
     scroll-snap-type: x proximity;
   }
   .mobile-thumb-scroll::-webkit-scrollbar { display: none; }
@@ -1959,8 +1960,8 @@
 </script>
 
 <script type="module">
-import { CASE_COVERS } from './design/case-covers/cases.js?v=capitalized-labels';
-import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=capitalized-labels';
+import { CASE_COVERS } from './design/case-covers/cases.js?v=frame-948';
+import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=frame-948';
 import { preparePreviewVideos } from './design/case-covers/video-preview.js?v=cold-start';
 import { loadPortfolioMedia } from './design/case-covers/preload.js?v=cold-start';
 
