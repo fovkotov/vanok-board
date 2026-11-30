@@ -1790,8 +1790,9 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
   }
+  .mobile-preview-media .case-hover-art[data-square-preview] { object-fit: contain; }
   .mobile-case .case-cover .mobile-preview-media .case-hover-art.case-hover-vinyl {
     inset: 50% auto auto 50%;
     width: min(100%, calc(var(--preview-label-top) - 24px));
@@ -1968,8 +1969,8 @@
 </script>
 
 <script type="module">
-import { CASE_COVERS } from './design/case-covers/cases.js?v=wild-east-merch';
-import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=mobile-wild-east-cover';
+import { CASE_COVERS } from './design/case-covers/cases.js?v=portfolio-948-978';
+import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=portfolio-948-978';
 import { preparePreviewVideos } from './design/case-covers/video-preview.js?v=cold-start';
 import { loadPortfolioMedia } from './design/case-covers/preload.js?v=cold-start';
 
@@ -2007,68 +2008,37 @@ function mountMobileThumbRail(rail, thumbs, select) {
   if (!thumbs.length) return () => {};
   const row = rail.querySelector('.mobile-thumb-row');
   const pitch = 82;
-  const cycle = pitch * thumbs.length;
-  const copies = [thumbs.map(thumb => thumb.cloneNode(true)), thumbs, thumbs.map(thumb => thumb.cloneNode(true))];
-  const slots = copies.flat();
-  const centers = slots.map((_, index) => (index + .5) * pitch);
-  const halfWidths = thumbs.map(thumb => parseFloat(thumb.style.width) / 2);
-  row.style.setProperty('--mobile-thumb-span', `${cycle * 3}px`);
-  slots.forEach((thumb, index) => {
+  const sideSpace = Math.max(0, (rail.clientWidth - pitch) / 2);
+  row.style.setProperty('--mobile-thumb-span', `${sideSpace * 2 + pitch * thumbs.length}px`);
+  thumbs.forEach((thumb, index) => {
+    const center = sideSpace + (index + .5) * pitch;
     thumb.dataset.railSlot = index;
-    thumb.style.left = `${centers[index] - halfWidths[index % thumbs.length]}px`;
+    thumb.style.left = `${center - parseFloat(thumb.style.width) / 2}px`;
     thumb.style.removeProperty('top');
-    if (copies[1].includes(thumb)) thumb.setAttribute('aria-pressed', 'false');
-    else {
-      thumb.tabIndex = -1;
-      thumb.setAttribute('aria-hidden', 'true');
-    }
+    thumb.setAttribute('aria-pressed', 'false');
   });
-  row.replaceChildren(...slots);
-  rail.scrollLeft = cycle + Math.floor(thumbs.length / 2) * pitch - rail.clientWidth / 2;
+  rail.scrollLeft = (Math.floor(thumbs.length / 2) - .5) * pitch;
   const initialScroll = rail.scrollLeft;
 
   let started = false;
   let drag = null;
   let dragged = false;
-  let touching = false;
-  let settleTimer = 0;
   let frame = 0;
-  const slotAt = position => Math.min(slots.length - 1, Math.max(0, Math.floor(position / pitch)));
+  const slotAt = position => Math.min(thumbs.length - 1, Math.max(0, Math.floor((position - sideSpace) / pitch)));
   const centeredSlot = () => slotAt(rail.scrollLeft + rail.clientWidth / 2);
-  const queueSettle = () => {
-    clearTimeout(settleTimer);
-    if (!started || touching || drag) return;
-    settleTimer = setTimeout(() => {
-      rail.scrollLeft = centers[centeredSlot()] - rail.clientWidth / 2;
-    }, 120);
-  };
   const onScroll = () => {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
       if (!started && rail.scrollLeft === initialScroll) return;
       started = true;
-      const halfViewport = rail.clientWidth / 2;
-      const end = rail.scrollWidth - rail.clientWidth;
-      if (rail.scrollLeft < halfViewport) rail.scrollLeft += cycle;
-      else if (rail.scrollLeft > end - halfViewport) rail.scrollLeft -= cycle;
-      select(thumbs[centeredSlot() % thumbs.length]);
-      queueSettle();
+      select(thumbs[centeredSlot()]);
     });
   };
 
-  const touchStart = () => {
-    touching = true;
-    clearTimeout(settleTimer);
-  };
-  const touchEnd = event => {
-    touching = event.touches.length > 0;
-    queueSettle();
-  };
   const pointerDown = event => {
     dragged = false;
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    clearTimeout(settleTimer);
     drag = { id: event.pointerId, x: event.clientX };
   };
   const pointerMove = event => {
@@ -2083,7 +2053,6 @@ function mountMobileThumbRail(rail, thumbs, select) {
   const pointerEnd = event => {
     if (drag?.id !== event.pointerId) return;
     drag = null;
-    queueSettle();
   };
   const onClick = event => {
     const thumb = event.target.closest('[data-rail-slot]');
@@ -2091,14 +2060,9 @@ function mountMobileThumbRail(rail, thumbs, select) {
     const bounds = rail.getBoundingClientRect();
     const slot = thumb ? Number(thumb.dataset.railSlot)
       : slotAt(rail.scrollLeft + (event.clientX - bounds.left) * rail.clientWidth / bounds.width);
-    started = true;
-    rail.scrollLeft = centers[slot] - rail.clientWidth / 2;
-    select(thumbs[slot % thumbs.length]);
+    select(thumbs[slot]);
   };
   rail.addEventListener('scroll', onScroll, { passive: true });
-  rail.addEventListener('touchstart', touchStart, { passive: true });
-  rail.addEventListener('touchend', touchEnd, { passive: true });
-  rail.addEventListener('touchcancel', touchEnd, { passive: true });
   rail.addEventListener('click', onClick);
   rail.addEventListener('pointerdown', pointerDown);
   rail.addEventListener('pointermove', pointerMove);
@@ -2107,11 +2071,7 @@ function mountMobileThumbRail(rail, thumbs, select) {
   rail.addEventListener('pointerleave', pointerEnd);
   return () => {
     cancelAnimationFrame(frame);
-    clearTimeout(settleTimer);
     rail.removeEventListener('scroll', onScroll);
-    rail.removeEventListener('touchstart', touchStart);
-    rail.removeEventListener('touchend', touchEnd);
-    rail.removeEventListener('touchcancel', touchEnd);
     rail.removeEventListener('click', onClick);
     rail.removeEventListener('pointerdown', pointerDown);
     rail.removeEventListener('pointermove', pointerMove);
@@ -2126,6 +2086,9 @@ function mountCaseCovers(root, tapOnly = false) {
   const hoverTargets = [];
   const entranceTargets = [];
   const stopRails = [];
+  const kaikVideo = tapOnly ? null : root.querySelector('[data-case="kaik"] .case-cover-background video[data-src]');
+  const kaikCover = kaikVideo?.closest('.case-cover');
+  let kaikVideoVisible = false;
   let hoveredCover = null;
   const entranceThreshold = .55;
   const entrances = new IntersectionObserver(entries => {
@@ -2163,6 +2126,7 @@ function mountCaseCovers(root, tapOnly = false) {
     let active = null;
     let stopVideo = null;
     const hide = () => {
+      const wasOpen = !overlay.hidden;
       stopVideo?.();
       stopVideo = null;
       if (tapOnly) active?.setAttribute('aria-pressed', 'false');
@@ -2172,8 +2136,10 @@ function mountCaseCovers(root, tapOnly = false) {
       delete cover.dataset.previewOpen;
       overlay.hidden = true;
       media.replaceChildren();
+      if (cover === kaikCover && wasOpen && kaikVideoVisible) kaikVideo.play().catch(() => {});
     };
     const show = thumb => {
+      if (cover === kaikCover && overlay.hidden) kaikVideo.pause();
       stopVideo?.();
       stopVideo = null;
       if (tapOnly) {
@@ -2200,7 +2166,9 @@ function mountCaseCovers(root, tapOnly = false) {
           if (clone instanceof HTMLButtonElement) clone.tabIndex = -1;
           const width = thumb.offsetWidth;
           const height = thumb.offsetHeight;
-          const scale = Math.min((tapOnly ? media.clientWidth : 1440 * .56) / width, (tapOnly ? media.clientHeight : 800 * .59) / height);
+          const ratioX = (tapOnly ? media.clientWidth : 1440 * .56) / width;
+          const ratioY = (tapOnly ? media.clientHeight : 800 * .59) / height;
+          const scale = tapOnly && width !== height ? Math.max(ratioX, ratioY) : Math.min(ratioX, ratioY);
           Object.assign(clone.style, {
             inset: '50% auto auto 50%',
             width: width + 'px',
@@ -2222,6 +2190,12 @@ function mountCaseCovers(root, tapOnly = false) {
         const fullSize = new URL(thumb.dataset.preview, document.baseURI).href;
         const thumbnail = thumb instanceof HTMLImageElement ? thumb : thumb.querySelector('img');
         if (thumbnail?.classList.contains('case-vinyl')) art.classList.add('case-hover-vinyl');
+        if (tapOnly) {
+          const useSquareFit = image => art.toggleAttribute('data-square-preview',
+            image.naturalWidth > 0 && image.naturalWidth === image.naturalHeight);
+          if (thumbnail) useSquareFit(thumbnail);
+          art.addEventListener('load', () => useSquareFit(art));
+        }
         art.src = thumbnail?.currentSrc || thumbnail?.src || fullSize;
         media.replaceChildren(art);
         if (art.src !== fullSize) {
@@ -2311,7 +2285,9 @@ function mountCaseCovers(root, tapOnly = false) {
 
   const videos = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
-      if (isIntersecting && portfolioLoader.hidden) {
+      const visible = isIntersecting && portfolioLoader.hidden;
+      if (target === kaikVideo) kaikVideoVisible = visible;
+      if (visible && !(target === kaikVideo && kaikCover.hasAttribute('data-preview-open'))) {
         if (!target.src) target.src = target.dataset.src;
         target.play().catch(() => {});
       } else target.pause();
@@ -2339,6 +2315,8 @@ function mountCaseCovers(root, tapOnly = false) {
     stopRails.forEach(stop => stop());
     entrances.disconnect();
     root.removeEventListener('escalator-moved', watchEntrances);
+    kaikVideoVisible = false;
+    kaikVideo?.pause();
     for (const entry of hoverTargets) entry.hide();
     observer.disconnect();
     removeEventListener('portfolio-revealed', watchImages);
