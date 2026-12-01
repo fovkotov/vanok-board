@@ -21,7 +21,7 @@ export const CASE_COVERS = [
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/008da.webp" data-src="design/case-covers/current/euphoria/008da.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
         <div data-node-id="948:578" data-cover-thumbnail data-work-kind="Merch" data-name="IMG_3309 1" style="position:relative;flex:none;width:60.182px;height:80.326px">
-          <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/dfbfb.webp" data-preview-video="design/case-covers/preview-assets/euphoria/football.mp4" data-src="design/case-covers/current/euphoria/dfbfb.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
+          <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/dfbfb.webp" data-src="design/case-covers/current/euphoria/dfbfb.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
         <div data-node-id="948:579" data-cover-thumbnail data-work-kind="Letterings" data-name="Euphoria Lettering" style="position:relative;flex:none;width:80px;height:70px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/euphoria/lettering-grid.webp" data-src="design/case-covers/current/euphoria/lettering-grid.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">

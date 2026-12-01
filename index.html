@@ -1521,6 +1521,12 @@
     font: 14px Arial, sans-serif;
     pointer-events: none;
   }
+  .case:not(.mobile-case) .case-cover[data-preview-open] .case-cover-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #000;
+  }
   .case:not(.mobile-case) .case-cover[data-preview-open] :is(.case-cover-plane, .case-caption-layer)::after { visibility: visible; }
   .case:not(.mobile-case) .case-caption-layer::after {
     left: var(--case-caption-left);
