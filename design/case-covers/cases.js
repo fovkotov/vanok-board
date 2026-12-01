@@ -173,7 +173,7 @@ export const CASE_COVERS = [
   "slug": "karnaval-records",
   "figmaNode": "948:869",
   "title": "Karnaval Records",
-  "caption": "Art direction &amp; Graphic Design for Karnaval Records",
+  "caption": "Art direction &amp; Graphic Design for Carnival Records",
   "html": `
     <div data-node-id="948:869" data-name="05 · Karnaval Records" class="case-cover-plane" style="background:#111;position:relative;width:100%;height:100%">
       <div class="case-cover-background">
@@ -183,7 +183,7 @@ export const CASE_COVERS = [
           </div>
         </div>
       </div>
-      <p data-node-id="948:871" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Art direction &amp; Graphic Design for Karnaval Records</p>
+      <p data-node-id="948:871" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Art direction &amp; Graphic Design for Carnival Records</p>
       <div data-node-id="948:887" data-cover-thumbnail data-work-kind="Poster" style="position:absolute;left:364.010px;top:670.000px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/9d9d2.webp" data-src="design/case-covers/current/karnaval-records/9d9d2.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
