@@ -1815,6 +1815,9 @@ html.signoff-stamps[data-sign-layout="mobile"] .frame .sign {
   --sign-gap: 6.625;
   --sign-font: 12;
 }
+html.signoff-stamps[data-sign-layout="mobile"] .draw-sig-btn {
+  bottom: calc(24 * var(--k) + var(--vv-lift) + env(safe-area-inset-bottom, 0px));
+}
 html.signoff-stamps .sign .sign-line { width: 100%; height: var(--sign-unit); }
 html.signoff-stamps .sign p {
   top: calc(var(--sign-gap) * var(--sign-unit));

@@ -1971,7 +1971,7 @@
 
 <script type="module">
 import { CASE_COVERS } from './design/case-covers/cases.js?v=portfolio-948-978';
-import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=preview-fit';
+import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=mobile-artwork';
 import { preparePreviewVideos } from './design/case-covers/video-preview.js?v=cold-start';
 import { loadPortfolioMedia } from './design/case-covers/preload.js?v=cold-start';
 
@@ -2396,7 +2396,7 @@ const mobileTemplate = () => `
         <div class="escalator-track">${MOBILE_CASES}</div>
       </div>
       <section class="signoff" aria-label="Leave a stamp">
-        <iframe class="stamp-teaser" data-src="stub.html?embed=stamps&amp;surface=signoff&amp;layout=mobile&amp;v=tap-only" title="Sign Here — печати из тизера" loading="lazy"></iframe>
+        <iframe class="stamp-teaser" data-src="stub.html?embed=stamps&amp;surface=signoff&amp;layout=mobile&amp;v=signoff-position" title="Sign Here — печати из тизера" loading="lazy"></iframe>
       </section>
     </div>
   </div>
@@ -2492,7 +2492,7 @@ function mountEscalator(root, settings, mobile = false) {
       const edge = lastRiser && remaining * zoom * project < viewport.clientHeight * 2
         ? lastRiser.getBoundingClientRect().bottom - viewport.getBoundingClientRect().top
         : viewport.clientHeight;
-      const top = remaining === 0 ? mobileSignoffTop
+      const top = !mobile && remaining === 0 ? mobileSignoffTop
         : Math.max(mobileSignoffTop, Math.min(viewport.clientHeight, edge));
       const frame = signoff.querySelector('iframe');
       if (frame && !frame.hasAttribute('src') && remaining * zoom * project < viewport.clientHeight * 2) {
@@ -2542,7 +2542,7 @@ function mountEscalator(root, settings, mobile = false) {
     return delta - Math.sign(delta) * resistance * strength;
   }
 
-  function placeLead() {
+  function placeLead(keepAtEnd = false) {
     const zoom = Number(settings.scale) || 1;
     const target = viewport.clientHeight * settings.introStairsY / 100 + (mobile ? 2 * unit : 0);
     const savedY = y;
@@ -2565,7 +2565,7 @@ function mountEscalator(root, settings, mobile = false) {
         track.style.paddingTop = pad + 'px';
       }
     }
-    y = savedY;
+    y = keepAtEnd ? range().max : savedY;
     applyDelta(0);
     track.style.transform = `translate3d(0, ${-y}px, 0)`;
     articulate();
@@ -2731,6 +2731,7 @@ function mountEscalator(root, settings, mobile = false) {
   function onResize() {
     const nextUnit = viewport.getBoundingClientRect().width / designWidth;
     if (!nextUnit) return;
+    const keepAtEnd = mobileTrackEnd !== null && y >= mobileTrackEnd - .5 * unit;
     const ratio = nextUnit / unit;
     y *= ratio;
     velocity *= ratio;
@@ -2745,7 +2746,7 @@ function mountEscalator(root, settings, mobile = false) {
       document.body.style.setProperty('--mobile-unit', `${unit}px`);
       if (signoff) mobileSignoffTop = viewport.clientHeight - signoff.offsetHeight;
     }
-    placeLead();
+    placeLead(keepAtEnd);
   }
 
   onResize();
@@ -2794,7 +2795,7 @@ function mountEscalator(root, settings, mobile = false) {
     snapPoints = geometry.map(step => positionFor(step, step.rise / 2, center));
     const lastStep = geometry.at(-1);
     if (mobile && signoff && lastStep) {
-      mobileTrackEnd = positionFor(lastStep, lastStep.rise, mobileSignoffTop);
+      mobileTrackEnd = positionFor(lastStep, lastStep.rise, mobileSignoffTop - unit);
     }
     firstCaseY = snapPoints[0] ?? Infinity;
     const maxBackgroundZoom = Math.min(.055, 60 / Math.max(viewport.clientWidth, 1));
