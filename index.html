@@ -1537,8 +1537,8 @@
   }
   @keyframes case-vinyl-spin { to { rotate: 1turn; } }
   .case-cover .case-hover-art.case-hover-vinyl {
-    inset: 44.5% auto auto 50%;
-    width: min(56%, 472px);
+    inset: 38% auto auto 50%;
+    width: min(76%, 560px);
     height: auto;
     aspect-ratio: 1;
     translate: -50% -50%;
@@ -1555,7 +1555,7 @@
   .case-hover-preview[hidden], .case-hover-art[hidden] { display: none !important; }
   .case-hover-preview { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; pointer-events: none; clip-path: inset(0 0 24%); }
   .case-cover .case-hover-preview * { pointer-events: none !important; }
-  .case-hover-art { position: absolute; inset: 15% 22% auto; width: 56%; height: 59%; object-fit: contain; }
+  .case-hover-art { position: absolute; inset: 3% 12% auto; width: 76%; height: 70%; object-fit: contain; }
   .case-hover-group { position: absolute; left: 50%; top: 44.5%; width: 1440px; height: 800px; transform-origin: top left; transform: scale(5.45) translate(-483.43px, -727px); }
   .case-cover [data-preview-group] { pointer-events: auto; }
   .chrome a.index-link, .chrome a.soon { text-decoration: underline !important; }
@@ -1826,13 +1826,13 @@
   .mobile-case[data-case="euphoria"] { --mobile-thumb-top: 567px; }
   [data-case="euphoria"]:not(.mobile-case) .case-hover-preview { clip-path: inset(0 0 19%); }
   [data-case="euphoria"]:not(.mobile-case) .case-cover .case-hover-art {
-    inset: 6% 15% auto;
-    width: 70%;
-    height: 74%;
+    inset: 2% 10% auto;
+    width: 80%;
+    height: 77%;
   }
   [data-case="euphoria"]:not(.mobile-case) .case-cover .case-hover-art.case-hover-vinyl {
-    inset: 43% auto auto 50%;
-    width: min(60%, 520px);
+    inset: 40.5% auto auto 50%;
+    width: min(80%, 616px);
     height: auto;
   }
   @media (max-width: 700px) {
@@ -2162,8 +2162,8 @@ function mountCaseCovers(root, tapOnly = false) {
           if (clone instanceof HTMLButtonElement) clone.tabIndex = -1;
           const width = thumb.offsetWidth;
           const height = thumb.offsetHeight;
-          const ratioX = (tapOnly ? media.clientWidth : 1440 * .56) / width;
-          const ratioY = (tapOnly ? media.clientHeight : 800 * .59) / height;
+          const ratioX = (tapOnly ? media.clientWidth : 1440 * .76) / width;
+          const ratioY = (tapOnly ? media.clientHeight : 800 * .70) / height;
           const scale = tapOnly && !fitPreview && width !== height ? Math.max(ratioX, ratioY) : Math.min(ratioX, ratioY);
           Object.assign(clone.style, {
             inset: '50% auto auto 50%',
@@ -2882,7 +2882,7 @@ let mountDesktop = null;
 let onDesktopRoute = null;
 let desktopStartup = null;
 
-const bootPrints = { x: 79, depth: 91, scale: 245 };
+const bootPrints = { x: 79, depth: 52, scale: 300 };
 function applyBootPrints(prints) {
   if (!prints) return;
   prints.style.setProperty('--boot-prints-x', `${bootPrints.x}%`);
@@ -3055,7 +3055,7 @@ let dragYaw = 0, dragPitch = 0;
 let grab = null;
 
 const SCREEN_COLORS = CASE_COVERS.map(() => '#C4C4C4');
-const escalator = { introStairsY: 120.375, separateTreadColor: false, treadColor: '#D0D0D0', stepColor: '#F0F0F0', autoPlay: true, pageTheme: 1, ribs: 2, ribStrength: .1, stepH: 100, speed: .2, tread: 288, recess: 288, perspective: 1100, scale: 1.2, near: 0 };
+const escalator = { introStairsY: 135.5, separateTreadColor: false, treadColor: '#D0D0D0', stepColor: '#F0F0F0', autoPlay: true, pageTheme: 1, ribs: 2, ribStrength: .1, stepH: 100, speed: .8, tread: 640, recess: 648, perspective: 1410, scale: 1.18, near: -60 };
 
 const RIB_PRESETS = [
   {name:'01 · Гладкий', desc:'Без канавок — для сравнения', pitch:8, dark:0, light:0},
