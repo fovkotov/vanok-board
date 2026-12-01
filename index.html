@@ -1794,6 +1794,14 @@
   }
   .mobile-preview-media .case-hover-art[data-square-preview],
   .mobile-case .case-hover-preview[data-preview-fit] .case-hover-art { object-fit: contain; }
+  .mobile-case .case-hover-preview .mobile-preview-media[data-preview-crop] :is(img, video).case-hover-art {
+    inset: auto;
+    left: var(--preview-x);
+    top: var(--preview-y);
+    width: var(--preview-width);
+    height: var(--preview-height);
+    object-fit: fill;
+  }
   .mobile-case .case-cover .mobile-preview-media .case-hover-art.case-hover-vinyl {
     inset: 50% auto auto 50%;
     width: min(100%, calc(var(--preview-label-top) - 24px));
@@ -1971,7 +1979,7 @@
 
 <script type="module">
 import { CASE_COVERS } from './design/case-covers/cases.js?v=portfolio-948-978';
-import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=mobile-artwork';
+import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=mobile-preview-crops';
 import { preparePreviewVideos } from './design/case-covers/video-preview.js?v=cold-start';
 import { loadPortfolioMedia } from './design/case-covers/preload.js?v=cold-start';
 
@@ -2156,6 +2164,19 @@ function mountCaseCovers(root, tapOnly = false) {
       else captionHost.dataset.previewKind = kind;
       const fitPreview = tapOnly && thumb.hasAttribute('data-preview-fit');
       overlay.toggleAttribute('data-preview-fit', fitPreview);
+      if (tapOnly) {
+        const crop = thumb.dataset.previewCrop;
+        media.toggleAttribute('data-preview-crop', !!crop);
+        media.removeAttribute('style');
+        if (crop) {
+          const [x, y, width, height] = crop.split(' ');
+          media.style.setProperty('--preview-x', x + 'px');
+          media.style.setProperty('--preview-y', y + 'px');
+          media.style.setProperty('--preview-width', width + 'px');
+          media.style.setProperty('--preview-height', height + 'px');
+        }
+        if (thumb.dataset.previewBackground) media.style.background = thumb.dataset.previewBackground;
+      }
       root.dataset.previewHover = '';
       cover.dataset.previewOpen = '';
       overlay.hidden = false;
