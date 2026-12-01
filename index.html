@@ -1792,7 +1792,8 @@
     height: 100%;
     object-fit: cover;
   }
-  .mobile-preview-media .case-hover-art[data-square-preview] { object-fit: contain; }
+  .mobile-preview-media .case-hover-art[data-square-preview],
+  .mobile-case .case-hover-preview[data-preview-fit] .case-hover-art { object-fit: contain; }
   .mobile-case .case-cover .mobile-preview-media .case-hover-art.case-hover-vinyl {
     inset: 50% auto auto 50%;
     width: min(100%, calc(var(--preview-label-top) - 24px));
@@ -1970,7 +1971,7 @@
 
 <script type="module">
 import { CASE_COVERS } from './design/case-covers/cases.js?v=portfolio-948-978';
-import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=portfolio-948-978';
+import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=preview-fit';
 import { preparePreviewVideos } from './design/case-covers/video-preview.js?v=cold-start';
 import { loadPortfolioMedia } from './design/case-covers/preload.js?v=cold-start';
 
@@ -2153,6 +2154,8 @@ function mountCaseCovers(root, tapOnly = false) {
       const kind = tile?.dataset.workKind ?? '';
       if (label) label.textContent = kind;
       else captionHost.dataset.previewKind = kind;
+      const fitPreview = tapOnly && thumb.hasAttribute('data-preview-fit');
+      overlay.toggleAttribute('data-preview-fit', fitPreview);
       root.dataset.previewHover = '';
       cover.dataset.previewOpen = '';
       overlay.hidden = false;
@@ -2168,7 +2171,7 @@ function mountCaseCovers(root, tapOnly = false) {
           const height = thumb.offsetHeight;
           const ratioX = (tapOnly ? media.clientWidth : 1440 * .56) / width;
           const ratioY = (tapOnly ? media.clientHeight : 800 * .59) / height;
-          const scale = tapOnly && width !== height ? Math.max(ratioX, ratioY) : Math.min(ratioX, ratioY);
+          const scale = tapOnly && !fitPreview && width !== height ? Math.max(ratioX, ratioY) : Math.min(ratioX, ratioY);
           Object.assign(clone.style, {
             inset: '50% auto auto 50%',
             width: width + 'px',
