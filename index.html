@@ -1926,7 +1926,7 @@
   });
   addEventListener('portfolio-load-error', showError);
   addEventListener('portfolio-ready', () => {
-    // Paint the completed state on the lid before revealing the site.
+    // Paint the completed state before revealing the site.
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (loader.hidden || meter.getAttribute('aria-valuenow') !== '100') return;
       loader.hidden = true;
@@ -2479,6 +2479,8 @@ function mountEscalator(root, settings, mobile = false) {
   let mobileSignoffTop = 0;
   let mobileTrackEnd = null;
 
+  let viewWidth = viewport.clientWidth;
+  let viewHeight = viewport.clientHeight;
   let measuredSteps = null;
   function measureSteps() {
     const key = `${unit}|${settings.stepH}|${track.style.paddingTop}`;
@@ -2504,23 +2506,23 @@ function mountEscalator(root, settings, mobile = false) {
     const headerShift = -y * zoom * project;
     if (mobile) chrome.style.setProperty('--mobile-intro-y', `${headerShift}px`);
     else ride.style.transform = `translate3d(0, ${headerShift}px, 0)`;
-    const introDistance = Math.max(120 * unit, viewport.clientHeight * .5 - 55 * unit);
+    const introDistance = Math.max(120 * unit, viewHeight * .5 - 55 * unit);
     introScrollProgress = Math.max(0, Math.min(2, -headerShift / introDistance));
     document.documentElement.style.setProperty('--intro-header-top', `${Math.max(0, introDistance + headerShift)}px`);
     if (signoff) {
       const remaining = Math.max(0, range().max - y);
       const lastRiser = originals[originals.length - 1]?.querySelector('.step-riser');
-      const edge = lastRiser && remaining * zoom * project < viewport.clientHeight * 2
+      const edge = lastRiser && remaining * zoom * project < viewHeight * 2
         ? lastRiser.getBoundingClientRect().bottom - viewport.getBoundingClientRect().top
-        : viewport.clientHeight;
+        : viewHeight;
       const top = !mobile && remaining === 0 ? mobileSignoffTop
-        : Math.max(mobileSignoffTop, Math.min(viewport.clientHeight, edge));
+        : Math.max(mobileSignoffTop, Math.min(viewHeight, edge));
       const frame = signoff.querySelector('iframe');
-      if (frame && !frame.hasAttribute('src') && remaining * zoom * project < viewport.clientHeight * 2) {
+      if (frame && !frame.hasAttribute('src') && remaining * zoom * project < viewHeight * 2) {
         frame.src = frame.dataset.src;
       }
       signoff.style.transform = `translate3d(0, ${top - mobileSignoffTop}px, 0)`;
-      signoff.inert = top >= viewport.clientHeight;
+      signoff.inert = top >= viewHeight;
     }
   }
 
@@ -2565,7 +2567,7 @@ function mountEscalator(root, settings, mobile = false) {
 
   function placeLead(keepAtEnd = false) {
     const zoom = Number(settings.scale) || 1;
-    const target = viewport.clientHeight * settings.introStairsY / 100 + (mobile ? 2 * unit : 0);
+    const target = viewHeight * settings.introStairsY / 100 + (mobile ? 2 * unit : 0);
     const savedY = y;
     y = 0;
     track.style.transform = 'translate3d(0, 0, 0)';
@@ -2595,9 +2597,9 @@ function mountEscalator(root, settings, mobile = false) {
 
   function range() {
     if (mobileTrackEnd !== null) return { min: 0, max: mobileTrackEnd };
-    const lastStep = originals[originals.length - 1];
+    const lastStep = measureSteps().at(-1);
     if (!lastStep) return { min: 0, max: 0 };
-    const end = lastStep.offsetTop + lastStep.offsetHeight;
+    const end = lastStep.offset + Math.round(lastStep.rise);
     return { min: 0, max: Math.max(0, end) };
   }
 
@@ -2644,7 +2646,7 @@ function mountEscalator(root, settings, mobile = false) {
     if (held) return;
     let dy = event.deltaY;
     if (event.deltaMode === 1) dy *= 16;
-    else if (event.deltaMode === 2) dy *= viewport.clientHeight || innerHeight;
+    else if (event.deltaMode === 2) dy *= viewHeight || innerHeight;
     if (event.deltaMode !== 2) dy *= unit;
     dy *= WHEEL_GAIN;
     const applied = applyDelta(resistManualScroll(dy));
@@ -2750,6 +2752,9 @@ function mountEscalator(root, settings, mobile = false) {
   }
   addEventListener('message', onTeaserMessage);
   function onResize() {
+    viewHeight = viewport.clientHeight;
+    viewWidth = viewport.clientWidth;
+    measuredSteps = null;
     const nextUnit = viewport.getBoundingClientRect().width / designWidth;
     if (!nextUnit) return;
     const keepAtEnd = mobileTrackEnd !== null && y >= mobileTrackEnd - .5 * unit;
@@ -2765,7 +2770,7 @@ function mountEscalator(root, settings, mobile = false) {
     if (mobile) {
       root.style.setProperty('--mobile-cover-scale', unit);
       document.body.style.setProperty('--mobile-unit', `${unit}px`);
-      if (signoff) mobileSignoffTop = viewport.clientHeight - signoff.offsetHeight;
+      if (signoff) mobileSignoffTop = viewHeight - signoff.offsetHeight;
     }
     placeLead(keepAtEnd);
   }
@@ -2787,7 +2792,7 @@ function mountEscalator(root, settings, mobile = false) {
   }
 
   function articulate() {
-    const viewH = viewport.clientHeight;
+    const viewH = viewHeight;
     if (viewH <= 0) return;
     const sceneH = DESIGN_H * unit;
     const recess = settings.recess * unit;
@@ -2813,13 +2818,17 @@ function mountEscalator(root, settings, mobile = false) {
         ? flatOffset - projectionOrigin * maxDepth / (perspective * zoom) : recessedOffset;
       return Math.max(0, offset - faceOffset);
     }
-    snapPoints = geometry.map(step => positionFor(step, step.rise / 2, center));
-    const lastStep = geometry.at(-1);
-    if (mobile && signoff && lastStep) {
-      mobileTrackEnd = positionFor(lastStep, lastStep.rise, mobileSignoffTop - unit);
+    const projectionKey = [viewH, unit, recess, near, zoom, perspective, center, mobileSignoffTop].join('|');
+    if (measuredSteps.projectionKey !== projectionKey) {
+      measuredSteps.projectionKey = projectionKey;
+      snapPoints = geometry.map(step => positionFor(step, step.rise / 2, center));
+      const lastStep = geometry.at(-1);
+      if (mobile && signoff && lastStep) {
+        mobileTrackEnd = positionFor(lastStep, lastStep.rise, mobileSignoffTop - unit);
+      }
     }
     firstCaseY = snapPoints[0] ?? Infinity;
-    const maxBackgroundZoom = Math.min(.055, 60 / Math.max(viewport.clientWidth, 1));
+    const maxBackgroundZoom = Math.min(.055, 60 / Math.max(viewWidth, 1));
     for (const [index, background] of caseBackgrounds.entries()) {
       if (!background || motion.matches) continue;
       const approach = Math.max(0, Math.min(1, (snapPoints[index] - y) / (sceneH * .65)));
@@ -2831,9 +2840,11 @@ function mountEscalator(root, settings, mobile = false) {
     for (const {rig, rise, offset} of geometry) {
       const depth = Math.max(-maxDepth, Math.min(0, recess * (offset - y - noseY) / Math.max(rise, .01 * sceneH)));
       if (rig) {
-        rig.style.transform = `translateZ(${depth}px)`;
+        const transform = `translateZ(${depth}px)`;
+        if (rig.style.transform !== transform) rig.style.transform = transform;
         const shade = Math.min(1, Math.max(0, -depth / Math.max(recess, unit)));
-        rig.style.setProperty('--step-shade', shade.toFixed(3));
+        const opacity = shade.toFixed(3);
+        if (rig.style.getPropertyValue('--step-shade') !== opacity) rig.style.setProperty('--step-shade', opacity);
       }
     }
   }
@@ -2867,7 +2878,7 @@ function mountEscalator(root, settings, mobile = false) {
         applyDelta(STRIP_SPEED * settings.speed * scale * dt);
       }
     }
-    const layout = [y, viewport.clientWidth, viewport.clientHeight, settings.stepH,
+    const layout = [y, viewWidth, viewHeight, settings.stepH,
       settings.recess, settings.tread, settings.scale, settings.near, settings.perspective, scrollSnap.offset].join('|');
     if (layout !== lastLayout) {
       track.style.transform = `translate3d(0, ${-y}px, 0)`;
