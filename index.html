@@ -8,7 +8,7 @@
 <link rel="icon" href="design/stub/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="design/stub/apple-touch-icon.png">
 <link rel="preload" href="design/stub/models/apple-corner.glb" as="fetch" crossorigin media="(min-width: 701px)">
-<link rel="stylesheet" href="design/assets/portfolio-themes.css">
+<link rel="stylesheet" href="design/assets/portfolio-themes.css?v=teaser-pink">
 <style>
   /* Кадр 1440×800. --k переводит его пиксели во вьюпорт.
      Хедер и палитра — классический тизер (vanok-teaser/index.html): один синий вордмарк в 12px от верха. */
@@ -1556,6 +1556,13 @@
   .case-hover-preview { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; pointer-events: none; clip-path: inset(0 0 24%); }
   .case-cover .case-hover-preview * { pointer-events: none !important; }
   .case-hover-art { position: absolute; inset: 3% 12% auto; width: 76%; height: 70%; object-fit: contain; }
+  [data-case="ooes"]:not(.mobile-case) .case-hover-art[src$="/789d5-white.svg"] {
+    inset: 3% 9% auto;
+    width: 82%;
+    height: 75%;
+    object-fit: contain;
+  }
+  .mobile-case[data-case="ooes"] .mobile-preview-media img[src$="/789d5-white.svg"] { object-fit: contain; }
   .case-hover-group { position: absolute; left: 50%; top: 44.5%; width: 1440px; height: 800px; transform-origin: top left; transform: scale(5.45) translate(-483.43px, -727px); }
   .case-cover [data-preview-group] { pointer-events: auto; }
   .chrome a.index-link, .chrome a.soon { text-decoration: underline !important; }
@@ -1840,6 +1847,14 @@
     .route-dialog-copy p { font-size: 12px; }
     .route-dialog-copy { gap: 8px; }
   }
+  .chrome .theme-mark, .lettering-ride .theme-mark { display: none; }
+  html:is([data-theme="1"], [data-theme="2"], [data-theme="3"]) :is(.chrome, .lettering-ride) :is(.intro-script, .mobile-intro-regular, .mobile-intro-vanok) { display: none; }
+  html[data-theme="1"] .theme-mark.gray, html[data-theme="2"] .theme-mark.pink, html[data-theme="3"] .theme-mark.sand {
+    display: block; left: var(--letter-left); top: 0; width: var(--letter-w); filter: url(#portfolio-ink);
+  }
+  body[data-layout="mobile"] .chrome img.theme-mark {
+    left: 50%; top: 50%; width: 87%; transform: translate(-50%, -50%); translate: 0 var(--mobile-intro-y, 0px);
+  }
   .portfolio-loader {
     --loader-unit: min(var(--k), calc(100dvh / 800));
     position: fixed;
@@ -1915,6 +1930,9 @@
 </svg>
 <div id="stage" aria-hidden="true"></div>
 <header class="chrome">
+  <img class="theme-mark gray" src="design/stub/wordmark-green.svg" alt="Vanök Regular">
+  <img class="theme-mark pink" src="design/stub/wordmark-8a7e59.svg" alt="Vanök Regular">
+  <img class="theme-mark sand" src="design/stub/wordmark-star.svg" alt="Vanök Regular">
   <img class="mobile-intro-art mobile-intro-regular" src="design/assets/mobile-regular.svg" alt="Regular">
   <img class="mobile-intro-art mobile-intro-vanok" src="design/assets/mobile-vanok.svg" alt="Vanök">
   <img class="intro-script intro-script-vanok" src="design/assets/intro-vanok.svg" alt="Vanök">
@@ -1945,8 +1963,8 @@
 </script>
 
 <script type="module">
-import { CASE_COVERS } from './design/case-covers/cases.js?v=portfolio-948-978';
-import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=mobile-preview-crops';
+import { CASE_COVERS } from './design/case-covers/cases.js?v=ooes-white';
+import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=carnival-order';
 import { preparePreviewVideos } from './design/case-covers/video-preview.js?v=cold-start';
 import { loadPortfolioMedia } from './design/case-covers/preload.js?v=cold-start';
 
@@ -1997,6 +2015,7 @@ function mountMobileThumbRail(rail, thumbs, select) {
   const initialScroll = rail.scrollLeft;
 
   let started = false;
+  let tapTarget = null;
   let drag = null;
   let dragged = false;
   let frame = 0;
@@ -2008,11 +2027,16 @@ function mountMobileThumbRail(rail, thumbs, select) {
       frame = 0;
       if (!started && rail.scrollLeft === initialScroll) return;
       started = true;
+      if (tapTarget !== null) {
+        if (Math.abs(rail.scrollLeft - tapTarget) > 1) return;
+        tapTarget = null;
+      }
       select(thumbs[centeredSlot()]);
     });
   };
 
   const pointerDown = event => {
+    tapTarget = null;
     dragged = false;
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
     drag = { id: event.pointerId, x: event.clientX };
@@ -2036,8 +2060,16 @@ function mountMobileThumbRail(rail, thumbs, select) {
     const bounds = rail.getBoundingClientRect();
     const slot = thumb ? Number(thumb.dataset.railSlot)
       : slotAt(rail.scrollLeft + (event.clientX - bounds.left) * rail.clientWidth / bounds.width);
+    started = true;
     select(thumbs[slot]);
+    tapTarget = Math.min(rail.scrollWidth - rail.clientWidth, Math.max(0, slot * pitch));
+    rail.scrollTo({
+      left: tapTarget,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
   };
+  const releaseTarget = () => { tapTarget = null; };
+  rail.addEventListener('wheel', releaseTarget, { passive: true });
   rail.addEventListener('scroll', onScroll, { passive: true });
   rail.addEventListener('click', onClick);
   rail.addEventListener('pointerdown', pointerDown);
@@ -2047,6 +2079,7 @@ function mountMobileThumbRail(rail, thumbs, select) {
   rail.addEventListener('pointerleave', pointerEnd);
   return () => {
     cancelAnimationFrame(frame);
+    rail.removeEventListener('wheel', releaseTarget);
     rail.removeEventListener('scroll', onScroll);
     rail.removeEventListener('click', onClick);
     rail.removeEventListener('pointerdown', pointerDown);
@@ -2419,7 +2452,7 @@ function mountEscalator(root, settings, mobile = false) {
   const ride = document.createElement('div');
   ride.className = 'lettering-ride';
   const marks = chrome && !mobile
-    ? [...chrome.querySelectorAll(':scope > .intro-script')]
+    ? [...chrome.querySelectorAll(':scope > .intro-script, :scope > .theme-mark')]
     : [];
   const markAnchor = chrome && chrome.querySelector('.crosshair');
   marks.forEach((node) => ride.appendChild(node));

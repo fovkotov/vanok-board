@@ -50,33 +50,22 @@ export const CASE_COVERS = [
   "title": "Wild East",
   "caption": "Cover, Merch, Letterings, Vinyl for SALUKI’s Wild Ea$t Album",
   "html": `
-    <div data-node-id="948:619" data-name="::" class="case-cover-plane" style="background:#f4f4f4;position:relative;width:100%;height:100%">
-      <div class="case-cover-background">
-        <div data-node-id="948:620" data-name="we" style="position:absolute;bottom:-27px;left:0;width:1440px;height:1440px">
-          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
-            <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/wild-east/2609d.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
-            <div style="position:absolute;background:rgba(0,0,0,0.48);inset:0"></div>
-          </div>
-        </div>
-      </div>
+    <div data-node-id="948:619" data-name="::" class="case-cover-plane" style="background:#0a0a0a;position:relative;width:100%;height:100%">
       <div data-node-id="948:703" style="position:absolute;top:670px;left:calc(50% - .02px);translate:-50% 0;display:flex;gap:40px;align-items:center">
+        <div data-node-id="936:1791" data-cover-thumbnail data-work-kind="Titles" style="position:relative;flex:none;width:96.982px;height:65.435px">
+          <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/wild-east/vedma-a.webp" data-preview-video="design/board/vedma.mp4" data-src="design/case-covers/current/wild-east/vedma-a.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
+        </div>
+        <div data-node-id="936:1792" data-cover-thumbnail data-work-kind="Merch" style="position:relative;flex:none;width:45.186px;height:80.33px">
+          <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/wild-east/merch-catalog.webp?v=hd" data-src="design/case-covers/current/wild-east/merch-catalog.webp?v=hd" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
+        </div>
         <div data-node-id="936:1764" data-cover-thumbnail data-work-kind="Cover" style="position:relative;flex:none;width:64.899px;height:64.899px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/wild-east/2609d.webp" data-src="design/case-covers/current/wild-east/2609d.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
         <div data-node-id="936:1765" data-cover-thumbnail data-work-kind="Objects" style="position:relative;flex:none;width:64.899px;height:64.899px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/wild-east/objects-grid.webp" data-src="design/case-covers/current/wild-east/objects-grid.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
-        <div data-node-id="936:1791" data-cover-thumbnail data-work-kind="Titles" style="position:relative;flex:none;width:96.982px;height:65.435px">
-          <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/wild-east/vedma-a.webp" data-preview-video="design/board/vedma.mp4" data-src="design/case-covers/current/wild-east/vedma-a.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
-        </div>
         <div data-node-id="936:2001" data-cover-thumbnail data-work-kind="Titles" style="position:relative;flex:none;width:96.982px;height:65.435px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/wild-east/titles-last.webp" data-preview-video="design/board/vedma-2.mp4" data-src="design/case-covers/current/wild-east/titles-last.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
-        </div>
-        <div data-node-id="936:1792" data-cover-thumbnail data-work-kind="Merch" style="position:relative;flex:none;width:45.186px;height:80.33px">
-          <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/wild-east/merch-catalog.webp?v=hd" data-src="design/case-covers/current/wild-east/merch-catalog.webp?v=hd" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
-        </div>
-        <div data-node-id="936:1941" data-cover-thumbnail data-work-kind="Merch" style="position:relative;flex:none;width:46.088px;height:61.45px">
-          <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/wild-east/78e4d.webp" data-src="design/case-covers/current/wild-east/78e4d.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
         </div>
         <div data-node-id="936:1942" data-cover-thumbnail data-work-kind="Merch" style="position:relative;flex:none;width:65.435px;height:65.435px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/wild-east/merch-shirt.webp?v=hd" data-src="design/case-covers/current/wild-east/merch-shirt.webp?v=hd" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
@@ -184,22 +173,22 @@ export const CASE_COVERS = [
         </div>
       </div>
       <p data-node-id="948:871" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Art direction &amp; Graphic Design for Carnival Records</p>
-      <div data-node-id="948:887" data-cover-thumbnail data-work-kind="Poster" style="position:absolute;left:364.010px;top:670.000px;width:80px;height:80px">
+      <div data-node-id="948:887" data-cover-thumbnail data-work-kind="Poster" style="position:absolute;left:393.5px;top:670px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/9d9d2.webp" data-src="design/case-covers/current/karnaval-records/9d9d2.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="967:1724" data-cover-thumbnail data-work-kind="Lettering" style="position:absolute;left:484.010px;top:694.426px;width:101.985px;height:31.149px">
-        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/karnaval-records/a1e2c.svg" data-src="design/case-covers/current/karnaval-records/a1e2c.svg" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
+      <div data-node-id="1000:2058" data-cover-thumbnail data-work-kind="Poster" style="position:absolute;left:513.5px;top:670px;width:80px;height:80px">
+        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/mobile/karnaval-records/carnival-poster.webp" data-src="design/case-covers/mobile/karnaval-records/carnival-poster-thumb.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="948:892" data-cover-thumbnail data-work-kind="Drop" style="position:absolute;left:625.995px;top:670.000px;width:80px;height:80px">
+      <div data-node-id="948:892" data-cover-thumbnail data-work-kind="Drop" style="position:absolute;left:633.5px;top:670px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/6f1d3.webp" data-src="design/case-covers/current/karnaval-records/6f1d3.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="948:880" data-cover-thumbnail data-work-kind="Lettering" style="position:absolute;left:745.995px;top:698.707px;width:116.995px;height:22.585px">
-        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/karnaval-records/a5bf5.svg" data-src="design/case-covers/current/karnaval-records/a5bf5.svg" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
+      <div data-node-id="1000:2050" data-cover-thumbnail data-work-kind="Drop" style="position:absolute;left:753.5px;top:670px;width:80px;height:80px">
+        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/mobile/karnaval-records/carnival-drop.webp" data-src="design/case-covers/mobile/karnaval-records/carnival-drop-thumb.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="948:893" data-cover-thumbnail data-work-kind="Campaign" style="position:absolute;left:902.990px;top:670.000px;width:80px;height:80px">
+      <div data-node-id="948:893" data-cover-thumbnail data-work-kind="Campaign" style="position:absolute;left:873.5px;top:670px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/3b878.webp" data-src="design/case-covers/current/karnaval-records/3b878.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="967:1714" data-cover-thumbnail data-work-kind="Merch" style="position:absolute;left:1022.990px;top:670.000px;width:53px;height:80px">
+      <div data-node-id="967:1714" data-cover-thumbnail data-work-kind="Merch" style="position:absolute;left:993.5px;top:670px;width:53px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/karnaval-records/4653b.webp" data-src="design/case-covers/current/karnaval-records/4653b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
       </div>
     </div>`
@@ -337,7 +326,7 @@ export const CASE_COVERS = [
       </div>
       <p data-node-id="948:960" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Logo, lettering, covers, font, posters &amp; merch for OOES</p>
       <div data-node-id="967:1751" data-cover-thumbnail data-work-kind="Logo" style="position:absolute;left:510.001px;top:693.380px;width:79.998px;height:33.239px">
-        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/ooes/789d5.svg" data-src="design/case-covers/current/ooes/789d5.svg" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
+        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/ooes/789d5-white.svg" data-src="design/case-covers/current/ooes/789d5.svg" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
       <div data-node-id="948:969" data-cover-thumbnail data-work-kind="Lettering" style="position:absolute;left:629.999px;top:670.000px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/c25eb.webp" data-src="design/case-covers/current/ooes/c25eb.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">

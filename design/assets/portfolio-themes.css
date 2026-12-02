@@ -7,10 +7,10 @@ html[data-palette="portfolio"][data-theme="1"] {
 }
 
 html[data-palette="portfolio"][data-theme="2"] {
-  --bg: #15262e;
+  --bg: hsl(303.8182deg 100% 78.4314%);
   --board-bg: var(--bg);
-  --blue: #e3f4e8;
-  --stamp-ink: #e3f4e8;
+  --blue: #8A7E59;
+  --stamp-ink: #8A7E59;
   --stamp-opacity: 1;
 }
 
