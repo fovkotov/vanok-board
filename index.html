@@ -1963,8 +1963,8 @@
 </script>
 
 <script type="module">
-import { CASE_COVERS } from './design/case-covers/cases.js?v=ooes-white';
-import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=carnival-order';
+import { CASE_COVERS } from './design/case-covers/cases.js?v=ooes-white-thumb';
+import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=ooes-white-thumb';
 import { preparePreviewVideos } from './design/case-covers/video-preview.js?v=cold-start';
 import { loadPortfolioMedia } from './design/case-covers/preload.js?v=cold-start';
 
@@ -2428,7 +2428,7 @@ const MOBILE_DESIGN_W = 375;
 const DESIGN_H = 800;
 let introScrollProgress = 0;
 const STRIP_SPEED = 60;
-const scrollSnap = { scope: 'all', strength: 61, distance: 50, offset: 0 };
+const scrollSnap = { scope: 'off', strength: 0, distance: 50, offset: 0 };
 function escalatorTouchBlocked(target) {
   return target instanceof Element && !!target.closest(
     'a, button, input, textarea, select, summary, label, .sig-modal, .stamp-panel'
@@ -2469,9 +2469,6 @@ function mountEscalator(root, settings, mobile = false) {
   const dragSamples = [];
   let velocity = 0;
   let coasting = false;
-  const wheelSamples = [];
-  let lastWheelAt = 0;
-  let wheelLive = false;
   let firstCaseY = Infinity;
   let snapPoints = [];
   let escalatorStarted = false;
@@ -2533,12 +2530,10 @@ function mountEscalator(root, settings, mobile = false) {
     if (mobile) chrome.style.removeProperty('--mobile-intro-y');
   }
 
-  const WHEEL_GAIN = 1;
   const INERTIA_TAU = 0.28;
   const INERTIA_STOP = 18;
   const INERTIA_V_CAP = 1600;
   const SAMPLE_MS = 100;
-  const WHEEL_GAP_MS = 70;
   function noteManualScroll(delta) {
     if (delta !== 0) escalatorStarted = y >= firstCaseY - 1;
   }
@@ -2647,29 +2642,10 @@ function mountEscalator(root, settings, mobile = false) {
     let dy = event.deltaY;
     if (event.deltaMode === 1) dy *= 16;
     else if (event.deltaMode === 2) dy *= viewHeight || innerHeight;
-    if (event.deltaMode !== 2) dy *= unit;
-    dy *= WHEEL_GAIN;
     const applied = applyDelta(resistManualScroll(dy));
-    const now = performance.now();
     noteManualScroll(applied);
     coasting = false;
-    const notch = event.deltaMode !== 0;
-    if (notch || y < firstCaseY) {
-      velocity = 0;
-      wheelLive = false;
-      wheelSamples.length = 0;
-      return;
-    }
-    pushSample(wheelSamples, applied, now);
-    lastWheelAt = now;
-    const avg = wheelSamples.reduce((acc, sample) => acc + Math.abs(sample.dy), 0) / wheelSamples.length;
-    if (wheelSamples.length >= 2 && avg < 70 * unit) {
-      velocity = velocityFrom(wheelSamples);
-      wheelLive = true;
-    } else {
-      velocity = 0;
-      wheelLive = false;
-    }
+    velocity = 0;
   }
 
   function onTouchStart(event) {
@@ -2684,9 +2660,7 @@ function mountEscalator(root, settings, mobile = false) {
     };
     dragSamples.length = 0;
     coasting = false;
-    wheelLive = false;
     velocity = 0;
-    wheelSamples.length = 0;
   }
 
   function onTouchMove(event) {
@@ -2712,7 +2686,6 @@ function mountEscalator(root, settings, mobile = false) {
     held.x = t.clientX;
     held.y = t.clientY;
     coasting = false;
-    wheelLive = false;
     velocity = 0;
   }
 
@@ -2743,7 +2716,7 @@ function mountEscalator(root, settings, mobile = false) {
       return;
     }
     if (event.data?.type === 'vanok-scroll') {
-      coasting = false; wheelLive = false; velocity = 0;
+      coasting = false; velocity = 0;
       applyDelta(Number(event.data.delta) || 0);
     }
     if (event.data?.type === 'vanok-settings') {
@@ -2763,7 +2736,6 @@ function mountEscalator(root, settings, mobile = false) {
     velocity *= ratio;
     if (ratio !== 1) {
       dragSamples.length = 0;
-      wheelSamples.length = 0;
     }
     unit = nextUnit;
     viewport.style.setProperty('--scene-unit', `${unit}px`);
@@ -2856,13 +2828,6 @@ function mountEscalator(root, settings, mobile = false) {
     last = now;
     if (held) {
       // The finger already moved y one-to-one.
-    } else if (wheelLive) {
-      if (now - lastWheelAt > WHEEL_GAP_MS) {
-        const speed = velocity;
-        wheelLive = false;
-        wheelSamples.length = 0;
-        armCoast(speed);
-      }
     } else if (coasting) {
       velocity *= Math.exp(-dt / INERTIA_TAU);
       const step = velocity * dt;

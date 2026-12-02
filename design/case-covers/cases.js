@@ -326,7 +326,7 @@ export const CASE_COVERS = [
       </div>
       <p data-node-id="948:960" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Logo, lettering, covers, font, posters &amp; merch for OOES</p>
       <div data-node-id="967:1751" data-cover-thumbnail data-work-kind="Logo" style="position:absolute;left:510.001px;top:693.380px;width:79.998px;height:33.239px">
-        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/ooes/789d5-white.svg" data-src="design/case-covers/current/ooes/789d5.svg" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
+        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/ooes/789d5-white.svg" data-src="design/case-covers/current/ooes/789d5-white.svg" style="background:#000;position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
       <div data-node-id="948:969" data-cover-thumbnail data-work-kind="Lettering" style="position:absolute;left:629.999px;top:670.000px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/c25eb.webp" data-src="design/case-covers/current/ooes/c25eb.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
