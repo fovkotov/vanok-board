@@ -1528,18 +1528,25 @@
   .case-cover-plane img { max-width: none; user-select: none; }
   .case-cover-caption { max-width: none !important; font-weight: 400; text-shadow: none !important; }
 
-  .case-cover [data-work-kind] {
-    --thumb-delay: 0ms;
-    isolation: isolate;
+  .case-cover [data-work-kind] { isolation: isolate; }
+  .case-cover[data-thumb-entrance="waiting"] [data-work-kind] {
+    visibility: hidden;
   }
-  .case-cover[data-thumb-entrance="waiting"] [data-work-kind] { opacity: 0; }
-  .case-cover[data-thumb-entrance="arrived"] [data-work-kind] {
-    animation: case-thumb-arrival 620ms cubic-bezier(.2,.72,.28,1) var(--thumb-delay) both;
+  .step-thumb-flight {
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--riser-w) / 2);
+    width: var(--riser-w);
+    height: var(--step-h);
+    transform-style: preserve-3d;
+    pointer-events: none;
   }
-  @keyframes case-thumb-arrival {
-    0% { opacity: 0; translate: 0 230px; }
-    64% { opacity: 1; translate: 0 -12px; }
-    100% { opacity: 1; translate: 0 0; }
+  .step-thumb-flight img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: contain;
+    backface-visibility: hidden;
   }
   .case-cover [data-work-kind] > * { transition: translate 160ms ease-out; }
   .case:not(.mobile-case) .case-cover [data-thumb-active] > * { translate: 0 -8px; }
@@ -1579,10 +1586,9 @@
     animation: case-vinyl-spin 7s linear infinite;
   }
   @media (prefers-reduced-motion: reduce) {
-    .case-cover[data-thumb-entrance] [data-work-kind], .case-cover .case-hover-art.case-hover-vinyl {
-      opacity: 1;
-      animation: none;
-    }
+    .case-cover[data-thumb-entrance="waiting"] [data-work-kind] { visibility: visible; }
+    .step-thumb-flight { display: none; }
+    .case-cover .case-hover-art.case-hover-vinyl { animation: none; }
     .case-cover [data-work-kind] > * { transition: none; }
   }
   .case-cover [data-preview] { pointer-events: auto !important; cursor: zoom-in; }
@@ -2131,6 +2137,8 @@ function mountMobileThumbRail(rail, thumbs, select) {
     drag = null;
   };
   const onClick = event => {
+    if (rail.closest('[data-thumb-entrance="waiting"]') &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const thumb = event.target.closest('[data-rail-slot]');
     if (dragged && event.detail !== 0) return;
     const bounds = rail.getBoundingClientRect();
@@ -2166,23 +2174,150 @@ function mountMobileThumbRail(rail, thumbs, select) {
   };
 }
 
+function mountThumbFlights(root) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const cases = [];
+  const targets = new WeakMap();
+
+  function stage(entry) {
+    if (entry.layer || entry.arrived || reducedMotion.matches) return;
+    const { cover, plane, tread, tiles } = entry;
+    const planeBox = plane.getBoundingClientRect();
+    const width = cover.clientWidth;
+    const depth = tread.offsetHeight;
+    if (!planeBox.width || !width || !depth) return;
+
+    const scale = width / planeBox.width;
+    const layer = document.createElement('div');
+    layer.className = 'step-thumb-flight';
+    layer.setAttribute('aria-hidden', 'true');
+    const cards = [];
+    for (const tile of tiles) {
+      const img = tile.querySelector('img');
+      const src = img?.getAttribute('src') || img?.dataset.src;
+      const bounds = tile.getBoundingClientRect();
+      // Leave clipped rail items in the rail until the visible cards have landed.
+      if (!src || bounds.left < planeBox.left - 1 || bounds.right > planeBox.right + 1) continue;
+      cards.push({
+        src, fit: img.style.objectFit,
+        width: bounds.width * scale, height: bounds.height * scale,
+        x: (bounds.left + bounds.width / 2 - planeBox.left) * scale,
+        y: (bounds.top + bounds.height / 2 - planeBox.top) * scale,
+      });
+    }
+    for (const [index, card] of cards.entries()) {
+      const img = new Image();
+      img.alt = '';
+      img.decoding = 'async';
+      img.src = card.src;
+      const x = width / 2 + (card.x - width / 2) * .78 - card.width / 2;
+      const z = -depth * (index % 2 === 0 ? .43 : .62);
+      card.rest = `translate3d(${x}px, ${-card.height / 2 - 2}px, ${z}px) rotateX(-90deg) scale(.8)`;
+      img.style.width = `${card.width}px`;
+      img.style.height = `${card.height}px`;
+      if (card.fit) img.style.objectFit = card.fit;
+      img.style.transform = card.rest;
+      card.img = img;
+      layer.append(img);
+    }
+    entry.cards = cards;
+    entry.layer = layer;
+    tread.parentElement.append(layer);
+  }
+
+  function finish(entry) {
+    delete entry.cover.dataset.thumbEntrance;
+    entry.layer?.remove();
+    entry.layer = null;
+    for (const { animation } of entry.cards) animation?.cancel();
+    entry.cards = [];
+  }
+
+  function launch(entry) {
+    if (entry.arrived) return;
+    stage(entry);
+    entry.arrived = true;
+    if (reducedMotion.matches) {
+      finish(entry);
+      return;
+    }
+    const animations = [];
+    for (const [index, card] of entry.cards.entries()) {
+      if (!card.img.complete || !card.img.naturalWidth) {
+        card.img.hidden = true;
+        continue;
+      }
+      const x = card.x - card.width / 2;
+      const y = card.y - card.height / 2;
+      const drift = (index % 2 === 0 ? -1 : 1) * card.width * .22;
+      const animation = card.img.animate([
+        { transform: card.rest },
+        { transform: `translate3d(${x + drift}px, ${-card.height * .6}px, ${card.height * .6}px) rotateX(-26deg) scale(1)`, offset: .36 },
+        { transform: `translate3d(${x}px, ${y}px, 2px) rotateX(0deg) scale(1)` },
+      ], { duration: 510, delay: index * 19, easing: 'cubic-bezier(.27,.58,.34,1)', fill: 'both' });
+      card.animation = animation;
+      animations.push(animation.finished.catch(() => {}));
+    }
+    if (animations.length) Promise.all(animations).then(() => finish(entry));
+    else finish(entry);
+  }
+
+  const staging = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      const entry = targets.get(target);
+      stage(entry);
+      if (entry.layer) staging.unobserve(target);
+    }
+  }, { rootMargin: '55% 0px' });
+  const launches = new IntersectionObserver(entries => {
+    for (const { target, intersectionRatio } of entries) {
+      if (intersectionRatio < .35) continue;
+      const entry = targets.get(target);
+      launches.unobserve(target);
+      staging.unobserve(entry.tread);
+      launch(entry);
+    }
+  }, { threshold: .35 });
+
+  function watch() {
+    if (reducedMotion.matches) {
+      cases.forEach(finish);
+      return;
+    }
+    for (const entry of cases) {
+      staging.observe(entry.tread);
+      launches.observe(entry.target);
+    }
+  }
+  root.addEventListener('escalator-moved', watch, { once: true });
+  return {
+    add(cover, plane, tiles, target) {
+      const tread = cover.closest('.step-rig').querySelector('.step-tread');
+      const entry = { cover, plane, tiles, target, tread, cards: [] };
+      targets.set(tread, entry);
+      targets.set(target, entry);
+      cases.push(entry);
+      cover.dataset.thumbEntrance = 'waiting';
+    },
+    stop() {
+      root.removeEventListener('escalator-moved', watch);
+      staging.disconnect();
+      launches.disconnect();
+      cases.forEach(finish);
+    },
+  };
+}
+
 function mountCaseCovers(root, tapOnly = false) {
   const covers = [...root.querySelectorAll('.case-cover')];
   const hoverTargets = [];
-  const entranceTargets = [];
+  const flights = mountThumbFlights(root);
   const stopRails = [];
   const kaikVideo = tapOnly ? null : root.querySelector('[data-case="kaik"] .case-cover-background video[data-src]');
   const kaikCover = kaikVideo?.closest('.case-cover');
   let kaikVideoVisible = false;
   let hoveredCover = null;
-  const entranceThreshold = .55;
-  const entrances = new IntersectionObserver(entries => {
-    for (const {target, intersectionRatio} of entries) {
-      if (intersectionRatio < entranceThreshold || !portfolioLoader.hidden) continue;
-      target.closest('.case-cover').dataset.thumbEntrance = 'arrived';
-      entrances.unobserve(target);
-    }
-  }, { threshold: entranceThreshold });
   for (const cover of covers) {
     const plane = cover.querySelector('.case-cover-plane');
     const captionHost = cover.querySelector('.case-caption-layer') || plane;
@@ -2202,11 +2337,6 @@ function mountCaseCovers(root, tapOnly = false) {
     const tileFor = thumb => thumb?.closest('[data-work-kind]');
     const rail = tapOnly ? plane.querySelector('.mobile-thumb-scroll') : null;
     const entranceTarget = rail || tileFor(thumbs[Math.floor(thumbs.length / 2)]);
-    if (entranceTarget) entranceTargets.push(entranceTarget);
-    cover.dataset.thumbEntrance = 'waiting';
-    thumbs.forEach((thumb, index) => {
-      tileFor(thumb)?.style.setProperty('--thumb-delay', `${index * 42}ms`);
-    });
     const showVideo = preparePreviewVideos(plane, false);
     let active = null;
     let stopVideo = null;
@@ -2320,6 +2450,7 @@ function mountCaseCovers(root, tapOnly = false) {
     } else {
       for (const thumb of thumbs) thumb.addEventListener('click', () => entry.show(thumb));
     }
+    if (entranceTarget) flights.add(cover, plane, [...new Set(thumbs.map(tileFor).filter(Boolean))], entranceTarget);
     cover.addEventListener('click', event => {
       if (!event.target.closest('.mobile-thumb-scroll, [data-preview], [data-preview-group]')) {
         if (tapOnly) clearHover();
@@ -2328,16 +2459,15 @@ function mountCaseCovers(root, tapOnly = false) {
     });
   }
 
-  const watchEntrances = () => entranceTargets.forEach(target => entrances.observe(target));
-  root.addEventListener('escalator-moved', watchEntrances, { once: true });
-
   // The perspective track can win native hit testing in front of its recessed faces.
   // Use screen coordinates so scaled hit padding stays consistent across step depths.
   function thumbnailAt(thumbs, coverBounds, x, y, padding) {
     const rows = [[], []];
     const middle = coverBounds.top + coverBounds.height / 2;
     for (const thumb of thumbs) {
-      const bounds = (thumb.closest('[data-cover-thumbnail]') || thumb).getBoundingClientRect();
+      const tile = thumb.closest('[data-work-kind]') || thumb;
+      if (tile.closest('[data-thumb-entrance="waiting"]') && !matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+      const bounds = tile.getBoundingClientRect();
       if (!bounds.width || !bounds.height) continue;
       const {left, right, top, bottom} = bounds;
       if (x >= left && x < right && y >= top && y < bottom) return thumb;
@@ -2429,8 +2559,7 @@ function mountCaseCovers(root, tapOnly = false) {
   else addEventListener('portfolio-revealed', watchImages, { once: true });
   return () => {
     stopRails.forEach(stop => stop());
-    entrances.disconnect();
-    root.removeEventListener('escalator-moved', watchEntrances);
+    flights.stop();
     kaikVideoVisible = false;
     kaikVideo?.pause();
     for (const entry of hoverTargets) entry.hide();
