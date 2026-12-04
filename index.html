@@ -25,7 +25,6 @@
     --step-pct: 100;
     --tread-depth: 288;
     --shaft-perspective: 1100;
-    --step-shade: 0;
   }
   * { box-sizing: border-box; }
 
@@ -540,8 +539,20 @@
     transform: rotateX(-90deg);
     background: #adadad;
   }
+  .step-tread::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    --tread-yellow: rgb(255 198 16 / 70%);
+    background:
+      linear-gradient(var(--tread-yellow), var(--tread-yellow)) left / 7% 100% no-repeat,
+      linear-gradient(var(--tread-yellow), var(--tread-yellow)) right / 7% 100% no-repeat,
+      linear-gradient(var(--tread-yellow), var(--tread-yellow)) bottom center / 86% 22% no-repeat;
+    pointer-events: none;
+  }
   .step-boot-prints {
     position: absolute;
+    z-index: 1;
     top: var(--boot-prints-depth, 50%);
     left: var(--boot-prints-x, 50%);
     width: min(calc(150 * var(--scene-unit)), 22%);
@@ -1474,6 +1485,18 @@
   :is(.intro-script, .mobile-intro-art, .route-dialog-close img, .route-dialog-copy img) {
     filter: url(#portfolio-ink);
   }
+  @keyframes intro-lettering-write {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body[data-lettering-revealed] :is(.intro-script, .mobile-intro-vanok, .mobile-intro-regular, .theme-mark) {
+      animation: intro-lettering-write 620ms ease-out backwards;
+    }
+    body[data-lettering-revealed] :is(.intro-script-regular, .mobile-intro-regular) {
+      animation-delay: 320ms;
+    }
+  }
   .intro-script-vanok { left: 41.94%; top: 0; }
   .intro-script-regular { left: 62.54%; top: calc(41 * var(--k)); }
   @media(max-width:700px) {
@@ -1486,10 +1509,7 @@
   /* Editable case covers, scaled uniformly from the Figma 1440 × 800 layout. */
   .case-cover { position: absolute; inset: 0; z-index: 1; overflow: hidden; container-type: size; }
   .case-cover-plane { width: 1440px !important; height: 800px !important; transform: scale(calc(100cqw / 1440px)); transform-origin: top left; overflow: hidden; }
-  .case-cover-background, .mobile-case-background { position: absolute; inset: 0; pointer-events: none; scale: var(--case-bg-scale, 1); }
-  @media (prefers-reduced-motion: reduce) {
-    .case-cover-background, .mobile-case-background { scale: none; }
-  }
+  .case-cover-background, .mobile-case-background { position: absolute; inset: 0; pointer-events: none; }
   .step-tread, .step-nose, .lettering-ride { pointer-events: none; }
   .case-cover-plane img { max-width: none; user-select: none; }
   .case-cover-caption { max-width: none !important; font-weight: 400; text-shadow: none !important; }
@@ -1556,11 +1576,19 @@
   .case-hover-preview { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; pointer-events: none; clip-path: inset(0 0 24%); }
   .case-cover .case-hover-preview * { pointer-events: none !important; }
   .case-hover-art { position: absolute; inset: 3% 12% auto; width: 76%; height: 70%; object-fit: contain; }
-  [data-case="ooes"]:not(.mobile-case) .case-hover-art[src$="/789d5-white.svg"] {
-    inset: 3% 9% auto;
-    width: 82%;
-    height: 75%;
-    object-fit: contain;
+  .case:not(.mobile-case) .case-hover-preview {
+    inset: 24px 24px 154px;
+    clip-path: none;
+  }
+  .case:not(.mobile-case) .case-hover-art {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .case:not(.mobile-case) .case-cover .case-hover-art.case-hover-vinyl {
+    inset: 50% auto auto 50%;
+    width: min(100%, 622px);
+    height: auto;
   }
   .mobile-case[data-case="ooes"] .mobile-preview-media img[src$="/789d5-white.svg"] { object-fit: contain; }
   .case-hover-group { position: absolute; left: 50%; top: 44.5%; width: 1440px; height: 800px; transform-origin: top left; transform: scale(5.45) translate(-483.43px, -727px); }
@@ -1723,6 +1751,16 @@
       0 0 / calc(8 * var(--scene-unit)) 100% repeat-x;
   }
   html[data-palette="portfolio"][data-theme="1"] .escalator .step-tread::before { display: none; }
+  html[data-palette="portfolio"] body .escalator .step-tread {
+    background-image: url("design/steps/tread-metal.png");
+    background-size: calc(64 * var(--scene-unit)) calc(64 * var(--scene-unit));
+    background-repeat: repeat;
+  }
+  html[data-palette="portfolio"][data-theme="1"] body .escalator .step-tread {
+    background-color: #555;
+    background-blend-mode: multiply;
+  }
+  html[data-palette="portfolio"] body .escalator .step-tread::before { display: none; }
   .mobile-case .case-cover { background: #111; container-type: inline-size; }
   .mobile-case .case-cover-plane {
     width: 375px !important;
@@ -1831,17 +1869,6 @@
   }
 
   .mobile-case[data-case="euphoria"] { --mobile-thumb-top: 567px; }
-  [data-case="euphoria"]:not(.mobile-case) .case-hover-preview { clip-path: inset(0 0 19%); }
-  [data-case="euphoria"]:not(.mobile-case) .case-cover .case-hover-art {
-    inset: 2% 10% auto;
-    width: 80%;
-    height: 77%;
-  }
-  [data-case="euphoria"]:not(.mobile-case) .case-cover .case-hover-art.case-hover-vinyl {
-    inset: 40.5% auto auto 50%;
-    width: min(80%, 616px);
-    height: auto;
-  }
   @media (max-width: 700px) {
     .route-dialog { --route-column: min(327px, calc(100% - 48px)); }
     .route-dialog-copy p { font-size: 12px; }
@@ -1867,13 +1894,11 @@
     touch-action: none;
   }
   .portfolio-loader[hidden] { display: none; }
-  .portfolio-loader-scene { position: absolute; width: clamp(100vw, calc(100dvh * 16 / 9), 118vw); aspect-ratio: 16 / 9; container-type: inline-size; }
-  .portfolio-loader-art { display: block; width: 100%; height: 100%; }
+  .portfolio-loader-scene { position: absolute; inset: 0; }
+  .portfolio-loader-scene picture { display: block; width: 100%; height: 100%; }
+  .portfolio-loader-art { object-fit: cover; display: block; width: 100%; height: 100%; }
   .portfolio-loader-error { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); background: #e9e9e9; color: #0a1ae9; padding: .75em; text-align: center; }
   .portfolio-loader-error button { color: inherit; font: inherit; cursor: pointer; }
-  @media (max-width: 700px), (max-width: 1024px) and (orientation: portrait) and (pointer: coarse) {
-    .portfolio-loader-scene { width: clamp(100vw, calc(100dvh * 9 / 16), 128vw); aspect-ratio: 9 / 16; }
-  }
 </style>
 </head>
 <body data-route="board">
@@ -1912,6 +1937,8 @@
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (loader.hidden || meter.getAttribute('aria-valuenow') !== '100') return;
       loader.hidden = true;
+      document.body.dataset.letteringRevealed = '';
+      setTimeout(() => delete document.body.dataset.letteringRevealed, 1000);
       dispatchEvent(new Event('portfolio-revealed'));
     }));
   });
@@ -1963,8 +1990,8 @@
 </script>
 
 <script type="module">
-import { CASE_COVERS } from './design/case-covers/cases.js?v=ooes-white-thumb';
-import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=ooes-white-thumb';
+import { CASE_COVERS } from './design/case-covers/cases.js?v=ooes-transparent';
+import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=ooes-transparent';
 import { preparePreviewVideos } from './design/case-covers/video-preview.js?v=cold-start';
 import { loadPortfolioMedia } from './design/case-covers/preload.js?v=cold-start';
 
@@ -2190,8 +2217,8 @@ function mountCaseCovers(root, tapOnly = false) {
           if (clone instanceof HTMLButtonElement) clone.tabIndex = -1;
           const width = thumb.offsetWidth;
           const height = thumb.offsetHeight;
-          const ratioX = (tapOnly ? media.clientWidth : 1440 * .76) / width;
-          const ratioY = (tapOnly ? media.clientHeight : 800 * .70) / height;
+          const ratioX = media.clientWidth / width;
+          const ratioY = media.clientHeight / height;
           const scale = tapOnly && !fitPreview && width !== height ? Math.max(ratioX, ratioY) : Math.min(ratioX, ratioY);
           Object.assign(clone.style, {
             inset: '50% auto auto 50%',
@@ -2285,8 +2312,24 @@ function mountCaseCovers(root, tapOnly = false) {
     hoveredCover?.hide();
     hoveredCover = null;
   }
-  function onHover(event) {
+  let hoverFrame = 0;
+  let lastPointer = null;
+  function queueHover(event) {
     if (event.pointerType === 'touch') return;
+    lastPointer = event;
+    if (hoverFrame) return;
+    hoverFrame = requestAnimationFrame(() => {
+      hoverFrame = 0;
+      if (lastPointer) onHover(lastPointer);
+    });
+  }
+  function stopHover() {
+    lastPointer = null;
+    cancelAnimationFrame(hoverFrame);
+    hoverFrame = 0;
+    clearHover();
+  }
+  function onHover(event) {
     const {clientX: x, clientY: y} = event;
     if (event.target.closest?.('.escalator') && !event.target.closest('.signoff')) {
       for (const entry of hoverTargets) {
@@ -2303,8 +2346,8 @@ function mountCaseCovers(root, tapOnly = false) {
     clearHover();
   }
   if (!tapOnly) {
-    window.addEventListener('pointermove', onHover, true);
-    document.documentElement.addEventListener('pointerleave', clearHover);
+    window.addEventListener('pointermove', queueHover, true);
+    document.documentElement.addEventListener('pointerleave', stopHover);
   }
 
   const videos = new IntersectionObserver(entries => {
@@ -2346,8 +2389,9 @@ function mountCaseCovers(root, tapOnly = false) {
     removeEventListener('portfolio-revealed', watchImages);
     videos.disconnect();
     removeEventListener('portfolio-revealed', watchVideos);
-    window.removeEventListener('pointermove', onHover, true);
-    document.documentElement.removeEventListener('pointerleave', clearHover);
+    stopHover();
+    window.removeEventListener('pointermove', queueHover, true);
+    document.documentElement.removeEventListener('pointerleave', stopHover);
     delete root.dataset.previewHover;
   };
 }
@@ -2458,7 +2502,6 @@ function mountEscalator(root, settings, mobile = false) {
   marks.forEach((node) => ride.appendChild(node));
   viewport.appendChild(ride);
   const originals = [...track.children].filter((el) => el.classList.contains('case'));
-  const caseBackgrounds = originals.map(step => step.querySelector('.case-cover-background, .mobile-case-background'));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let alive = true;
   let y = 0;
@@ -2494,6 +2537,8 @@ function mountEscalator(root, settings, mobile = false) {
     return measuredSteps.geometry;
   }
 
+  let lastIntroHeaderTop = null;
+  let lastSignoffTop = null;
   function syncLettering() {
     const zoom = Number(settings.scale) || 1;
     const near = Number(settings.near) || 0;
@@ -2505,7 +2550,11 @@ function mountEscalator(root, settings, mobile = false) {
     else ride.style.transform = `translate3d(0, ${headerShift}px, 0)`;
     const introDistance = Math.max(120 * unit, viewHeight * .5 - 55 * unit);
     introScrollProgress = Math.max(0, Math.min(2, -headerShift / introDistance));
-    document.documentElement.style.setProperty('--intro-header-top', `${Math.max(0, introDistance + headerShift)}px`);
+    const introHeaderTop = Math.max(0, introDistance + headerShift);
+    if (introHeaderTop !== lastIntroHeaderTop) {
+      document.documentElement.style.setProperty('--intro-header-top', `${introHeaderTop}px`);
+      lastIntroHeaderTop = introHeaderTop;
+    }
     if (signoff) {
       const remaining = Math.max(0, range().max - y);
       const lastRiser = originals[originals.length - 1]?.querySelector('.step-riser');
@@ -2518,8 +2567,13 @@ function mountEscalator(root, settings, mobile = false) {
       if (frame && !frame.hasAttribute('src') && remaining * zoom * project < viewHeight * 2) {
         frame.src = frame.dataset.src;
       }
-      signoff.style.transform = `translate3d(0, ${top - mobileSignoffTop}px, 0)`;
-      signoff.inert = top >= viewHeight;
+      const signoffOffset = top - mobileSignoffTop;
+      if (signoffOffset !== lastSignoffTop) {
+        signoff.style.transform = `translate3d(0, ${signoffOffset}px, 0)`;
+        lastSignoffTop = signoffOffset;
+      }
+      const inert = top >= viewHeight;
+      if (signoff.inert !== inert) signoff.inert = inert;
     }
   }
 
@@ -2565,7 +2619,6 @@ function mountEscalator(root, settings, mobile = false) {
     const target = viewHeight * settings.introStairsY / 100 + (mobile ? 2 * unit : 0);
     const savedY = y;
     y = 0;
-    track.style.transform = 'translate3d(0, 0, 0)';
     let pad = target;
     track.style.paddingTop = pad + 'px';
     const riser = originals[0] && originals[0].querySelector('.step-riser');
@@ -2585,7 +2638,6 @@ function mountEscalator(root, settings, mobile = false) {
     }
     y = keepAtEnd ? range().max : savedY;
     applyDelta(0);
-    track.style.transform = `translate3d(0, ${-y}px, 0)`;
     articulate();
     syncLettering();
   }
@@ -2767,7 +2819,6 @@ function mountEscalator(root, settings, mobile = false) {
     const viewH = viewHeight;
     if (viewH <= 0) return;
     const sceneH = DESIGN_H * unit;
-    const recess = settings.recess * unit;
     const zoom = Number(settings.scale) || 1;
     const perspective = settings.perspective * unit;
     const near = settings.near * unit;
@@ -2775,24 +2826,26 @@ function mountEscalator(root, settings, mobile = false) {
     const perspectiveY = viewH / 2 - .26 * sceneH;
     const stageY = viewH / 2 - .04 * sceneH;
     const noseY = viewH / 2 + .22 * sceneH;
-    const maxDepth = Math.max(recess, unit) * 8;
     const geometry = measureSteps();
+    const depthSlope = settings.tread * unit / Math.max(geometry[0]?.rise || 0, .01 * sceneH);
+    const baseDepth = -depthSlope * noseY + (settings.tread - settings.recess) * unit;
+    const trackDepth = baseDepth - depthSlope * y;
+    track.style.transform = `translate3d(0, ${-y}px, ${trackDepth}px)`;
+
     function positionFor({rise, offset}, anchor, target) {
       const projectionOrigin = perspectiveY - target;
       const scaleOffset = (1 - zoom) * stageY + zoom * anchor;
-      const depthSlope = recess / Math.max(rise, .01 * sceneH);
-      // Solve for the track position that projects the face anchor onto the target.
-      const flatOffset = (target + projectionOrigin * near / perspective - scaleOffset) / zoom;
-      const recessedOffset = (zoom * flatOffset - projectionOrigin * depthSlope * noseY / perspective)
+      const faceOffset = (target - scaleOffset + projectionOrigin * (near + baseDepth) / perspective)
         / (zoom - projectionOrigin * depthSlope / perspective);
-      const limit = noseY - maxDepth / (depthSlope || 1);
-      const faceOffset = flatOffset >= noseY ? flatOffset : recessedOffset < limit
-        ? flatOffset - projectionOrigin * maxDepth / (perspective * zoom) : recessedOffset;
       return Math.max(0, offset - faceOffset);
     }
-    const projectionKey = [viewH, unit, recess, near, zoom, perspective, center, mobileSignoffTop].join('|');
+    const projectionKey = [viewH, unit, depthSlope, baseDepth, near, zoom, perspective, center, mobileSignoffTop].join('|');
     if (measuredSteps.projectionKey !== projectionKey) {
       measuredSteps.projectionKey = projectionKey;
+      for (const step of geometry) {
+        step.depth = depthSlope * step.offset;
+        if (step.rig) step.rig.style.transform = `translateZ(${step.depth}px)`;
+      }
       snapPoints = geometry.map(step => positionFor(step, step.rise / 2, center));
       const lastStep = geometry.at(-1);
       if (mobile && signoff && lastStep) {
@@ -2800,24 +2853,11 @@ function mountEscalator(root, settings, mobile = false) {
       }
     }
     firstCaseY = snapPoints[0] ?? Infinity;
-    const maxBackgroundZoom = Math.min(.055, 60 / Math.max(viewWidth, 1));
-    for (const [index, background] of caseBackgrounds.entries()) {
-      if (!background || motion.matches) continue;
-      const approach = Math.max(0, Math.min(1, (snapPoints[index] - y) / (sceneH * .65)));
-      const scale = (1 + maxBackgroundZoom * approach ** 2).toFixed(4);
-      if (background.style.getPropertyValue('--case-bg-scale') !== scale) {
-        background.style.setProperty('--case-bg-scale', scale);
-      }
-    }
-    for (const {rig, rise, offset} of geometry) {
-      const depth = Math.max(-maxDepth, Math.min(0, recess * (offset - y - noseY) / Math.max(rise, .01 * sceneH)));
-      if (rig) {
-        const transform = `translateZ(${depth}px)`;
-        if (rig.style.transform !== transform) rig.style.transform = transform;
-        const shade = Math.min(1, Math.max(0, -depth / Math.max(recess, unit)));
-        const opacity = shade.toFixed(3);
-        if (rig.style.getPropertyValue('--step-shade') !== opacity) rig.style.setProperty('--step-shade', opacity);
-      }
+    // Exclude surfaces before they reach the perspective plane and can flip across the viewport.
+    for (const {rig, depth} of geometry) {
+      if (!rig) continue;
+      const display = near + trackDepth + depth >= perspective * .95 ? 'none' : '';
+      if (rig.style.display !== display) rig.style.display = display;
     }
   }
 
@@ -2846,7 +2886,6 @@ function mountEscalator(root, settings, mobile = false) {
     const layout = [y, viewWidth, viewHeight, settings.stepH,
       settings.recess, settings.tread, settings.scale, settings.near, settings.perspective, scrollSnap.offset].join('|');
     if (layout !== lastLayout) {
-      track.style.transform = `translate3d(0, ${-y}px, 0)`;
       placeStage();
       articulate();
       syncLettering();

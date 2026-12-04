@@ -50,7 +50,15 @@ export const CASE_COVERS = [
   "title": "Wild East",
   "caption": "Cover, Merch, Letterings, Vinyl for SALUKI’s Wild Ea$t Album",
   "html": `
-    <div data-node-id="948:619" data-name="::" class="case-cover-plane" style="background:#0a0a0a;position:relative;width:100%;height:100%">
+    <div data-node-id="948:619" data-name="::" class="case-cover-plane" style="background:#f4f4f4;position:relative;width:100%;height:100%">
+      <div class="case-cover-background">
+        <div data-node-id="948:620" data-name="we" style="position:absolute;bottom:-27px;left:0;width:1440px;height:1440px">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/wild-east/2609d.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
+            <div style="position:absolute;background:rgba(0,0,0,0.48);inset:0"></div>
+          </div>
+        </div>
+      </div>
       <div data-node-id="948:703" style="position:absolute;top:670px;left:calc(50% - .02px);translate:-50% 0;display:flex;gap:40px;align-items:center">
         <div data-node-id="936:1791" data-cover-thumbnail data-work-kind="Titles" style="position:relative;flex:none;width:96.982px;height:65.435px">
           <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/wild-east/vedma-a.webp" data-preview-video="design/board/vedma.mp4" data-src="design/case-covers/current/wild-east/vedma-a.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
@@ -275,18 +283,9 @@ export const CASE_COVERS = [
   "caption": "Identity, lettering, font, posters &amp; merch for Feduk",
   "html": `
     <div data-node-id="948:938" data-name="08 · Feduk" class="case-cover-plane" style="background:#111;position:relative;width:100%;height:100%">
-      <div class="case-cover-background">
-        <div data-node-id="948:939" data-name="Cover" style="position:absolute;height:800px;left:0;top:0;width:1440px">
-          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
-            <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/feduk/f2cdf.webp" style="position:absolute;max-width:none;object-fit:contain;width:100%;height:100%;display:block">
-            <div style="position:absolute;inset:0;overflow:hidden">
-              <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/feduk/c4fdb.webp" style="position:absolute;height:180%;left:0;max-width:none;top:-50.31%;width:100%;display:block">
-            </div>
-            <div style="position:absolute;inset:0;overflow:hidden">
-              <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/feduk/4ef7c.webp" style="position:absolute;height:180%;left:0;max-width:none;top:-52.77%;width:100%;display:block">
-            </div>
-          </div>
-        </div>
+      <div class="case-cover-background" data-node-id="1006:2030">
+        <img alt="" decoding="async" draggable="false" data-src="design/case-covers/current/feduk/cover-1006-2029.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.48)"></div>
       </div>
       <p data-node-id="948:940" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Identity, lettering, font, posters &amp; merch for Feduk</p>
       <div data-node-id="948:946" data-cover-thumbnail data-work-kind="Tour Poster" style="position:absolute;left:376.937px;top:670.000px;width:80px;height:80px">
@@ -326,7 +325,7 @@ export const CASE_COVERS = [
       </div>
       <p data-node-id="948:960" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Logo, lettering, covers, font, posters &amp; merch for OOES</p>
       <div data-node-id="967:1751" data-cover-thumbnail data-work-kind="Logo" style="position:absolute;left:510.001px;top:693.380px;width:79.998px;height:33.239px">
-        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/ooes/789d5-white.svg" data-src="design/case-covers/current/ooes/789d5-white.svg" style="background:#000;position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
+        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/current/ooes/789d5-white.svg" data-src="design/case-covers/current/ooes/789d5-white.svg" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
       <div data-node-id="948:969" data-cover-thumbnail data-work-kind="Lettering" style="position:absolute;left:629.999px;top:670.000px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/ooes/c25eb.webp" data-src="design/case-covers/current/ooes/c25eb.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
