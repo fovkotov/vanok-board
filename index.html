@@ -1541,12 +1541,23 @@
     transform-style: preserve-3d;
     pointer-events: none;
   }
-  .step-thumb-flight img {
+  .reel .escalator .case.terminal-tread { height: 0; }
+  .projected-treads {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .projected-treads > .step-tread {
+    left: 0;
+    transform-origin: 0 0;
+  }
+  .step-thumb-rest { z-index: 1; }
+  .step-thumb-flight img, .step-tread .step-thumb-rest {
     position: absolute;
     top: 0;
     left: 0;
     object-fit: contain;
-    backface-visibility: hidden;
   }
   .case-cover [data-work-kind] > * { transition: translate 160ms ease-out; }
   .case:not(.mobile-case) .case-cover [data-thumb-active] > * { translate: 0 -8px; }
@@ -1759,7 +1770,7 @@
   }
   .mobile-escalator .escalator-stage { pointer-events: none; }
   .mobile-case .step-riser { aspect-ratio: 375 / 666; pointer-events: auto; }
-  body[data-layout="mobile"] .mobile-case .step-tread {
+  body[data-layout="mobile"] .mobile-escalator .step-tread {
     background: #c8c8c8 url('design/steps/rib-escalator-10.png') repeat;
     background-size: calc(8 * var(--scene-unit)) calc(32 * var(--scene-unit));
   }
@@ -2174,6 +2185,8 @@ function mountMobileThumbRail(rail, thumbs, select) {
   };
 }
 
+const projectedTreadSurfaces = new WeakMap();
+
 function mountThumbFlights(root) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const cases = [];
@@ -2181,12 +2194,16 @@ function mountThumbFlights(root) {
 
   function stage(entry) {
     if (entry.layer || entry.arrived || reducedMotion.matches) return;
-    const { cover, plane, tread, tiles } = entry;
+    const { cover, plane, rig, tread, lowerTread, tiles } = entry;
     const planeBox = plane.getBoundingClientRect();
     const width = cover.clientWidth;
-    const depth = tread.offsetHeight;
+    const surface = lowerTread || tread;
+    const depth = surface.offsetHeight;
     if (!planeBox.width || !width || !depth) return;
 
+    // The following tread's far edge meets the bottom of this case's riser.
+    const surfaceY = lowerTread ? cover.clientHeight : 0;
+    const surfaceDepth = lowerTread ? depth : 0;
     const scale = width / planeBox.width;
     const layer = document.createElement('div');
     layer.className = 'step-thumb-flight';
@@ -2211,50 +2228,77 @@ function mountThumbFlights(root) {
       img.decoding = 'async';
       img.src = card.src;
       const x = width / 2 + (card.x - width / 2) * .78 - card.width / 2;
-      const z = -depth * (index % 2 === 0 ? .43 : .62);
-      card.rest = `translate3d(${x}px, ${-card.height / 2 - 2}px, ${z}px) rotateX(-90deg) scale(.8)`;
+      const z = surfaceDepth - depth * (index % 2 === 0 ? .53 : .63);
+      card.rest = `translate3d(${x}px, ${surfaceY - card.height / 2 - 1}px, ${z}px) rotateX(-90deg) scale(.84)`;
+      card.liftDepth = Math.max(z, 0) + card.height * .45;
       img.style.width = `${card.width}px`;
       img.style.height = `${card.height}px`;
       if (card.fit) img.style.objectFit = card.fit;
-      img.style.transform = card.rest;
+      img.className = 'step-thumb-rest';
+      img.style.transform = `translate(${x}px, ${depth * (index % 2 === 0 ? .53 : .63) - card.height / 2}px) scale(.84)`;
       card.img = img;
-      layer.append(img);
+      (projectedTreadSurfaces.get(surface) || surface).append(img);
     }
     entry.cards = cards;
     entry.layer = layer;
-    tread.parentElement.append(layer);
+    rig.append(layer);
   }
 
   function finish(entry) {
     delete entry.cover.dataset.thumbEntrance;
     entry.layer?.remove();
     entry.layer = null;
-    for (const { animation } of entry.cards) animation?.cancel();
+    for (const { img, flight, animation, restFade } of entry.cards) {
+      animation?.cancel();
+      restFade?.cancel();
+      flight?.remove();
+      img.remove();
+    }
     entry.cards = [];
   }
 
-  function launch(entry) {
+  async function launch(entry) {
     if (entry.arrived) return;
     stage(entry);
     entry.arrived = true;
-    if (reducedMotion.matches) {
+    if (!entry.layer || reducedMotion.matches) {
       finish(entry);
       return;
     }
+
+    // WebKit can deliver the visibility notification before the copies decode.
+    await Promise.race([
+      Promise.allSettled(entry.cards.map(card => card.img.decode())),
+      new Promise(resolve => setTimeout(resolve, 180)),
+    ]);
+    if (!entry.layer?.isConnected) return;
     const animations = [];
     for (const [index, card] of entry.cards.entries()) {
       if (!card.img.complete || !card.img.naturalWidth) {
         card.img.hidden = true;
         continue;
       }
+      const flight = card.img.cloneNode();
+      flight.classList.remove('step-thumb-rest');
+      flight.style.transform = card.rest;
+      entry.layer.append(flight);
       const x = card.x - card.width / 2;
       const y = card.y - card.height / 2;
-      const drift = (index % 2 === 0 ? -1 : 1) * card.width * .22;
-      const animation = card.img.animate([
-        { transform: card.rest },
-        { transform: `translate3d(${x + drift}px, ${-card.height * .6}px, ${card.height * .6}px) rotateX(-26deg) scale(1)`, offset: .36 },
-        { transform: `translate3d(${x}px, ${y}px, 2px) rotateX(0deg) scale(1)` },
-      ], { duration: 510, delay: index * 19, easing: 'cubic-bezier(.27,.58,.34,1)', fill: 'both' });
+      const drift = (index % 2 === 0 ? -1 : 1) * card.width * .16;
+      const delay = index * 30;
+      const duration = 760;
+      // Crossfade the resting card into the moving copy so WebKit can change
+      // layers without flashing a card at a different angle.
+      card.restFade = card.img.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 150, delay, fill: 'both',
+      });
+      const animation = flight.animate([
+        { transform: card.rest, opacity: 0 },
+        { transform: card.rest, opacity: 1, offset: .2, easing: 'cubic-bezier(.36,0,.26,1)' },
+        { transform: `translate3d(${x + drift}px, ${y - card.height * .28}px, ${card.liftDepth}px) rotateX(-20deg) scale(1)`, offset: .76, easing: 'ease-out' },
+        { transform: `translate3d(${x}px, ${y}px, 2px) rotateX(0deg) scale(1)`, opacity: 1 },
+      ], { duration, delay, fill: 'both' });
+      card.flight = flight;
       card.animation = animation;
       animations.push(animation.finished.catch(() => {}));
     }
@@ -2267,18 +2311,18 @@ function mountThumbFlights(root) {
       if (!isIntersecting) continue;
       const entry = targets.get(target);
       stage(entry);
-      if (entry.layer) staging.unobserve(target);
+      if (entry.layer || entry.arrived) staging.unobserve(target);
     }
   }, { rootMargin: '55% 0px' });
   const launches = new IntersectionObserver(entries => {
     for (const { target, intersectionRatio } of entries) {
-      if (intersectionRatio < .35) continue;
       const entry = targets.get(target);
+      if (intersectionRatio < .35) continue;
       launches.unobserve(target);
-      staging.unobserve(entry.tread);
+      staging.unobserve(entry.cover);
       launch(entry);
     }
-  }, { threshold: .35 });
+  }, { threshold: .35, rootMargin: '0px 0px -7% 0px' });
 
   function watch() {
     if (reducedMotion.matches) {
@@ -2286,22 +2330,37 @@ function mountThumbFlights(root) {
       return;
     }
     for (const entry of cases) {
-      staging.observe(entry.tread);
-      launches.observe(entry.target);
+      staging.observe(entry.cover);
+      if (!entry.lowerTread) launches.observe(entry.target);
     }
   }
+  function launchFromTread(event) {
+    const entry = targets.get(event.target);
+    staging.unobserve(entry.cover);
+    launch(entry);
+  }
+
   root.addEventListener('escalator-moved', watch, { once: true });
+  root.addEventListener('escalator-tread-visible', launchFromTread);
   return {
     add(cover, plane, tiles, target) {
-      const tread = cover.closest('.step-rig').querySelector('.step-tread');
-      const entry = { cover, plane, tiles, target, tread, cards: [] };
-      targets.set(tread, entry);
+      const rig = cover.closest('.step-rig');
+      const tread = rig.querySelector('.step-tread');
+      const lowerTread = rig.parentElement.nextElementSibling?.querySelector('.step-tread');
+      const entry = { cover, plane, tiles, target, rig, tread, lowerTread, cards: [] };
+      targets.set(cover, entry);
       targets.set(target, entry);
+      if (lowerTread && !reducedMotion.matches) {
+        targets.set(rig, entry);
+        rig.dataset.thumbTakeoff = '';
+      }
       cases.push(entry);
       cover.dataset.thumbEntrance = 'waiting';
     },
     stop() {
       root.removeEventListener('escalator-moved', watch);
+      root.removeEventListener('escalator-tread-visible', launchFromTread);
+      for (const { rig } of cases) delete rig.dataset.thumbTakeoff;
       staging.disconnect();
       launches.disconnect();
       cases.forEach(finish);
@@ -2632,11 +2691,16 @@ function parseRoute() {
   return 'board';
 }
 
+// The signoff is preceded by one last horizontal surface for the last case.
+const terminalTread = `<section class="case terminal-tread" aria-hidden="true">
+  <div class="step-rig"><div class="step-tread"></div></div>
+</section>`;
+
 const mobileTemplate = () => `
   <div class="reel mobile-reel">
     <div class="escalator mobile-escalator">
       <div class="escalator-stage">
-        <div class="escalator-track">${MOBILE_CASES}</div>
+        <div class="escalator-track">${MOBILE_CASES}${terminalTread}</div>
       </div>
       <section class="signoff" aria-label="Leave a stamp">
         <iframe class="stamp-teaser" data-src="stub.html?embed=stamps&amp;surface=signoff&amp;layout=mobile&amp;v=signoff-position" title="Sign Here — печати из тизера" loading="lazy"></iframe>
@@ -2664,6 +2728,25 @@ function wheelScrollsPage(event) {
   return Math.abs(event.deltaY) > 0;
 }
 
+// WebKit can paint a recessed riser over the tread it should end above.
+function mountProjectedTreads(viewport, steps) {
+  if (navigator.vendor !== 'Apple Computer, Inc.') return null;
+  const layer = document.createElement('div');
+  layer.className = 'projected-treads';
+  layer.setAttribute('aria-hidden', 'true');
+  const surfaces = steps.map(step => {
+    const source = step.querySelector('.step-tread');
+    const surface = source.cloneNode(true);
+    surface.hidden = true;
+    source.style.visibility = 'hidden';
+    projectedTreadSurfaces.set(source, surface);
+    layer.append(surface);
+    return surface;
+  });
+  viewport.append(layer);
+  return { layer, surfaces };
+}
+
 function mountEscalator(root, settings, mobile = false) {
   const viewport = root.querySelector('.escalator');
   const track = viewport && viewport.querySelector('.escalator-track');
@@ -2680,6 +2763,7 @@ function mountEscalator(root, settings, mobile = false) {
   marks.forEach((node) => ride.appendChild(node));
   viewport.appendChild(ride);
   const originals = [...track.children].filter((el) => el.classList.contains('case'));
+  const projectedTreads = mountProjectedTreads(viewport, originals);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let alive = true;
   let y = 0;
@@ -3022,14 +3106,18 @@ function mountEscalator(root, settings, mobile = false) {
         / (zoom - projectionOrigin * depthSlope / perspective);
       return Math.max(0, offset - faceOffset);
     }
-    const projectionKey = [viewH, unit, depthSlope, baseDepth, near, zoom, perspective, center, mobileSignoffTop].join('|');
+    const projectionKey = [viewH, viewWidth, unit, depthSlope, baseDepth, near, zoom, perspective, center, mobileSignoffTop].join('|');
     if (measuredSteps.projectionKey !== projectionKey) {
       measuredSteps.projectionKey = projectionKey;
-      for (const step of geometry) {
+      for (const [index, step] of geometry.entries()) {
         step.depth = depthSlope * step.offset;
         if (step.rig) step.rig.style.transform = `translateZ(${step.depth}px)`;
+        if (projectedTreads) {
+          step.width = mobile ? viewWidth : (step.rise || geometry[0].rise) * DESIGN_W / DESIGN_H;
+          projectedTreads.surfaces[index].style.width = `${step.width}px`;
+        }
       }
-      snapPoints = geometry.map(step => positionFor(step, step.rise / 2, center));
+      snapPoints = geometry.filter(step => step.rise > 0).map(step => positionFor(step, step.rise / 2, center));
       const lastStep = geometry.at(-1);
       if (mobile && signoff && lastStep) {
         mobileTrackEnd = positionFor(lastStep, lastStep.rise, mobileSignoffTop - unit);
@@ -3037,10 +3125,38 @@ function mountEscalator(root, settings, mobile = false) {
     }
     firstCaseY = snapPoints[0] ?? Infinity;
     // Exclude surfaces before they reach the perspective plane and can flip across the viewport.
-    for (const {rig, depth} of geometry) {
+    for (const [index, {rig, depth, offset, rise, width}] of geometry.entries()) {
       if (!rig) continue;
-      const display = near + trackDepth + depth >= perspective * .95 ? 'none' : '';
+      const faceDepth = near + trackDepth + depth;
+      const display = faceDepth >= perspective * .95 ? 'none' : '';
       if (rig.style.display !== display) rig.style.display = display;
+      const surface = projectedTreads?.surfaces[index];
+      if (surface) {
+        const centerX = viewWidth / 2;
+        const worldY = stageY + zoom * (offset - y - stageY);
+        const w = 1 - faceDepth / perspective;
+        const farW = w + settings.tread * unit / perspective;
+        const nearY = perspectiveY + (worldY - perspectiveY) / w;
+        const farY = perspectiveY + (worldY - perspectiveY) / farW;
+        const visible = !display && farY < viewH && nearY > Math.max(0, farY);
+        if (surface.hidden === visible) surface.hidden = !visible;
+        if (visible) {
+          // Paint the WebKit layer as a flat trapezoid so its children stay on top.
+          const nearWidth = width * zoom / w;
+          const inset = (1 - w / farW) * 50;
+          surface.style.clipPath = `polygon(0 0,100% 0,${100 - inset}% 100%,${inset}% 100%)`;
+          surface.style.transform = `translate(${centerX - nearWidth / 2}px,${nearY}px) scale(${nearWidth / width},${(farY - nearY) / (settings.tread * unit)})`;
+        }
+      }
+      if (!hasMoved || display || !rig.hasAttribute('data-thumb-takeoff')) continue;
+
+      const treadDepth = faceDepth + settings.tread * unit * .42;
+      if (treadDepth >= perspective * .95) continue;
+      const treadY = stageY + zoom * (offset + rise - y - stageY);
+      const screenY = perspectiveY + (treadY - perspectiveY) * perspective / (perspective - treadDepth);
+      if (screenY > viewH * .77) continue;
+      delete rig.dataset.thumbTakeoff;
+      rig.dispatchEvent(new Event('escalator-tread-visible', { bubbles: true }));
     }
     // Use the same projection as the track to place the signoff without a DOM read.
     const lastStep = geometry.at(-1);
@@ -3085,6 +3201,7 @@ function mountEscalator(root, settings, mobile = false) {
   return () => {
     alive = false;
     restoreLettering();
+    projectedTreads?.layer.remove();
     removeEventListener('message', onTeaserMessage);
     removeEventListener('vanok-intro-layout', onResize);
     removeEventListener('resize', onResize);
@@ -3249,7 +3366,7 @@ desktopTemplate = () => `
       <div class="escalator">
         <div class="escalator-stage">
           <div class="escalator-track">
-            ${CASES.map(grayStep).join('')}
+            ${CASES.map(grayStep).join('')}${terminalTread}
           </div>
         </div>
         <section class="signoff" aria-label="Leave a stamp">
@@ -3349,6 +3466,7 @@ function applyEscalatorVars() {
   const baked = escalator.ribs === 2 && Math.abs(escalator.ribStrength - .1) < .001;
   root.dataset.baked = String(baked);
   document.querySelectorAll('.escalator-track > .case').forEach((step, index) => {
+    if (step.matches('.terminal-tread')) return;
     if (step.querySelector('.case-cover')) {
       const colour = escalator.pageTheme === 1 ? escalator.stepColor : SCREEN_COLORS[index];
       step.style.setProperty('--screen-color', colour);
