@@ -3145,6 +3145,7 @@ function mountEscalator(root, settings, mobile = false) {
       }
     }
     firstCaseY = snapPoints[0] ?? Infinity;
+    const thumbTakeoffY = viewH * (mobile ? .77 : .9);
     // Exclude surfaces before they reach the perspective plane and can flip across the viewport.
     const treadLength = settings.tread * unit;
     for (const [index, { rig, riser, tread, ribs, depth, offset, rise }] of geometry.entries()) {
@@ -3190,7 +3191,7 @@ function mountEscalator(root, settings, mobile = false) {
       if (treadDepth >= perspective * .95) continue;
       const treadY = stageY + zoom * (offset + rise - y - stageY);
       const screenY = perspectiveY + (treadY - perspectiveY) * perspective / (perspective - treadDepth);
-      if (screenY > viewH * .77) continue;
+      if (screenY > thumbTakeoffY) continue;
       delete rig.dataset.thumbTakeoff;
       rig.dispatchEvent(new Event('escalator-tread-visible', { bubbles: true }));
     }
