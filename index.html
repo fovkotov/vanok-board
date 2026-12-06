@@ -538,12 +538,14 @@
     transform-origin: center top;
     transform: rotateX(-90deg);
     background: #adadad;
+    isolation: isolate;
   }
   .step-tread::after {
     content: "";
     position: absolute;
     inset: 0;
     --tread-yellow: rgb(255 198 16 / 70%);
+    mix-blend-mode: var(--tread-yellow-blend, normal);
     background:
       linear-gradient(var(--tread-yellow), var(--tread-yellow)) left / 5.6% 100% no-repeat,
       linear-gradient(var(--tread-yellow), var(--tread-yellow)) right / 5.6% 100% no-repeat,
@@ -3426,7 +3428,7 @@ let dragYaw = 0, dragPitch = 0;
 let grab = null;
 
 const SCREEN_COLORS = CASE_COVERS.map(() => '#C4C4C4');
-const escalator = { introStairsY: 135.5, separateTreadColor: false, treadColor: '#D0D0D0', stepColor: '#F0F0F0', autoPlay: true, pageTheme: 1, ribs: 2, ribStrength: .1, stepH: 100, speed: .8, tread: 640, recess: 648, perspective: 1410, scale: 1.18, near: -60 };
+const escalator = { introStairsY: 135.5, separateTreadColor: false, treadColor: '#D0D0D0', yellowBlend: 'normal', stepColor: '#F0F0F0', autoPlay: true, pageTheme: 1, ribs: 2, ribStrength: .1, stepH: 100, speed: .8, tread: 640, recess: 648, perspective: 1410, scale: 1.18, near: -60 };
 
 const RIB_PRESETS = [
   {name:'01 · Гладкий', desc:'Без канавок — для сравнения', pitch:8, dark:0, light:0},
@@ -5380,6 +5382,23 @@ function mountEscalatorControls() {
   themes.append(sharedColour, colours); panel.append(themes);
   const treadControls = document.createElement('fieldset');
   treadControls.innerHTML = '<legend>Горизонтальные полки</legend>';
+  const yellowBlend = document.createElement('select');
+  for (const [mode, label] of [
+    ['normal', 'Обычный'],
+    ['multiply', 'Умножение'],
+    ['screen', 'Экран'],
+    ['overlay', 'Перекрытие'],
+    ['soft-light', 'Мягкий свет'],
+    ['hard-light', 'Жёсткий свет'],
+    ['color-burn', 'Затемнение основы'],
+    ['color-dodge', 'Осветление основы'],
+    ['color', 'Цветность'],
+  ]) {
+    yellowBlend.add(new Option(label, mode));
+  }
+  addControl(treadControls, escalator, 'Наложение жёлтой разметки', 'yellowBlend', yellowBlend, '', () => {
+    document.documentElement.style.setProperty('--tread-yellow-blend', escalator.yellowBlend);
+  });
   const treadToggleLabel = document.createElement('label');
   treadToggleLabel.className = 'rib-option';
   const treadToggle = document.createElement('input');
