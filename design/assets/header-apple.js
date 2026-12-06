@@ -110,7 +110,7 @@ function prepareHeaderApple(gltf) {
   return fitTopDown(model);
 }
 
-export function mountHeaderApple(getIntroScrollProgress) {
+export function mountHeaderApple(getIntroScrollProgress, { animateIntro = true } = {}) {
   const pose = {
     xPx: 1513,
     topPx: 5,
@@ -220,7 +220,7 @@ export function mountHeaderApple(getIntroScrollProgress) {
   const pointerNdc = new THREE.Vector2();
   const drag = { active: false, pointerId: -1, x0: 0, y0: 0, yaw0: 0, pitch0: 0, yaw: 0, pitch: 0 };
   let dragClock = performance.now();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = !animateIntro || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const APPLE_ENTER_MS = 2200;
   const easeAppleEntry = cubicBezierEase(.22, .18, .32, 1);
   const APPLE_ROLL_MS = 6200;

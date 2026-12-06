@@ -1542,16 +1542,13 @@
     pointer-events: none;
   }
   .reel .escalator .case.terminal-tread { height: 0; }
-  .projected-treads {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
+  .escalator[data-flat-perspective] { perspective: none; }
+  [data-flat-perspective] :is(.escalator-stage, .escalator-track, .step-rig) {
+    transform: none;
+    will-change: auto;
   }
-  .projected-treads > .step-tread {
-    left: 0;
-    transform-origin: 0 0;
-  }
+  [data-flat-perspective] :is(.step-riser, .step-tread) { transform-origin: center top; }
+  [data-flat-perspective] .step-nose { display: none; }
   .step-thumb-rest { z-index: 1; }
   .step-thumb-flight img, .step-tread .step-thumb-rest {
     position: absolute;
@@ -1954,6 +1951,8 @@
   </div>
 </div>
 <script>
+  const staticSafari = navigator.vendor === 'Apple Computer, Inc.' &&
+    !/(CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo)/.test(navigator.userAgent);
 (() => {
   const loader = document.getElementById('portfolio-loader');
   const meter = loader.querySelector('[role="progressbar"]');
@@ -1974,8 +1973,10 @@
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (loader.hidden || meter.getAttribute('aria-valuenow') !== '100') return;
       loader.hidden = true;
-      document.body.dataset.letteringRevealed = '';
-      setTimeout(() => delete document.body.dataset.letteringRevealed, 2200);
+      if (!staticSafari) {
+        document.body.dataset.letteringRevealed = '';
+        setTimeout(() => delete document.body.dataset.letteringRevealed, 2200);
+      }
       dispatchEvent(new Event('portfolio-revealed'));
     }));
   });
@@ -2185,8 +2186,6 @@ function mountMobileThumbRail(rail, thumbs, select) {
   };
 }
 
-const projectedTreadSurfaces = new WeakMap();
-
 function mountThumbFlights(root) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const cases = [];
@@ -2237,7 +2236,7 @@ function mountThumbFlights(root) {
       img.className = 'step-thumb-rest';
       img.style.transform = `translate(${x}px, ${depth * (index % 2 === 0 ? .53 : .63) - card.height / 2}px) scale(.84)`;
       card.img = img;
-      (projectedTreadSurfaces.get(surface) || surface).append(img);
+      surface.append(img);
     }
     entry.cards = cards;
     entry.layer = layer;
@@ -2371,7 +2370,7 @@ function mountThumbFlights(root) {
 function mountCaseCovers(root, tapOnly = false) {
   const covers = [...root.querySelectorAll('.case-cover')];
   const hoverTargets = [];
-  const flights = mountThumbFlights(root);
+  const flights = staticSafari ? null : mountThumbFlights(root);
   const stopRails = [];
   const kaikVideo = tapOnly ? null : root.querySelector('[data-case="kaik"] .case-cover-background video[data-src]');
   const kaikCover = kaikVideo?.closest('.case-cover');
@@ -2509,7 +2508,7 @@ function mountCaseCovers(root, tapOnly = false) {
     } else {
       for (const thumb of thumbs) thumb.addEventListener('click', () => entry.show(thumb));
     }
-    if (entranceTarget) flights.add(cover, plane, [...new Set(thumbs.map(tileFor).filter(Boolean))], entranceTarget);
+    if (entranceTarget) flights?.add(cover, plane, [...new Set(thumbs.map(tileFor).filter(Boolean))], entranceTarget);
     cover.addEventListener('click', event => {
       if (!event.target.closest('.mobile-thumb-scroll, [data-preview], [data-preview-group]')) {
         if (tapOnly) clearHover();
@@ -2618,7 +2617,7 @@ function mountCaseCovers(root, tapOnly = false) {
   else addEventListener('portfolio-revealed', watchImages, { once: true });
   return () => {
     stopRails.forEach(stop => stop());
-    flights.stop();
+    flights?.stop();
     kaikVideoVisible = false;
     kaikVideo?.pause();
     for (const entry of hoverTargets) entry.hide();
@@ -2728,25 +2727,6 @@ function wheelScrollsPage(event) {
   return Math.abs(event.deltaY) > 0;
 }
 
-// WebKit can paint a recessed riser over the tread it should end above.
-function mountProjectedTreads(viewport, steps) {
-  if (navigator.vendor !== 'Apple Computer, Inc.') return null;
-  const layer = document.createElement('div');
-  layer.className = 'projected-treads';
-  layer.setAttribute('aria-hidden', 'true');
-  const surfaces = steps.map(step => {
-    const source = step.querySelector('.step-tread');
-    const surface = source.cloneNode(true);
-    surface.hidden = true;
-    source.style.visibility = 'hidden';
-    projectedTreadSurfaces.set(source, surface);
-    layer.append(surface);
-    return surface;
-  });
-  viewport.append(layer);
-  return { layer, surfaces };
-}
-
 function mountEscalator(root, settings, mobile = false) {
   const viewport = root.querySelector('.escalator');
   const track = viewport && viewport.querySelector('.escalator-track');
@@ -2763,7 +2743,7 @@ function mountEscalator(root, settings, mobile = false) {
   marks.forEach((node) => ride.appendChild(node));
   viewport.appendChild(ride);
   const originals = [...track.children].filter((el) => el.classList.contains('case'));
-  const projectedTreads = mountProjectedTreads(viewport, originals);
+  if (staticSafari) viewport.dataset.flatPerspective = '';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let alive = true;
   let y = 0;
@@ -2791,6 +2771,8 @@ function mountEscalator(root, settings, mobile = false) {
         key,
         geometry: originals.map(step => ({
           rig: step.querySelector('.step-rig'),
+          riser: staticSafari ? step.querySelector('.step-riser') : null,
+          tread: staticSafari ? step.querySelector('.step-tread') : null,
           rise: parseFloat(getComputedStyle(step).height),
           offset: step.offsetTop,
         })),
@@ -3076,7 +3058,7 @@ function mountEscalator(root, settings, mobile = false) {
   addEventListener('touchcancel', onTouchEnd);
 
   function placeStage() {
-    if (!stage) return;
+    if (!stage || staticSafari) return;
     const near = (Number(settings.near) || 0) * unit;
     const zoom = Number(settings.scale) || 1;
     stage.style.transform = `translateZ(${near}px) scale(${zoom})`;
@@ -3097,7 +3079,7 @@ function mountEscalator(root, settings, mobile = false) {
     const depthSlope = settings.tread * unit / Math.max(geometry[0]?.rise || 0, .01 * sceneH);
     const baseDepth = -depthSlope * noseY + (settings.tread - settings.recess) * unit;
     const trackDepth = baseDepth - depthSlope * y;
-    track.style.transform = `translate3d(0, ${-y}px, ${trackDepth}px)`;
+    if (!staticSafari) track.style.transform = `translate3d(0, ${-y}px, ${trackDepth}px)`;
 
     function positionFor({rise, offset}, anchor, target) {
       const projectionOrigin = perspectiveY - target;
@@ -3109,13 +3091,9 @@ function mountEscalator(root, settings, mobile = false) {
     const projectionKey = [viewH, viewWidth, unit, depthSlope, baseDepth, near, zoom, perspective, center, mobileSignoffTop].join('|');
     if (measuredSteps.projectionKey !== projectionKey) {
       measuredSteps.projectionKey = projectionKey;
-      for (const [index, step] of geometry.entries()) {
+      for (const step of geometry) {
         step.depth = depthSlope * step.offset;
-        if (step.rig) step.rig.style.transform = `translateZ(${step.depth}px)`;
-        if (projectedTreads) {
-          step.width = mobile ? viewWidth : (step.rise || geometry[0].rise) * DESIGN_W / DESIGN_H;
-          projectedTreads.surfaces[index].style.width = `${step.width}px`;
-        }
+        if (step.rig && !staticSafari) step.rig.style.transform = `translateZ(${step.depth}px)`;
       }
       snapPoints = geometry.filter(step => step.rise > 0).map(step => positionFor(step, step.rise / 2, center));
       const lastStep = geometry.at(-1);
@@ -3125,27 +3103,28 @@ function mountEscalator(root, settings, mobile = false) {
     }
     firstCaseY = snapPoints[0] ?? Infinity;
     // Exclude surfaces before they reach the perspective plane and can flip across the viewport.
-    for (const [index, {rig, depth, offset, rise, width}] of geometry.entries()) {
+    for (const { rig, riser, tread, depth, offset, rise } of geometry) {
       if (!rig) continue;
       const faceDepth = near + trackDepth + depth;
       const display = faceDepth >= perspective * .95 ? 'none' : '';
       if (rig.style.display !== display) rig.style.display = display;
-      const surface = projectedTreads?.surfaces[index];
-      if (surface) {
-        const centerX = viewWidth / 2;
+      if (staticSafari && !display) {
+        // Project both faces into the same flat coordinate system. WebKit's
+        // nested 3D compositor can paint a riser at a different depth.
         const worldY = stageY + zoom * (offset - y - stageY);
         const w = 1 - faceDepth / perspective;
-        const farW = w + settings.tread * unit / perspective;
+        const treadLength = settings.tread * unit;
+        const farW = w + treadLength / perspective;
         const nearY = perspectiveY + (worldY - perspectiveY) / w;
         const farY = perspectiveY + (worldY - perspectiveY) / farW;
-        const visible = !display && farY < viewH && nearY > Math.max(0, farY);
-        if (surface.hidden === visible) surface.hidden = !visible;
-        if (visible) {
-          // Paint the WebKit layer as a flat trapezoid so its children stay on top.
-          const nearWidth = width * zoom / w;
+        const scale = zoom / w;
+        if (riser) riser.style.transform = `translateY(${nearY - offset}px) scale(${scale})`;
+        const showTread = nearY > farY;
+        if (tread.hidden === showTread) tread.hidden = !showTread;
+        if (showTread) {
           const inset = (1 - w / farW) * 50;
-          surface.style.clipPath = `polygon(0 0,100% 0,${100 - inset}% 100%,${inset}% 100%)`;
-          surface.style.transform = `translate(${centerX - nearWidth / 2}px,${nearY}px) scale(${nearWidth / width},${(farY - nearY) / (settings.tread * unit)})`;
+          tread.style.clipPath = `polygon(0 0,100% 0,${100 - inset}% 100%,${inset}% 100%)`;
+          tread.style.transform = `translateY(${nearY - offset}px) scale(${scale},${(farY - nearY) / treadLength})`;
         }
       }
       if (!hasMoved || display || !rig.hasAttribute('data-thumb-takeoff')) continue;
@@ -3181,7 +3160,7 @@ function mountEscalator(root, settings, mobile = false) {
         velocity = 0;
         coasting = false;
       }
-    } else if (escalatorStarted && y >= firstCaseY - 1 && !routeDialog.open && settings.autoPlay && !root.hasAttribute('data-preview-hover') && !document.querySelector('.case-cover-caption:active') && !motion.matches && !document.querySelector('.escalator-controls:not([hidden])')) {
+    } else if (!staticSafari && escalatorStarted && y >= firstCaseY - 1 && !routeDialog.open && settings.autoPlay && !root.hasAttribute('data-preview-hover') && !document.querySelector('.case-cover-caption:active') && !motion.matches && !document.querySelector('.escalator-controls:not([hidden])')) {
       const { max } = range();
       if (y < max) {
         const scale = unit * designWidth / DESIGN_W;
@@ -3201,7 +3180,6 @@ function mountEscalator(root, settings, mobile = false) {
   return () => {
     alive = false;
     restoreLettering();
-    projectedTreads?.layer.remove();
     removeEventListener('message', onTeaserMessage);
     removeEventListener('vanok-intro-layout', onResize);
     removeEventListener('resize', onResize);
@@ -3306,8 +3284,8 @@ function updateLayout() {
 mobileLayout.addEventListener('change', updateLayout);
 addEventListener('portfolio-revealed', () => {
   paint(parseRoute());
-  import('./design/assets/header-apple.js?v=interrupt-roll').then(({ mountHeaderApple }) => {
-    mountHeaderApple(() => introScrollProgress);
+  import('./design/assets/header-apple.js?v=static-safari').then(({ mountHeaderApple }) => {
+    mountHeaderApple(() => introScrollProgress, { animateIntro: !staticSafari });
   }).catch(error => console.warn('The header apple could not start.', error));
 }, { once: true });
 addEventListener('hashchange', () => {
@@ -3322,7 +3300,7 @@ const [THREE, {GLTFLoader}, {RoomEnvironment}, BufferGeometryUtils, {cloneMateri
   import('three/addons/loaders/GLTFLoader.js'),
   import('three/addons/environments/RoomEnvironment.js'),
   import('three/addons/utils/BufferGeometryUtils.js'),
-  import('./design/assets/header-apple.js?v=interrupt-roll'),
+  import('./design/assets/header-apple.js?v=static-safari'),
 ]);
 const DESIGN_MID = 400;
 const APPLE_CX = 609;
