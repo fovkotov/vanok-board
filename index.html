@@ -2790,16 +2790,10 @@ function mountScrollDots(viewport, scrollPosition) {
       const outgoing = dots[index];
       const incoming = addDot();
       dots[index] = incoming;
-      const duration = 85;
-      outgoing.animate([
-        { opacity: outgoing.style.opacity, transform: 'scale(1)' },
-        { opacity: 0, transform: 'scale(.45)' },
-      ], { duration, easing: 'ease-out', fill: 'forwards' }).onfinish = () => outgoing.remove();
-      incoming.animate([
-        { opacity: 0, transform: 'scale(.45)', easing: 'ease-out' },
-        { opacity: .8, transform: 'scale(1.6)', offset: .37, easing: 'ease-out' },
-        { opacity: incoming.style.opacity, transform: 'scale(1)' },
-      ], { duration });
+      const duration = 21.25;
+      outgoing.animate([{ opacity: outgoing.style.opacity }, { opacity: 0 }], { duration, fill: 'forwards' })
+        .onfinish = () => outgoing.remove();
+      incoming.animate([{ opacity: 0 }, { opacity: incoming.style.opacity }], { duration });
     },
     stop() { layer.remove(); },
   };
