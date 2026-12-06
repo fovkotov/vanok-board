@@ -1485,32 +1485,6 @@
   :is(.intro-script, .mobile-intro-art, .route-dialog-close img, .route-dialog-copy img) {
     filter: url(#portfolio-ink);
   }
-  @keyframes intro-lettering-write {
-    from { clip-path: inset(var(--theme-mark-clip, 0px) 100% 0 0); }
-    to { clip-path: inset(var(--theme-mark-clip, 0px) 0 0 0); }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    body[data-lettering-revealed] .theme-mark {
-      animation: intro-lettering-write 620ms ease-out backwards;
-    }
-    body[data-lettering-revealed] :is(.intro-script-vanok, .mobile-intro-vanok) { mask: url(#write-vanok); }
-    body[data-lettering-revealed] :is(.intro-script-regular, .mobile-intro-regular) { mask: url(#write-regular); }
-    body[data-lettering-revealed] .pen-strokes path {
-      stroke-dasharray: 1;
-      animation: trace-pen var(--duration) linear var(--delay) both;
-    }
-    @keyframes trace-pen {
-      from { stroke-dashoffset: 1; }
-      to { stroke-dashoffset: 0; }
-    }
-    body[data-lettering-revealed] .pen-finish {
-      animation: finish-lettering 55ms linear var(--delay) both;
-    }
-    @keyframes finish-lettering {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-  }
   .intro-script-vanok { left: 41.94%; top: 0; }
   .intro-script-regular { left: 62.54%; top: calc(41 * var(--k)); }
   @media(max-width:700px) {
@@ -1788,6 +1762,25 @@
     background-color: #555;
     background-blend-mode: multiply;
   }
+  html[data-palette="portfolio"] body .escalator[data-flat-perspective] .step-tread {
+    background-image: repeating-conic-gradient(
+      from 180deg at 50% var(--tread-rib-origin),
+      #565656 0,
+      #b7b7b7 calc(var(--tread-rib-angle) * .28),
+      #777 calc(var(--tread-rib-angle) * .56),
+      #565656 var(--tread-rib-angle)
+    );
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+  [data-flat-perspective] .step-tread::after {
+    background: var(--tread-yellow);
+    clip-path: polygon(
+      0 0, var(--tread-inset) 100%, calc(100% - var(--tread-inset)) 100%, 100% 0,
+      94.4% 0, calc(100% - var(--tread-inner-inset)) 82.4%,
+      var(--tread-inner-inset) 82.4%, 5.6% 0
+    );
+  }
   html[data-palette="portfolio"] body .escalator .step-tread::before { display: none; }
   .mobile-case .case-cover { background: #111; container-type: inline-size; }
   .mobile-case .case-cover-plane {
@@ -1973,10 +1966,6 @@
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (loader.hidden || meter.getAttribute('aria-valuenow') !== '100') return;
       loader.hidden = true;
-      if (!staticSafari) {
-        document.body.dataset.letteringRevealed = '';
-        setTimeout(() => delete document.body.dataset.letteringRevealed, 2200);
-      }
       dispatchEvent(new Event('portfolio-revealed'));
     }));
   });
@@ -1994,35 +1983,6 @@
   </defs>
 </svg>
 <div id="stage" aria-hidden="true"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <mask id="write-vanok" maskContentUnits="objectBoundingBox">
-      <g class="pen-strokes" transform="scale(0.000998003992015968 0.0014388489208633094) translate(-260 -197)" fill="none" stroke="white" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
-        <path pathLength="1" stroke-width="48" style="--delay:0ms;--duration:160ms" d="M396 405 Q426 406 441 453 L504 631"/>
-        <path pathLength="1" style="--delay:155ms;--duration:620ms" d="M504 631 C585 463 608 231 828 204 C1034 167 1079 387 889 403 C740 421 590 263 445 280 C218 296 197 621 374 707 C578 813 790 689 799 555"/>
-        <path pathLength="1" style="--delay:600ms;--duration:170ms" d="M605 526 C557 526 593 470 635 489 Q669 492 664 544 L666 610 M664 516 C650 550 588 536 582 574 C573 621 636 626 663 590"/>
-        <path pathLength="1" style="--delay:740ms;--duration:220ms" d="M702 615 L705 508 C719 474 799 464 800 548 C816 644 677 779 823 838 L855 881"/>
-        <path pathLength="1" style="--delay:855ms;--duration:195ms" d="M870 489 C811 498 813 618 888 614 C962 612 955 485 894 489 C861 488 862 537 896 524"/>
-        <path pathLength="1" stroke-width="26" style="--delay:985ms;--duration:95ms" d="M972 600 L976 475 L978 401"/>
-        <path pathLength="1" style="--delay:970ms;--duration:75ms" d="M864 456 h43"/>
-        <path pathLength="1" stroke-width="42" style="--delay:1040ms;--duration:300ms" d="M1004 556 C1039 540 1058 511 1047 481 M1004 556 C1077 658 1186 781 1256 685 C1160 560 1016 754 893 780 C807 804 753 752 767 663"/>
-      </g>
-      <rect class="pen-finish" width="1" height="1" fill="white" style="--delay:1340ms"/>
-    </mask>
-    <mask id="write-regular" maskContentUnits="objectBoundingBox">
-      <g class="pen-strokes" transform="scale(0.0007272727272727272 0.0017271157167530224) translate(-980 -303)" fill="none" stroke="white" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
-        <path pathLength="1" style="--delay:1030ms;--duration:320ms" d="M1058 533 C1031 647 1188 660 1199 551 C1206 439 1050 411 1000 548 C958 646 1035 737 1146 693 C1309 642 1280 321 1417 311 Q1444 307 1458 325"/>
-        <path pathLength="1" style="--delay:1230ms;--duration:330ms" d="M1175 443 C1191 373 1283 393 1268 475 C1244 582 1094 552 1111 436 C1135 253 1427 263 1423 415 Q1425 511 1305 525 C1432 570 1436 856 1701 878 C1990 911 2045 586 1866 583 Q1780 574 1740 655"/>
-        <path pathLength="1" style="--delay:1480ms;--duration:135ms" d="M1465 578 C1578 590 1587 478 1491 487 C1408 491 1413 610 1496 617 Q1547 621 1561 570"/>
-        <path pathLength="1" style="--delay:1565ms;--duration:245ms" d="M1670 530 C1672 429 1774 445 1792 488 C1724 533 1742 625 1816 618 Q1870 616 1867 557 L1869 487 M1650 487 C1560 478 1561 617 1648 617 C1733 619 1742 486 1650 487 M1630 613 C1564 655 1603 667 1645 649 C1761 615 1782 780 1658 788 C1552 796 1559 676 1634 673"/>
-        <path pathLength="1" style="--delay:1730ms;--duration:135ms" d="M1740 457 C1665 390 1740 286 1841 317 Q1928 336 1920 403 L1914 614"/>
-        <path pathLength="1" style="--delay:1810ms;--duration:145ms" d="M1961 520 C1983 467 2076 475 2078 544 L2079 617 M2058 538 C1956 476 1931 610 1998 614 Q2060 626 2076 557"/>
-        <path pathLength="1" style="--delay:1920ms;--duration:225ms" d="M2125 486 L2124 616 C2118 478 2199 460 2206 524 M2127 566 C2144 397 2310 374 2347 502 C2390 657 2202 712 2160 595"/>
-      </g>
-      <rect class="pen-finish" width="1" height="1" fill="white" style="--delay:2145ms"/>
-    </mask>
-  </defs>
-</svg>
 <header class="chrome">
   <img class="theme-mark gray" src="design/stub/wordmark-green.svg" alt="Vanök Regular">
   <img class="theme-mark pink" src="design/stub/wordmark-8a7e59.svg" alt="Vanök Regular">
@@ -3122,9 +3082,18 @@ function mountEscalator(root, settings, mobile = false) {
         const showTread = nearY > farY;
         if (tread.hidden === showTread) tread.hidden = !showTread;
         if (showTread) {
-          const inset = (1 - w / farW) * 50;
-          tread.style.clipPath = `polygon(0 0,100% 0,${100 - inset}% 100%,${inset}% 100%)`;
           tread.style.transform = `translateY(${nearY - offset}px) scale(${scale},${(farY - nearY) / treadLength})`;
+        }
+        if (showTread && farY < viewH && nearY > 0) {
+          const taper = 1 - w / farW;
+          const inset = taper * 50;
+          const ribOrigin = treadLength / taper;
+          const ribAngle = Math.atan2(8 * unit, ribOrigin);
+          tread.style.setProperty('--tread-inset', `${inset}%`);
+          tread.style.setProperty('--tread-inner-inset', `${5.6 + inset * .888 * .824}%`);
+          tread.style.setProperty('--tread-rib-origin', `${ribOrigin}px`);
+          tread.style.setProperty('--tread-rib-angle', `${ribAngle}rad`);
+          tread.style.clipPath = `polygon(0 0,100% 0,${100 - inset}% 100%,${inset}% 100%)`;
         }
       }
       if (!hasMoved || display || !rig.hasAttribute('data-thumb-takeoff')) continue;
