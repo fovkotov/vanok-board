@@ -1781,11 +1781,13 @@ if (embedParams.get('embed') === 'stamps') {
     }
   }
   addEventListener('wheel', e => {
+    if (e.target.closest?.('.sig-modal')) return;
     e.preventDefault();
     parent.postMessage({type:'vanok-scroll', delta:e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1)}, location.origin);
   }, {passive:false});
   addEventListener('keydown', e => {
     if ((e.code !== 'KeyG' && e.code !== 'Escape') || e.shiftKey) return;
+    if (document.querySelector('.sig-modal:not([hidden])')) return;
     e.stopImmediatePropagation(); e.preventDefault();
     parent.postMessage({type:'vanok-settings', code:e.code, key:e.key}, location.origin);
   }, true);
@@ -1817,6 +1819,14 @@ html.signoff-stamps[data-sign-layout="mobile"] .frame .sign {
 }
 html.signoff-stamps[data-sign-layout="mobile"] .draw-sig-btn {
   bottom: calc(76 * var(--k) + var(--vv-lift) + env(safe-area-inset-bottom, 0px));
+}
+html.signoff-stamps[data-sign-layout="desktop"] .draw-sig-btn {
+  display: block;
+  left: 50%;
+  bottom: max(12px, calc(12 * 100vw / 1440), env(safe-area-inset-bottom, 0px));
+  width: clamp(56px, calc(77 * 100vw / 1440), 110px);
+  height: auto;
+  aspect-ratio: 1;
 }
 html.signoff-stamps .sign .sign-line { width: 100%; height: var(--sign-unit); }
 html.signoff-stamps .sign p {
@@ -1964,6 +1974,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   })();
 </script>
 <script src="design/stub/signatures.js?v=20261122-transparent-catalog"></script>
+<script>
+if (document.documentElement.classList.contains('signoff-stamps') && parent !== window) {
+  const signatureModal = document.querySelector('.sig-modal');
+  if (signatureModal) {
+    new MutationObserver(() => {
+      parent.postMessage({ type: 'vanok-signoff-modal', open: !signatureModal.hidden }, location.origin);
+    }).observe(signatureModal, { attributes: true, attributeFilter: ['hidden'] });
+  }
+}
+</script>
 <script type="importmap">
 { "imports": {
     "three": "./design/vendor/three/build/three.module.js",

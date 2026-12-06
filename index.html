@@ -737,6 +737,9 @@
     font-size: clamp(14px, 1.2vw, 18px);
     gap: 12px;
   }
+  body[data-signoff-modal] #app { z-index: 61; }
+  body[data-signoff-modal] .chrome { visibility: hidden; }
+  body[data-signoff-modal] .escalator > .signoff { transform: none !important; }
   .escalator > .signoff .sign-lines { width: min(304px, 65vw); }
   .escalator > .signoff .sign-lines i { width: 100%; }
   .sign-stage {
@@ -1762,6 +1765,12 @@
     background-color: #555;
     background-blend-mode: multiply;
   }
+  html[data-palette="portfolio"] body[data-layout="mobile"] .mobile-escalator:not([data-flat-perspective]) .step-tread {
+    background-image: linear-gradient(90deg, #626262, #b3b3b3 22%, #d2d2d2 32%, #757575 52%, #454545 75%, #626262);
+    background-size: calc(9.5 * var(--scene-unit)) 100%;
+    background-repeat: repeat-x;
+    background-blend-mode: normal;
+  }
   html[data-palette="portfolio"] body .escalator[data-flat-perspective] .step-tread {
     background: #858585;
   }
@@ -1777,6 +1786,8 @@
   }
   .tread-ribs .grooves { fill: #000; fill-opacity: .18; }
   .tread-ribs .ridges { fill: #fff; fill-opacity: .24; }
+  .mobile-escalator .tread-ribs .grooves { fill-opacity: .3; }
+  .mobile-escalator .tread-ribs .ridges { fill-opacity: .39; }
   [data-flat-perspective] .step-tread::after {
     background: var(--tread-yellow);
     clip-path: polygon(
@@ -2683,7 +2694,7 @@ const mobileTemplate = () => `
         <div class="escalator-track">${MOBILE_CASES}${terminalTread}</div>
       </div>
       <section class="signoff" aria-label="Leave a stamp">
-        <iframe class="stamp-teaser" data-src="stub.html?embed=stamps&amp;surface=signoff&amp;layout=mobile&amp;v=signature-lift" title="Sign Here — печати из тизера" loading="lazy"></iframe>
+        <iframe class="stamp-teaser" data-src="stub.html?embed=stamps&amp;surface=signoff&amp;layout=mobile&amp;v=signature-overlay" title="Sign Here — печати из тизера" loading="lazy"></iframe>
       </section>
     </div>
   </div>
@@ -2769,6 +2780,7 @@ function mountEscalator(root, settings, mobile = false) {
   let hasMoved = false;
   let mobileSignoffTop = 0;
   let mobileTrackEnd = null;
+  let signoffModalOpen = false;
 
   let viewWidth = viewport.clientWidth;
   let viewHeight = viewport.clientHeight;
@@ -2776,16 +2788,24 @@ function mountEscalator(root, settings, mobile = false) {
   function measureSteps() {
     const key = `${unit}|${settings.stepH}|${track.style.paddingTop}`;
     if (measuredSteps?.key !== key) {
+      // offsetTop rounds to whole pixels. On mobile that can put the top of
+      // one riser and the bottom of its neighbor on different planes.
+      let nextOffset = mobile ? parseFloat(getComputedStyle(track).paddingTop) : 0;
       measuredSteps = {
         key,
-        geometry: originals.map(step => ({
-          rig: step.querySelector('.step-rig'),
-          riser: staticSafari ? step.querySelector('.step-riser') : null,
-          tread: staticSafari ? step.querySelector('.step-tread') : null,
-          ribs: staticSafari ? step.querySelector('.tread-ribs') : null,
-          rise: parseFloat(getComputedStyle(step).height),
-          offset: step.offsetTop,
-        })),
+        geometry: originals.map(step => {
+          const rise = parseFloat(getComputedStyle(step).height);
+          const offset = mobile ? nextOffset : step.offsetTop;
+          nextOffset += rise;
+          return {
+            rig: step.querySelector('.step-rig'),
+            riser: staticSafari ? step.querySelector('.step-riser') : null,
+            tread: (staticSafari || mobile) ? step.querySelector('.step-tread') : null,
+            ribs: staticSafari ? step.querySelector('.tread-ribs') : null,
+            rise,
+            offset,
+          };
+        }),
       };
     }
     return measuredSteps.geometry;
@@ -2882,11 +2902,14 @@ function mountEscalator(root, settings, mobile = false) {
     let pad = target;
     track.style.paddingTop = pad + 'px';
     const riser = originals[0] && originals[0].querySelector('.step-riser');
+    const tread = mobile ? originals[0]?.querySelector('.step-tread') : null;
     if (riser) {
       placeStage();
       for (let i = 0; i < 6; i++) {
         articulate();
-        const visual = riser.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+        const riserTop = riser.getBoundingClientRect().top;
+        const leadingEdge = tread && !tread.hidden ? Math.min(riserTop, tread.getBoundingClientRect().top) : riserTop;
+        const visual = leadingEdge - viewport.getBoundingClientRect().top;
         const error = target - visual;
         if (Math.abs(error) < 1.5 * unit) break;
         pad = Math.max(0, pad + error / zoom);
@@ -2942,7 +2965,7 @@ function mountEscalator(root, settings, mobile = false) {
   }
 
   function onWheel(event) {
-    if (!portfolioLoader.hidden || routeDialog.open) return;
+    if (!portfolioLoader.hidden || routeDialog.open || signoffModalOpen) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (!wheelScrollsPage(event)) return;
     event.preventDefault();
@@ -2957,7 +2980,7 @@ function mountEscalator(root, settings, mobile = false) {
   }
 
   function onTouchStart(event) {
-    if (!portfolioLoader.hidden || event.touches.length !== 1) return;
+    if (!portfolioLoader.hidden || signoffModalOpen || event.touches.length !== 1) return;
     const onThumbnail = mobile && event.target instanceof Element && event.target.closest('.mobile-thumb-scroll');
     if (!onThumbnail && escalatorTouchBlocked(event.target)) return;
     if (!(event.target instanceof Element) || !viewport.contains(event.target)) return;
@@ -3015,6 +3038,17 @@ function mountEscalator(root, settings, mobile = false) {
   function onTeaserMessage(event) {
     const frame = signoff && signoff.querySelector('iframe');
     if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
+    if (event.data?.type === 'vanok-signoff-modal') {
+      signoffModalOpen = event.data.open === true;
+      document.body.toggleAttribute('data-signoff-modal', signoffModalOpen);
+      if (signoffModalOpen) {
+        held = null;
+        coasting = false;
+        velocity = 0;
+      }
+      return;
+    }
+    if (signoffModalOpen) return;
     if (mobile && event.data?.type === 'vanok-signoff-touch') {
       const { phase, touches, changedTouches } = event.data;
       const gesture = { type: phase, target: frame, touches, changedTouches };
@@ -3110,36 +3144,42 @@ function mountEscalator(root, settings, mobile = false) {
     }
     firstCaseY = snapPoints[0] ?? Infinity;
     // Exclude surfaces before they reach the perspective plane and can flip across the viewport.
-    for (const { rig, riser, tread, ribs, depth, offset, rise } of geometry) {
+    const treadLength = settings.tread * unit;
+    for (const [index, { rig, riser, tread, ribs, depth, offset, rise }] of geometry.entries()) {
       if (!rig) continue;
       const faceDepth = near + trackDepth + depth;
       const display = faceDepth >= perspective * .95 ? 'none' : '';
       if (rig.style.display !== display) rig.style.display = display;
-      if (staticSafari && !display) {
-        // Project both faces into the same flat coordinate system. WebKit's
-        // nested 3D compositor can paint a riser at a different depth.
+      if (tread && !display) {
+        // Project the tread between its own riser and the preceding riser.
         const worldY = stageY + zoom * (offset - y - stageY);
         const w = 1 - faceDepth / perspective;
-        const treadLength = settings.tread * unit;
-        const farW = w + treadLength / perspective;
+        const previous = mobile ? geometry[index - 1] : null;
+        const farW = previous ? 1 - (near + trackDepth + previous.depth) / perspective
+          : w + treadLength / perspective;
         const nearY = perspectiveY + (worldY - perspectiveY) / w;
         const farY = perspectiveY + (worldY - perspectiveY) / farW;
-        const scale = zoom / w;
-        if (riser) riser.style.transform = `translateY(${nearY - offset}px) scale(${scale})`;
+        // Above the horizon the next riser occludes the matching tread.
         const showTread = nearY > farY;
         if (tread.hidden === showTread) tread.hidden = !showTread;
-        if (showTread) {
-          tread.style.transform = `translateY(${nearY - offset}px) scale(${scale},${(farY - nearY) / treadLength})`;
-        }
-        if (showTread && farY < viewH && nearY > 0) {
-          const taper = 1 - w / farW;
-          const inset = taper * 50;
-          const treadWidth = mobile ? viewWidth : (rise || geometry[0].rise) * DESIGN_W / DESIGN_H;
-          const ribCount = Math.max(1, Math.round(treadWidth / (12 * unit)));
-          paintTreadRibs(ribs, ribCount, taper, nearY - farY);
-          tread.style.setProperty('--tread-inset', `${inset}%`);
-          tread.style.setProperty('--tread-inner-inset', `${5.6 + inset * .888 * .824}%`);
-          tread.style.clipPath = `polygon(0 0,100% 0,${100 - inset}% 100%,${inset}% 100%)`;
+        if (staticSafari) {
+          // Keep the connected planes in one flat coordinate system in WebKit.
+          const scale = zoom / w;
+          if (riser) riser.style.transform = `translateY(${nearY - offset}px) scale(${scale})`;
+          if (showTread) {
+            tread.style.transform = `translateY(${nearY - offset}px) scale(${scale},${(farY - nearY) / treadLength})`;
+          }
+          if (showTread && farY < viewH && nearY > 0) {
+            const taper = 1 - w / farW;
+            const inset = taper * 50;
+            const treadWidth = mobile ? viewWidth : (rise || geometry[0].rise) * DESIGN_W / DESIGN_H;
+            const ribPitch = mobile ? 9.5 : 12;
+            const ribCount = Math.max(1, Math.round(treadWidth / (ribPitch * unit)));
+            paintTreadRibs(ribs, ribCount, taper, nearY - farY);
+            tread.style.setProperty('--tread-inset', `${inset}%`);
+            tread.style.setProperty('--tread-inner-inset', `${5.6 + inset * .888 * .824}%`);
+            tread.style.clipPath = `polygon(0 0,100% 0,${100 - inset}% 100%,${inset}% 100%)`;
+          }
         }
       }
       if (!hasMoved || display || !rig.hasAttribute('data-thumb-takeoff')) continue;
@@ -3175,7 +3215,7 @@ function mountEscalator(root, settings, mobile = false) {
         velocity = 0;
         coasting = false;
       }
-    } else if (!staticSafari && escalatorStarted && y >= firstCaseY - 1 && !routeDialog.open && settings.autoPlay && !root.hasAttribute('data-preview-hover') && !document.querySelector('.case-cover-caption:active') && !motion.matches && !document.querySelector('.escalator-controls:not([hidden])')) {
+    } else if (!staticSafari && !signoffModalOpen && escalatorStarted && y >= firstCaseY - 1 && !routeDialog.open && settings.autoPlay && !root.hasAttribute('data-preview-hover') && !document.querySelector('.case-cover-caption:active') && !motion.matches && !document.querySelector('.escalator-controls:not([hidden])')) {
       const { max } = range();
       if (y < max) {
         const scale = unit * designWidth / DESIGN_W;
@@ -3203,6 +3243,7 @@ function mountEscalator(root, settings, mobile = false) {
     removeEventListener('touchmove', onTouchMove);
     removeEventListener('touchend', onTouchEnd);
     removeEventListener('touchcancel', onTouchEnd);
+    document.body.removeAttribute('data-signoff-modal');
     held = null;
   };
 }
@@ -3225,7 +3266,7 @@ function mountMobile(root) {
   const stopCovers = mountCaseCovers(root, true);
   const viewport = root.querySelector('.mobile-escalator');
   const settings = {
-    scale: 1, near: 0, perspective: 850, introStairsY: 89, stepH: 100,
+    scale: 1, near: 0, perspective: 850, introStairsY: 100, stepH: 100,
     tread: 145, recess: 130, speed: .2, autoPlay: true,
   };
   viewport.style.setProperty('--shaft-perspective', settings.perspective);
@@ -3363,7 +3404,7 @@ desktopTemplate = () => `
           </div>
         </div>
         <section class="signoff" aria-label="Leave a stamp">
-          <iframe class="stamp-teaser" data-src="stub.html?embed=stamps&amp;surface=signoff&amp;layout=desktop" title="Sign Here — печати из тизера" loading="lazy"></iframe>
+          <iframe class="stamp-teaser" data-src="stub.html?embed=stamps&amp;surface=signoff&amp;layout=desktop&amp;v=signature-overlay" title="Sign Here — печати из тизера" loading="lazy"></iframe>
         </section>
       </div>
     </div>
