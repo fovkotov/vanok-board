@@ -2185,20 +2185,28 @@ function mountThumbFlights(root) {
         y: (bounds.top + bounds.height / 2 - planeBox.top) * scale,
       });
     }
-    for (const [index, card] of cards.entries()) {
+    for (const card of cards) {
       const img = new Image();
       img.alt = '';
       img.decoding = 'async';
       img.src = card.src;
-      const x = width / 2 + (card.x - width / 2) * .78 - card.width / 2;
-      const z = surfaceDepth - depth * (index % 2 === 0 ? .53 : .63);
-      card.rest = `translate3d(${x}px, ${surfaceY - card.height / 2 - 1}px, ${z}px) rotateX(-90deg) scale(.84)`;
-      card.liftDepth = Math.max(z, 0) + card.height * .45;
+      const restScale = .84;
+      const angle = (Math.random() - .5) * 32;
+      const jitter = (Math.random() - .5) * Math.min(width * .13, card.width * .9);
+      const margin = Math.min(width / 2, Math.hypot(card.width, card.height) * restScale / 2);
+      const center = width / 2 + (card.x - width / 2) * .9 + jitter;
+      const x = Math.max(margin, Math.min(width - margin, center)) - card.width / 2;
+      const edgeInset = Math.min(.38, Math.hypot(card.width, card.height) * restScale / (2 * depth));
+      const fromEdge = depth * (edgeInset + Math.random() * (1 - 2 * edgeInset));
+      const z = surfaceDepth - fromEdge;
+      card.cornerY = surfaceY;
+      card.cornerZ = lowerTread ? 0 : surfaceDepth;
+      card.rest = `translate3d(${x}px, ${surfaceY - card.height / 2 - 1}px, ${z}px) rotateX(-90deg) rotateZ(${angle}deg) scale(${restScale})`;
       img.style.width = `${card.width}px`;
       img.style.height = `${card.height}px`;
       if (card.fit) img.style.objectFit = card.fit;
       img.className = 'step-thumb-rest';
-      img.style.transform = `translate(${x}px, ${depth * (index % 2 === 0 ? .53 : .63) - card.height / 2}px) scale(.84)`;
+      img.style.transform = `translate(${x}px, ${fromEdge - card.height / 2}px) rotate(${angle}deg) scale(${restScale})`;
       card.img = img;
       surface.append(img);
     }
@@ -2247,19 +2255,26 @@ function mountThumbFlights(root) {
       entry.layer.append(flight);
       const x = card.x - card.width / 2;
       const y = card.y - card.height / 2;
-      const drift = (index % 2 === 0 ? -1 : 1) * card.width * .16;
-      const delay = index * 30;
-      const duration = 760;
-      // Crossfade the resting card into the moving copy so WebKit can change
-      // layers without flashing a card at a different angle.
+      const halfHeight = card.height / 2;
+      const corner = (turn, depth, scale) => {
+        const radians = turn * Math.PI / 180;
+        const centerY = card.cornerY - halfHeight * scale * Math.cos(radians);
+        const centerZ = card.cornerZ + depth + halfHeight * scale * Math.sin(radians);
+        return `translate3d(${x}px, ${centerY - halfHeight - 1}px, ${centerZ}px) rotateX(-${turn}deg) rotateZ(0deg) scale(${scale})`;
+      };
+      const delay = index * 24;
+      const duration = 800;
+      // Use the same position during handoff, then slide along both faces.
       card.restFade = card.img.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 150, delay, fill: 'both',
+        duration: 96, delay, fill: 'both',
       });
       const animation = flight.animate([
         { transform: card.rest, opacity: 0 },
-        { transform: card.rest, opacity: 1, offset: .2, easing: 'cubic-bezier(.36,0,.26,1)' },
-        { transform: `translate3d(${x + drift}px, ${y - card.height * .28}px, ${card.liftDepth}px) rotateX(-20deg) scale(1)`, offset: .76, easing: 'ease-out' },
-        { transform: `translate3d(${x}px, ${y}px, 2px) rotateX(0deg) scale(1)`, opacity: 1 },
+        { transform: card.rest, opacity: 1, offset: .12, easing: 'ease-in' },
+        { transform: corner(90, 2, .84), offset: .47, easing: 'linear' },
+        { transform: corner(45, 2, .92), offset: .6, easing: 'linear' },
+        { transform: corner(0, 2, 1), offset: .73, easing: 'ease-out' },
+        { transform: `translate3d(${x}px, ${y}px, 2px) rotateX(0deg) rotateZ(0deg) scale(1)`, opacity: 1 },
       ], { duration, delay, fill: 'both' });
       card.flight = flight;
       card.animation = animation;
