@@ -1862,6 +1862,7 @@
     height: calc(var(--preview-label-top) - 24px);
     overflow: hidden;
   }
+  .mobile-preview-media[data-preview-inset] { inset-inline: 20px; }
   .mobile-preview-media .case-hover-art {
     inset: 0;
     width: 100%;
@@ -2022,7 +2023,7 @@
 
 <script type="module">
 import { CASE_COVERS } from './design/case-covers/cases.js?v=ooes-transparent';
-import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=ooes-transparent';
+import { MOBILE_CASES } from './design/case-covers/mobile-cases.js?v=preview-insets';
 import { preparePreviewVideos } from './design/case-covers/video-preview.js?v=cold-start';
 import { loadPortfolioMedia } from './design/case-covers/preload.js?v=cold-start';
 
@@ -2409,6 +2410,7 @@ function mountCaseCovers(root, tapOnly = false) {
       overlay.toggleAttribute('data-preview-fit', fitPreview);
       if (tapOnly) {
         const crop = thumb.dataset.previewCrop;
+        media.toggleAttribute('data-preview-inset', thumb.hasAttribute('data-preview-inset'));
         media.toggleAttribute('data-preview-crop', !!crop);
         media.removeAttribute('style');
         if (crop) {
@@ -2880,14 +2882,11 @@ function mountEscalator(root, settings, mobile = false) {
     let pad = target;
     track.style.paddingTop = pad + 'px';
     const riser = originals[0] && originals[0].querySelector('.step-riser');
-    const tread = mobile && originals[0]?.querySelector('.step-tread');
     if (riser) {
       placeStage();
       for (let i = 0; i < 6; i++) {
         articulate();
-        const riserTop = riser.getBoundingClientRect().top;
-        const leadingEdge = tread ? Math.min(riserTop, tread.getBoundingClientRect().top) : riserTop;
-        const visual = leadingEdge - viewport.getBoundingClientRect().top;
+        const visual = riser.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
         const error = target - visual;
         if (Math.abs(error) < 1.5 * unit) break;
         pad = Math.max(0, pad + error / zoom);
@@ -3226,7 +3225,7 @@ function mountMobile(root) {
   const stopCovers = mountCaseCovers(root, true);
   const viewport = root.querySelector('.mobile-escalator');
   const settings = {
-    scale: 1, near: 0, perspective: 850, introStairsY: 100, stepH: 100,
+    scale: 1, near: 0, perspective: 850, introStairsY: 89, stepH: 100,
     tread: 145, recess: 130, speed: .2, autoPlay: true,
   };
   viewport.style.setProperty('--shaft-perspective', settings.perspective);
@@ -3300,8 +3299,8 @@ function updateLayout() {
 mobileLayout.addEventListener('change', updateLayout);
 addEventListener('portfolio-revealed', () => {
   paint(parseRoute());
-  import('./design/assets/header-apple.js?v=static-safari').then(({ mountHeaderApple }) => {
-    mountHeaderApple(() => introScrollProgress, { animateIntro: !staticSafari });
+  import('./design/assets/header-apple.js?v=mobile-tap').then(({ mountHeaderApple }) => {
+    mountHeaderApple(() => introScrollProgress, { animateIntro: !staticSafari || mobileLayout.matches });
   }).catch(error => console.warn('The header apple could not start.', error));
 }, { once: true });
 addEventListener('hashchange', () => {
@@ -3316,7 +3315,7 @@ const [THREE, {GLTFLoader}, {RoomEnvironment}, BufferGeometryUtils, {cloneMateri
   import('three/addons/loaders/GLTFLoader.js'),
   import('three/addons/environments/RoomEnvironment.js'),
   import('three/addons/utils/BufferGeometryUtils.js'),
-  import('./design/assets/header-apple.js?v=static-safari'),
+  import('./design/assets/header-apple.js?v=mobile-tap'),
 ]);
 const DESIGN_MID = 400;
 const APPLE_CX = 609;

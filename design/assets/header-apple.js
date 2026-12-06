@@ -219,6 +219,7 @@ export function mountHeaderApple(getIntroScrollProgress, { animateIntro = true }
   const raycaster = new THREE.Raycaster();
   const pointerNdc = new THREE.Vector2();
   const drag = { active: false, pointerId: -1, x0: 0, y0: 0, yaw0: 0, pitch0: 0, yaw: 0, pitch: 0 };
+  let mobileTap = null;
   let dragClock = performance.now();
   const reduced = !animateIntro || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const APPLE_ENTER_MS = 2200;
@@ -610,8 +611,12 @@ export function mountHeaderApple(getIntroScrollProgress, { animateIntro = true }
     gaze.y = 0;
   }
   function onApplePointerDown(event) {
-    if (!alive || drag.active || event.button !== 0 || isMobile()) return;
+    if (!alive || drag.active || !event.isPrimary || event.button !== 0) return;
     if (uiOwnsPointer(event) || !hitsApple(event)) return;
+    if (isMobile()) {
+      mobileTap = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      return;
+    }
     requestAppleRoll();
     drag.active = true;
     drag.pointerId = event.pointerId;
@@ -622,6 +627,10 @@ export function mountHeaderApple(getIntroScrollProgress, { animateIntro = true }
     if (event.cancelable) event.preventDefault();
   }
   function onApplePointerMove(event) {
+    if (mobileTap?.id === event.pointerId &&
+        Math.hypot(event.clientX - mobileTap.x, event.clientY - mobileTap.y) > 8) {
+      mobileTap = null;
+    }
     if (!drag.active || event.pointerId !== drag.pointerId) return;
     if (event.pointerType === 'mouse' && (event.buttons & 1) === 0) {
       drag.active = false;
@@ -631,12 +640,16 @@ export function mountHeaderApple(getIntroScrollProgress, { animateIntro = true }
     drag.pitch = clampDrag(drag.pitch0 + ((event.clientY - drag.y0) / DRAG_PX) * DRAG_LIMIT);
   }
   function onApplePointerUp(event) {
+    if (mobileTap?.id === event.pointerId) {
+      const { x, y } = mobileTap;
+      mobileTap = null;
+      if (event.type === 'pointerup' && Math.hypot(event.clientX - x, event.clientY - y) <= 8) {
+        requestAppleRoll();
+      }
+    }
     if (!drag.active || event.pointerId !== drag.pointerId) return;
     drag.active = false;
   }
-  addEventListener('click', event => {
-    if (isMobile() && !uiOwnsPointer(event) && hitsApple(event)) requestAppleRoll();
-  });
   addEventListener('pointermove', onPointerMove);
   addEventListener('pointerleave', onPointerLeave);
   addEventListener('pointerdown', onApplePointerDown, { capture: true });
