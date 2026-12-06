@@ -3410,7 +3410,7 @@ mobileLayout.addEventListener('change', updateLayout);
 addEventListener('portfolio-revealed', () => {
   paint(parseRoute());
   import('./design/assets/header-apple.js?v=mobile-tap').then(({ mountHeaderApple }) => {
-    mountHeaderApple(() => introScrollProgress, { animateIntro: !staticSafari || mobileLayout.matches });
+    mountHeaderApple(() => introScrollProgress);
   }).catch(error => console.warn('The header apple could not start.', error));
 }, { once: true });
 addEventListener('hashchange', () => {
