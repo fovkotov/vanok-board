@@ -565,6 +565,17 @@
     pointer-events: none;
   }
   .step-tread:has(.step-boot-prints) { overflow: hidden; }
+  .scroll-dots {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .scroll-dots span {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+  }
   .step-nose {
     position: absolute;
     left: calc(50% - var(--riser-w) / 2);
@@ -2743,6 +2754,57 @@ function paintTreadRibs(svg, count, taper, projectedHeight) {
   svg.lastElementChild.setAttribute('d', ridges.join(''));
 }
 
+function mountScrollDots(viewport, scrollPosition) {
+  const layer = document.createElement('div');
+  layer.className = 'scroll-dots';
+  layer.setAttribute('aria-hidden', 'true');
+  viewport.append(layer);
+
+  function addDot() {
+    const dot = document.createElement('span');
+    const size = 1 + Math.random();
+    Object.assign(dot.style, {
+      left: `${3 + Math.random() * 94}%`,
+      top: `${3 + Math.random() * 94}%`,
+      width: `${size}px`,
+      height: `${size}px`,
+      opacity: .35 + Math.random() * .3,
+    });
+    layer.append(dot);
+    return dot;
+  }
+
+  const dots = Array.from({ length: 14 }, addDot);
+  let distance = 0;
+  let lastChange = -Infinity;
+  return {
+    update(position, now) {
+      const travelled = Math.abs(position - scrollPosition);
+      scrollPosition = position;
+      if (!travelled) return;
+      distance += travelled;
+      if (distance < 85 || now - lastChange < 200) return;
+      distance = 0;
+      lastChange = now;
+      const index = Math.floor(Math.random() * dots.length);
+      const outgoing = dots[index];
+      const incoming = addDot();
+      dots[index] = incoming;
+      const duration = 85;
+      outgoing.animate([
+        { opacity: outgoing.style.opacity, transform: 'scale(1)' },
+        { opacity: 0, transform: 'scale(.45)' },
+      ], { duration, easing: 'ease-out', fill: 'forwards' }).onfinish = () => outgoing.remove();
+      incoming.animate([
+        { opacity: 0, transform: 'scale(.45)', easing: 'ease-out' },
+        { opacity: .8, transform: 'scale(1.6)', offset: .37, easing: 'ease-out' },
+        { opacity: incoming.style.opacity, transform: 'scale(1)' },
+      ], { duration });
+    },
+    stop() { layer.remove(); },
+  };
+}
+
 function mountEscalator(root, settings, mobile = false) {
   const viewport = root.querySelector('.escalator');
   const track = viewport && viewport.querySelector('.escalator-track');
@@ -2783,6 +2845,7 @@ function mountEscalator(root, settings, mobile = false) {
   let mobileSignoffTop = 0;
   let mobileTrackEnd = null;
   let signoffModalOpen = false;
+  let scrollDots = null;
 
   let viewWidth = viewport.clientWidth;
   let viewHeight = viewport.clientHeight;
@@ -3232,11 +3295,20 @@ function mountEscalator(root, settings, mobile = false) {
       syncLettering(articulate());
       lastLayout = layout;
     }
+    if (settings.scrollDots && !signoffModalOpen && !routeDialog.open) {
+      const position = y * (Number(settings.scale) || 1);
+      scrollDots ||= mountScrollDots(viewport, position);
+      if (!motion.matches) scrollDots.update(position, now);
+    } else if (scrollDots) {
+      scrollDots.stop();
+      scrollDots = null;
+    }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
   return () => {
     alive = false;
+    scrollDots?.stop();
     restoreLettering();
     removeEventListener('message', onTeaserMessage);
     removeEventListener('vanok-intro-layout', onResize);
@@ -3429,7 +3501,7 @@ let dragYaw = 0, dragPitch = 0;
 let grab = null;
 
 const SCREEN_COLORS = CASE_COVERS.map(() => '#C4C4C4');
-const escalator = { introStairsY: 135.5, separateTreadColor: false, treadColor: '#D0D0D0', yellowBlend: 'normal', stepColor: '#F0F0F0', autoPlay: true, pageTheme: 1, ribs: 2, ribStrength: .1, stepH: 100, speed: .8, tread: 640, recess: 648, perspective: 1410, scale: 1.18, near: -60 };
+const escalator = { introStairsY: 135.5, separateTreadColor: false, treadColor: '#D0D0D0', yellowBlend: 'normal', stepColor: '#F0F0F0', autoPlay: true, scrollDots: false, pageTheme: 1, ribs: 2, ribStrength: .1, stepH: 100, speed: .8, tread: 640, recess: 648, perspective: 1410, scale: 1.18, near: -60 };
 
 const RIB_PRESETS = [
   {name:'01 · Гладкий', desc:'Без канавок — для сравнения', pitch:8, dark:0, light:0},
@@ -5488,6 +5560,14 @@ function mountEscalatorControls() {
   autoInput.addEventListener('change', () => { escalator.autoPlay = autoInput.checked; });
   autoLabel.append(autoInput, document.createTextNode('Автоматическое движение'));
   movement.append(autoLabel);
+  const dotsLabel = document.createElement('label');
+  dotsLabel.className = 'rib-option';
+  const dotsToggle = document.createElement('input');
+  dotsToggle.type = 'checkbox';
+  dotsToggle.checked = escalator.scrollDots;
+  dotsToggle.addEventListener('change', () => { escalator.scrollDots = dotsToggle.checked; });
+  dotsLabel.append(dotsToggle, document.createTextNode('Белые точки при прокрутке'));
+  movement.append(dotsLabel);
 
   addSlider('Скорость', 'speed', 0, 3, .05, n => n === 0 ? 'Пауза' : n.toFixed(2) + '×');
   movement.append(section.lastElementChild);
