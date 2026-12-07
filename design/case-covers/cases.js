@@ -349,34 +349,19 @@ export const CASE_COVERS = [
         <div data-node-id="948:979" data-name="Cover" style="position:absolute;height:800px;left:0;top:0;width:1440px"><video muted loop playsinline preload="none" poster="design/case-covers/current/sub-urban/sub-background.webp" data-src="design/case-covers/current/sub-urban/background.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></video></div>
       </div>
       <p data-node-id="948:980" class="case-cover-caption" style="overflow-wrap:break-word;position:absolute;font-family:Arial,Arial,sans-serif;height:16px;line-height:normal;left:720px;font-style:normal;font-size:14px;text-align:center;color:#fff;top:calc(25% + 192px);width:1200px;transform:translateX(-50%);margin:0;text-shadow:none">Titles, lettering &amp; posters for Sub Urban</p>
-      <div data-node-id="948:988" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:162.500px;top:670.000px;width:80px;height:80px">
-        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/58846.webp" data-src="design/case-covers/current/sub-urban/58846.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
-      </div>
-      <div data-node-id="948:990" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:282.500px;top:670.000px;width:80px;height:80px">
+      <div data-node-id="948:990" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:450px;top:670.000px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/e6629.webp" data-src="design/case-covers/current/sub-urban/e6629.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="948:993" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:402.500px;top:670.000px;width:80px;height:80px">
-        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/eceb0.webp" data-src="design/case-covers/current/sub-urban/eceb0.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
-      </div>
-      <div data-node-id="948:994" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:522.500px;top:670.000px;width:80px;height:80px">
+      <div data-node-id="948:994" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:570px;top:670.000px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/c023b.webp" data-src="design/case-covers/current/sub-urban/c023b.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="948:989" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:642.500px;top:670.000px;width:60px;height:80px">
+      <div data-node-id="948:989" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:690px;top:670.000px;width:60px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/0e0b4.webp" data-src="design/case-covers/current/sub-urban/0e0b4.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="948:995" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:742.500px;top:670.000px;width:80px;height:80px">
-        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/6ab65.webp" data-src="design/case-covers/current/sub-urban/6ab65.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
-      </div>
-      <div data-node-id="948:996" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:862.500px;top:670.000px;width:80px;height:80px">
+      <div data-node-id="948:996" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:790px;top:670.000px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/0b34e.webp" data-src="design/case-covers/current/sub-urban/0b34e.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
       </div>
-      <div data-node-id="948:997" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:982.500px;top:670.000px;width:80px;height:80px">
-        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/6a8b2.webp" data-src="design/case-covers/current/sub-urban/6a8b2.webp" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%;display:block">
-      </div>
-      <div data-node-id="948:991" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:1102.500px;top:670.000px;width:80px;height:80px">
-        <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/58846.webp" data-src="design/case-covers/current/sub-urban/58846.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
-      </div>
-      <div data-node-id="948:992" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:1222.500px;top:670.000px;width:80px;height:80px">
+      <div data-node-id="948:992" data-cover-thumbnail data-work-kind="Posters" style="position:absolute;left:910px;top:670.000px;width:80px;height:80px">
         <img alt="" decoding="async" draggable="false" data-preview="design/case-covers/preview-assets/sub-urban/eceb0.webp" data-src="design/case-covers/current/sub-urban/eceb0.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%;display:block">
       </div>
     </div>`
