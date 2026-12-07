@@ -151,7 +151,7 @@ export function mountHeaderApple(getIntroScrollProgress, { animateIntro = true }
   host.className = 'apple-view header-apple';
   host.setAttribute('aria-hidden', 'true');
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile() ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
@@ -172,7 +172,7 @@ export function mountHeaderApple(getIntroScrollProgress, { animateIntro = true }
   scene.add(fill);
   const key = new THREE.DirectionalLight(0xfff7f2, pose.intensity);
   key.castShadow = true;
-  const shadowSizePx = isMobile() ? 768 : 2048;
+  const shadowSizePx = isMobile() ? 768 : 1024;
   key.shadow.mapSize.set(shadowSizePx, shadowSizePx);
   key.shadow.bias = -0.00015;
   key.shadow.normalBias = 0.004;
