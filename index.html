@@ -2818,6 +2818,7 @@ function mountEscalator(root, settings, mobile = false) {
   const track = viewport && viewport.querySelector('.escalator-track');
   const stage = viewport && viewport.querySelector('.escalator-stage');
   const signoff = viewport && viewport.querySelector('.signoff');
+  const signoffFrame = signoff?.querySelector('iframe');
   if (!track) return () => {};
   const chrome = document.querySelector('.chrome');
   const ride = document.createElement('div');
@@ -2916,9 +2917,10 @@ function mountEscalator(root, settings, mobile = false) {
       const edge = remaining * zoom * project < viewHeight * 2 ? projectedLastEdge : viewHeight;
       const top = !mobile && remaining === 0 ? mobileSignoffTop
         : Math.max(mobileSignoffTop, Math.min(viewHeight, edge));
-      const frame = signoff.querySelector('iframe');
-      if (frame && !frame.hasAttribute('src') && remaining * zoom * project < viewHeight * 2) {
-        frame.src = frame.dataset.src;
+      // Start desktop iframe setup before the final video enters the viewport.
+      const preloadDistance = viewHeight * (mobile ? 2 : 4);
+      if (signoffFrame && !signoffFrame.hasAttribute('src') && remaining * zoom * project < preloadDistance) {
+        signoffFrame.src = signoffFrame.dataset.src;
       }
       const signoffOffset = top - mobileSignoffTop;
       if (signoffOffset !== lastSignoffTop) {
@@ -3109,7 +3111,7 @@ function mountEscalator(root, settings, mobile = false) {
   }
 
   function onTeaserMessage(event) {
-    const frame = signoff && signoff.querySelector('iframe');
+    const frame = signoffFrame;
     if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
     if (event.data?.type === 'vanok-signoff-modal') {
       signoffModalOpen = event.data.open === true;
@@ -3501,7 +3503,7 @@ desktopTemplate = () => `
           </div>
         </div>
         <section class="signoff" aria-label="Leave a stamp">
-          <iframe class="stamp-teaser" data-src="stub.html?embed=stamps&amp;surface=signoff&amp;layout=desktop&amp;v=signature-overlay" title="Sign Here — печати из тизера" loading="lazy"></iframe>
+          <iframe class="stamp-teaser" data-src="stub.html?embed=stamps&amp;surface=signoff&amp;layout=desktop&amp;v=idle-stamps" title="Sign Here — печати из тизера"></iframe>
         </section>
       </div>
     </div>
