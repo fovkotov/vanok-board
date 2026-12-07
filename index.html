@@ -2725,7 +2725,6 @@ const DESIGN_W = 1440;
 const MOBILE_DESIGN_W = 375;
 const DESIGN_H = 800;
 let introScrollProgress = 0;
-const STRIP_SPEED = 60;
 const scrollSnap = { scope: 'off', strength: 0, distance: 50, offset: 0 };
 function escalatorTouchBlocked(target) {
   return target instanceof Element && !!target.closest(
@@ -2849,7 +2848,6 @@ function mountEscalator(root, settings, mobile = false) {
   let coasting = false;
   let firstCaseY = Infinity;
   let snapPoints = [];
-  let escalatorStarted = false;
   let hasMoved = false;
   let mobileSignoffTop = 0;
   let mobileTrackEnd = null;
@@ -2943,10 +2941,6 @@ function mountEscalator(root, settings, mobile = false) {
   const INERTIA_STOP = 18;
   const INERTIA_V_CAP = 1600;
   const SAMPLE_MS = 100;
-  function noteManualScroll(delta) {
-    if (delta !== 0) escalatorStarted = y >= firstCaseY - 1;
-  }
-
   function resistManualScroll(delta) {
     if (!delta || scrollSnap.scope === 'off' || !scrollSnap.strength || motion.matches) return delta;
     const radius = DESIGN_H * unit * scrollSnap.distance / 100;
@@ -3048,8 +3042,7 @@ function mountEscalator(root, settings, mobile = false) {
     let dy = event.deltaY;
     if (event.deltaMode === 1) dy *= 16;
     else if (event.deltaMode === 2) dy *= viewHeight || innerHeight;
-    const applied = applyDelta(resistManualScroll(dy));
-    noteManualScroll(applied);
+    applyDelta(resistManualScroll(dy));
     coasting = false;
     velocity = 0;
   }
@@ -3101,7 +3094,6 @@ function mountEscalator(root, settings, mobile = false) {
     if (!ended) return;
     if (event.type === 'touchend') {
       const lastMove = dragSamples.at(-1);
-      noteManualScroll(lastMove?.dy ?? 0);
       if (lastMove && performance.now() - lastMove.t <= SAMPLE_MS && (mobile || y >= firstCaseY)) {
         armCoast(velocityFrom(dragSamples));
       }
@@ -3305,12 +3297,6 @@ function mountEscalator(root, settings, mobile = false) {
         velocity = 0;
         coasting = false;
       }
-    } else if (!staticSafari && !signoffModalOpen && escalatorStarted && y >= firstCaseY - 1 && !routeDialog.open && settings.autoPlay && !root.hasAttribute('data-preview-hover') && !document.querySelector('.case-cover-caption:active') && !motion.matches && !document.querySelector('.escalator-controls:not([hidden])')) {
-      const { max } = range();
-      if (y < max) {
-        const scale = unit * designWidth / DESIGN_W;
-        applyDelta(STRIP_SPEED * settings.speed * scale * dt);
-      }
     }
     const layout = [y, viewWidth, viewHeight, settings.stepH,
       settings.recess, settings.tread, settings.scale, settings.near, settings.perspective, scrollSnap.offset].join('|');
@@ -3365,7 +3351,7 @@ function mountMobile(root) {
   const viewport = root.querySelector('.mobile-escalator');
   const settings = {
     scale: 1, near: 0, perspective: 850, introStairsY: 100, stepH: 100,
-    tread: 145, recess: 130, speed: .2, autoPlay: true,
+    tread: 145, recess: 130,
   };
   viewport.style.setProperty('--shaft-perspective', settings.perspective);
   viewport.style.setProperty('--tread-depth', String(settings.tread));
@@ -3493,7 +3479,7 @@ desktopTemplate = () => `
   `;
 
 const SCREEN_COLORS = CASE_COVERS.map(() => '#C4C4C4');
-const escalator = { introStairsY: 135.5, separateTreadColor: false, treadColor: '#D0D0D0', yellowBlend: 'normal', stepColor: '#F0F0F0', autoPlay: true, scrollDots: false, pageTheme: 1, ribs: 2, ribStrength: .1, stepH: 100, speed: .8, tread: 640, recess: 648, perspective: 1410, scale: 1.18, near: -60 };
+const escalator = { introStairsY: 135.5, separateTreadColor: false, treadColor: '#D0D0D0', yellowBlend: 'normal', stepColor: '#F0F0F0', scrollDots: false, pageTheme: 1, ribs: 2, ribStrength: .1, stepH: 100, tread: 640, recess: 648, perspective: 1410, scale: 1.18, near: -60 };
 
 const RIB_PRESETS = [
   {name:'01 · Гладкий', desc:'Без канавок — для сравнения', pitch:8, dark:0, light:0},
@@ -3887,13 +3873,6 @@ function mountEscalatorControls() {
   addSlider('Выраженность рёбер', 'ribStrength', 0, 1, .05, n => Math.round(n * 100) + '%');
   const movement = document.createElement('fieldset');
   movement.innerHTML = '<legend>2. Движение</legend>'; panel.append(movement);
-  const autoLabel = document.createElement('label');
-  autoLabel.className = 'rib-option';
-  const autoInput = document.createElement('input');
-  autoInput.type = 'checkbox'; autoInput.checked = escalator.autoPlay;
-  autoInput.addEventListener('change', () => { escalator.autoPlay = autoInput.checked; });
-  autoLabel.append(autoInput, document.createTextNode('Автоматическое движение'));
-  movement.append(autoLabel);
   const dotsLabel = document.createElement('label');
   dotsLabel.className = 'rib-option';
   const dotsToggle = document.createElement('input');
@@ -3903,8 +3882,6 @@ function mountEscalatorControls() {
   dotsLabel.append(dotsToggle, document.createTextNode('Белые точки при прокрутке'));
   movement.append(dotsLabel);
 
-  addSlider('Скорость', 'speed', 0, 3, .05, n => n === 0 ? 'Пауза' : n.toFixed(2) + '×');
-  movement.append(section.lastElementChild);
   const geometry = document.createElement('fieldset');
   geometry.innerHTML = '<legend>3. Геометрия и перспектива</legend>'; panel.append(geometry);
   for (const [label, key, min, max, step, suffix] of [
