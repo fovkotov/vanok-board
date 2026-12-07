@@ -2350,10 +2350,11 @@ function mountThumbFlights(root) {
       const rig = cover.closest('.step-rig');
       const tread = rig.querySelector('.step-tread');
       const lowerTread = rig.parentElement.nextElementSibling?.querySelector('.step-tread');
+      if (!lowerTread) return;
       const entry = { cover, plane, tiles, target, rig, tread, lowerTread, cards: [] };
       targets.set(cover, entry);
       targets.set(target, entry);
-      if (lowerTread && !reducedMotion.matches) {
+      if (!reducedMotion.matches) {
         targets.set(rig, entry);
         rig.dataset.thumbTakeoff = '';
       }
@@ -2612,11 +2613,18 @@ function mountCaseCovers(root, tapOnly = false) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting && portfolioLoader.hidden) {
       loadCoverImages(entry.target);
+      if (!tapOnly) {
+        const nextCover = covers[covers.indexOf(entry.target) + 1];
+        if (nextCover) loadCoverImages(nextCover);
+      }
       observer.unobserve(entry.target);
     }
   }, { rootMargin: '150% 0px' });
   const watchImages = () => {
-    covers.forEach((cover, index) => index < 2 ? loadCoverImages(cover) : observer.observe(cover));
+    covers.forEach((cover, index) => {
+      if (index < 2) loadCoverImages(cover);
+      if (index >= 2 || !tapOnly) observer.observe(cover);
+    });
   };
   if (portfolioLoader.hidden) watchImages();
   else addEventListener('portfolio-revealed', watchImages, { once: true });
@@ -2704,7 +2712,7 @@ const mobileTemplate = () => `
   <div class="reel mobile-reel">
     <div class="escalator mobile-escalator">
       <div class="escalator-stage">
-        <div class="escalator-track">${MOBILE_CASES}${terminalTread}</div>
+        <div class="escalator-track">${MOBILE_CASES}</div>
       </div>
       <section class="signoff" aria-label="Leave a stamp">
         <iframe class="stamp-teaser" data-src="stub.html?embed=stamps&amp;surface=signoff&amp;layout=mobile&amp;v=signature-overlay" title="Sign Here — печати из тизера" loading="lazy"></iframe>
