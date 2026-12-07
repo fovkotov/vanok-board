@@ -2733,6 +2733,14 @@ function wheelScrollsPage(event) {
 }
 
 function paintTreadRibs(svg, count, taper, projectedHeight) {
+  const relief = Math.min(1, Math.max(0, (projectedHeight - 10) / 58));
+  svg.style.opacity = String(relief * relief * (3 - 2 * relief));
+  if (!relief) return;
+  // At normal desktop widths this rounds each rib endpoint by less than a pixel.
+  taper = Math.round(taper * 2048) / 2048;
+  const geometryKey = count + ':' + taper;
+  if (svg.ribGeometryKey === geometryKey) return;
+  svg.ribGeometryKey = geometryKey;
   const scale = 10000;
   const pitch = scale / count;
   const farX = x => Math.round(scale / 2 + (x - scale / 2) * (1 - taper));
@@ -2748,8 +2756,6 @@ function paintTreadRibs(svg, count, taper, projectedHeight) {
     grooves.push(`M${Math.round(crest)} 0H${Math.round(edge)}L${farX(edge)} 100H${farX(crest)}Z`);
     ridges.push(`M${Math.round(x)} 0H${Math.round(crest)}L${farX(crest)} 100H${farX(x)}Z`);
   }
-  const relief = Math.min(1, Math.max(0, (projectedHeight - 10) / 58));
-  svg.style.opacity = String(relief * relief * (3 - 2 * relief));
   svg.firstElementChild.setAttribute('d', grooves.join(''));
   svg.lastElementChild.setAttribute('d', ridges.join(''));
 }
@@ -3208,9 +3214,23 @@ function mountEscalator(root, settings, mobile = false) {
     for (const [index, { rig, riser, tread, ribs, depth, offset, rise }] of geometry.entries()) {
       if (!rig) continue;
       const faceDepth = near + trackDepth + depth;
-      const display = faceDepth >= perspective * .95 ? 'none' : '';
+      const behindCamera = faceDepth >= perspective * .95;
+      let offscreen = false;
+      if (!mobile && !behindCamera) {
+        // Leave a viewport of overscan for thumbnails crossing the tread edge.
+        const w = 1 - faceDepth / perspective;
+        const top = stageY + zoom * (offset - y - stageY) - perspectiveY;
+        const treadEdge = perspectiveY + top / (w + treadLength / perspective);
+        const faceTop = perspectiveY + top / w;
+        const faceBottom = perspectiveY + (top + zoom * rise) / w;
+        offscreen = Math.min(treadEdge, faceTop) > viewH * 2
+          || Math.max(treadEdge, faceBottom) < -viewH;
+      }
+      const visibility = offscreen ? 'hidden' : '';
+      if (rig.style.visibility !== visibility) rig.style.visibility = visibility;
+      const display = behindCamera ? 'none' : '';
       if (rig.style.display !== display) rig.style.display = display;
-      if (tread && !display) {
+      if (tread && !display && !offscreen) {
         // Project the tread between its own riser and the preceding riser.
         const worldY = stageY + zoom * (offset - y - stageY);
         const w = 1 - faceDepth / perspective;
