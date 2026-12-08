@@ -1519,18 +1519,6 @@
   .case-cover-caption { max-width: none !important; font-weight: 400; text-shadow: none !important; }
 
   .case-cover [data-work-kind] { isolation: isolate; }
-  .case-cover[data-thumb-entrance="waiting"] [data-work-kind] {
-    visibility: hidden;
-  }
-  .step-thumb-flight {
-    position: absolute;
-    top: 0;
-    left: calc(50% - var(--riser-w) / 2);
-    width: var(--riser-w);
-    height: var(--step-h);
-    transform-style: preserve-3d;
-    pointer-events: none;
-  }
   .reel .escalator .case.terminal-tread { height: 0; }
   .escalator[data-flat-perspective] { perspective: none; }
   [data-flat-perspective] :is(.escalator-stage, .escalator-track, .step-rig) {
@@ -1539,13 +1527,6 @@
   }
   [data-flat-perspective] :is(.step-riser, .step-tread) { transform-origin: center top; }
   [data-flat-perspective] .step-nose { display: none; }
-  .step-thumb-rest { z-index: 1; }
-  .step-thumb-flight img, .step-tread .step-thumb-rest {
-    position: absolute;
-    top: 0;
-    left: 0;
-    object-fit: contain;
-  }
   .case-cover [data-work-kind] > * { transition: translate 160ms ease-out; }
   .case:not(.mobile-case) .case-cover [data-thumb-active] > * { translate: 0 -8px; }
   .case:not(.mobile-case) :is(.case-cover-plane, .case-caption-layer)::after {
@@ -1584,8 +1565,6 @@
     animation: case-vinyl-spin 7s linear infinite;
   }
   @media (prefers-reduced-motion: reduce) {
-    .case-cover[data-thumb-entrance="waiting"] [data-work-kind] { visibility: visible; }
-    .step-thumb-flight { display: none; }
     .case-cover .case-hover-art.case-hover-vinyl { animation: none; }
     .case-cover [data-work-kind] > * { transition: none; }
   }
@@ -2138,8 +2117,6 @@ function mountMobileThumbRail(rail, thumbs, select) {
     drag = null;
   };
   const onClick = event => {
-    if (rail.closest('[data-thumb-entrance="waiting"]') &&
-        !matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const thumb = event.target.closest('[data-rail-slot]');
     if (dragged && event.detail !== 0) return;
     const bounds = rail.getBoundingClientRect();
@@ -2175,207 +2152,9 @@ function mountMobileThumbRail(rail, thumbs, select) {
   };
 }
 
-function mountThumbFlights(root) {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const cases = [];
-  const targets = new WeakMap();
-
-  function stage(entry) {
-    if (entry.layer || entry.arrived || reducedMotion.matches) return;
-    const { cover, plane, rig, tread, lowerTread, tiles } = entry;
-    const planeBox = plane.getBoundingClientRect();
-    const width = cover.clientWidth;
-    const surface = lowerTread || tread;
-    const depth = surface.offsetHeight;
-    if (!planeBox.width || !width || !depth) return;
-
-    // The following tread's far edge meets the bottom of this case's riser.
-    const surfaceY = lowerTread ? cover.clientHeight : 0;
-    const surfaceDepth = lowerTread ? depth : 0;
-    const scale = width / planeBox.width;
-    const layer = document.createElement('div');
-    layer.className = 'step-thumb-flight';
-    layer.setAttribute('aria-hidden', 'true');
-    const cards = [];
-    for (const tile of tiles) {
-      const img = tile.querySelector('img');
-      const src = img?.getAttribute('src') || img?.dataset.src;
-      const bounds = tile.getBoundingClientRect();
-      // Leave clipped rail items in the rail until the visible cards have landed.
-      if (!src || bounds.left < planeBox.left - 1 || bounds.right > planeBox.right + 1) continue;
-      cards.push({
-        src, fit: img.style.objectFit,
-        width: bounds.width * scale, height: bounds.height * scale,
-        x: (bounds.left + bounds.width / 2 - planeBox.left) * scale,
-        y: (bounds.top + bounds.height / 2 - planeBox.top) * scale,
-      });
-    }
-    for (const card of cards) {
-      const img = new Image();
-      img.alt = '';
-      img.decoding = 'async';
-      img.src = card.src;
-      const restScale = .84;
-      const angle = (Math.random() - .5) * 32;
-      const jitter = (Math.random() - .5) * Math.min(width * .13, card.width * .9);
-      const margin = Math.min(width / 2, Math.hypot(card.width, card.height) * restScale / 2);
-      const center = width / 2 + (card.x - width / 2) * .9 + jitter;
-      const x = Math.max(margin, Math.min(width - margin, center)) - card.width / 2;
-      const edgeInset = Math.min(.38, Math.hypot(card.width, card.height) * restScale / (2 * depth));
-      const fromEdge = depth * (edgeInset + Math.random() * (1 - 2 * edgeInset));
-      const z = surfaceDepth - fromEdge;
-      card.cornerY = surfaceY;
-      card.cornerZ = lowerTread ? 0 : surfaceDepth;
-      card.rest = `translate3d(${x}px, ${surfaceY - card.height / 2 - 1}px, ${z}px) rotateX(-90deg) rotateZ(${angle}deg) scale(${restScale})`;
-      img.style.width = `${card.width}px`;
-      img.style.height = `${card.height}px`;
-      if (card.fit) img.style.objectFit = card.fit;
-      img.className = 'step-thumb-rest';
-      img.style.transform = `translate(${x}px, ${fromEdge - card.height / 2}px) rotate(${angle}deg) scale(${restScale})`;
-      card.img = img;
-      surface.append(img);
-    }
-    entry.cards = cards;
-    entry.layer = layer;
-    rig.append(layer);
-  }
-
-  function finish(entry) {
-    delete entry.cover.dataset.thumbEntrance;
-    entry.layer?.remove();
-    entry.layer = null;
-    for (const { img, flight, animation, restFade } of entry.cards) {
-      animation?.cancel();
-      restFade?.cancel();
-      flight?.remove();
-      img.remove();
-    }
-    entry.cards = [];
-  }
-
-  async function launch(entry) {
-    if (entry.arrived) return;
-    stage(entry);
-    entry.arrived = true;
-    if (!entry.layer || reducedMotion.matches) {
-      finish(entry);
-      return;
-    }
-
-    // WebKit can deliver the visibility notification before the copies decode.
-    await Promise.race([
-      Promise.allSettled(entry.cards.map(card => card.img.decode())),
-      new Promise(resolve => setTimeout(resolve, 180)),
-    ]);
-    if (!entry.layer?.isConnected) return;
-    const animations = [];
-    for (const [index, card] of entry.cards.entries()) {
-      if (!card.img.complete || !card.img.naturalWidth) {
-        card.img.hidden = true;
-        continue;
-      }
-      const flight = card.img.cloneNode();
-      flight.classList.remove('step-thumb-rest');
-      flight.style.transform = card.rest;
-      entry.layer.append(flight);
-      const x = card.x - card.width / 2;
-      const y = card.y - card.height / 2;
-      const halfHeight = card.height / 2;
-      const corner = (turn, depth, scale) => {
-        const radians = turn * Math.PI / 180;
-        const centerY = card.cornerY - halfHeight * scale * Math.cos(radians);
-        const centerZ = card.cornerZ + depth + halfHeight * scale * Math.sin(radians);
-        return `translate3d(${x}px, ${centerY - halfHeight - 1}px, ${centerZ}px) rotateX(-${turn}deg) rotateZ(0deg) scale(${scale})`;
-      };
-      const delay = index * 24;
-      const duration = 800;
-      // Use the same position during handoff, then slide along both faces.
-      card.restFade = card.img.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 96, delay, fill: 'both',
-      });
-      const animation = flight.animate([
-        { transform: card.rest, opacity: 0 },
-        { transform: card.rest, opacity: 1, offset: .12, easing: 'ease-in' },
-        { transform: corner(90, 2, .84), offset: .47, easing: 'linear' },
-        { transform: corner(45, 2, .92), offset: .6, easing: 'linear' },
-        { transform: corner(0, 2, 1), offset: .73, easing: 'ease-out' },
-        { transform: `translate3d(${x}px, ${y}px, 2px) rotateX(0deg) rotateZ(0deg) scale(1)`, opacity: 1 },
-      ], { duration, delay, fill: 'both' });
-      card.flight = flight;
-      card.animation = animation;
-      animations.push(animation.finished.catch(() => {}));
-    }
-    if (animations.length) Promise.all(animations).then(() => finish(entry));
-    else finish(entry);
-  }
-
-  const staging = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      const entry = targets.get(target);
-      stage(entry);
-      if (entry.layer || entry.arrived) staging.unobserve(target);
-    }
-  }, { rootMargin: '55% 0px' });
-  const launches = new IntersectionObserver(entries => {
-    for (const { target, intersectionRatio } of entries) {
-      const entry = targets.get(target);
-      if (intersectionRatio < .35) continue;
-      launches.unobserve(target);
-      staging.unobserve(entry.cover);
-      launch(entry);
-    }
-  }, { threshold: .35, rootMargin: '0px 0px -7% 0px' });
-
-  function watch() {
-    if (reducedMotion.matches) {
-      cases.forEach(finish);
-      return;
-    }
-    for (const entry of cases) {
-      staging.observe(entry.cover);
-      if (!entry.lowerTread) launches.observe(entry.target);
-    }
-  }
-  function launchFromTread(event) {
-    const entry = targets.get(event.target);
-    staging.unobserve(entry.cover);
-    launch(entry);
-  }
-
-  root.addEventListener('escalator-moved', watch, { once: true });
-  root.addEventListener('escalator-tread-visible', launchFromTread);
-  return {
-    add(cover, plane, tiles, target) {
-      const rig = cover.closest('.step-rig');
-      const tread = rig.querySelector('.step-tread');
-      const lowerTread = rig.parentElement.nextElementSibling?.querySelector('.step-tread');
-      if (!lowerTread) return;
-      const entry = { cover, plane, tiles, target, rig, tread, lowerTread, cards: [] };
-      targets.set(cover, entry);
-      targets.set(target, entry);
-      if (!reducedMotion.matches) {
-        targets.set(rig, entry);
-        rig.dataset.thumbTakeoff = '';
-      }
-      cases.push(entry);
-      cover.dataset.thumbEntrance = 'waiting';
-    },
-    stop() {
-      root.removeEventListener('escalator-moved', watch);
-      root.removeEventListener('escalator-tread-visible', launchFromTread);
-      for (const { rig } of cases) delete rig.dataset.thumbTakeoff;
-      staging.disconnect();
-      launches.disconnect();
-      cases.forEach(finish);
-    },
-  };
-}
-
 function mountCaseCovers(root, tapOnly = false) {
   const covers = [...root.querySelectorAll('.case-cover')];
   const hoverTargets = [];
-  const flights = staticSafari ? null : mountThumbFlights(root);
   const stopRails = [];
   const kaikVideo = tapOnly ? null : root.querySelector('[data-case="kaik"] .case-cover-background video[data-src]');
   const kaikCover = kaikVideo?.closest('.case-cover');
@@ -2399,7 +2178,6 @@ function mountCaseCovers(root, tapOnly = false) {
     const thumbs = [...plane.querySelectorAll('[data-preview], [data-preview-group]')];
     const tileFor = thumb => thumb?.closest('[data-work-kind]');
     const rail = tapOnly ? plane.querySelector('.mobile-thumb-scroll') : null;
-    const entranceTarget = rail || tileFor(thumbs[Math.floor(thumbs.length / 2)]);
     const showVideo = preparePreviewVideos(plane, false);
     let active = null;
     let stopVideo = null;
@@ -2514,7 +2292,6 @@ function mountCaseCovers(root, tapOnly = false) {
     } else {
       for (const thumb of thumbs) thumb.addEventListener('click', () => entry.show(thumb));
     }
-    if (entranceTarget) flights?.add(cover, plane, [...new Set(thumbs.map(tileFor).filter(Boolean))], entranceTarget);
     cover.addEventListener('click', event => {
       if (!event.target.closest('.mobile-thumb-scroll, [data-preview], [data-preview-group]')) {
         if (tapOnly) clearHover();
@@ -2530,7 +2307,6 @@ function mountCaseCovers(root, tapOnly = false) {
     const middle = coverBounds.top + coverBounds.height / 2;
     for (const thumb of thumbs) {
       const tile = thumb.closest('[data-work-kind]') || thumb;
-      if (tile.closest('[data-thumb-entrance="waiting"]') && !matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
       const bounds = tile.getBoundingClientRect();
       if (!bounds.width || !bounds.height) continue;
       const {left, right, top, bottom} = bounds;
@@ -2630,7 +2406,6 @@ function mountCaseCovers(root, tapOnly = false) {
   else addEventListener('portfolio-revealed', watchImages, { once: true });
   return () => {
     stopRails.forEach(stop => stop());
-    flights?.stop();
     kaikVideoVisible = false;
     kaikVideo?.pause();
     for (const entry of hoverTargets) entry.hide();
@@ -2848,7 +2623,6 @@ function mountEscalator(root, settings, mobile = false) {
   let coasting = false;
   let firstCaseY = Infinity;
   let snapPoints = [];
-  let hasMoved = false;
   let mobileSignoffTop = 0;
   let mobileTrackEnd = null;
   let signoffModalOpen = false;
@@ -3003,10 +2777,6 @@ function mountEscalator(root, settings, mobile = false) {
     const next = Math.min(max, Math.max(min, y + dy));
     const applied = next - y;
     y = next;
-    if (dy && applied && !hasMoved) {
-      hasMoved = true;
-      root.dispatchEvent(new Event('escalator-moved'));
-    }
     return applied;
   }
 
@@ -3210,7 +2980,6 @@ function mountEscalator(root, settings, mobile = false) {
       }
     }
     firstCaseY = snapPoints[0] ?? Infinity;
-    const thumbTakeoffY = viewH * (mobile ? .77 : .9);
     // Exclude surfaces before they reach the perspective plane and can flip across the viewport.
     const treadLength = settings.tread * unit;
     for (const [index, { rig, riser, tread, ribs, depth, offset, rise }] of geometry.entries()) {
@@ -3264,15 +3033,6 @@ function mountEscalator(root, settings, mobile = false) {
           }
         }
       }
-      if (!hasMoved || display || !rig.hasAttribute('data-thumb-takeoff')) continue;
-
-      const treadDepth = faceDepth + settings.tread * unit * .42;
-      if (treadDepth >= perspective * .95) continue;
-      const treadY = stageY + zoom * (offset + rise - y - stageY);
-      const screenY = perspectiveY + (treadY - perspectiveY) * perspective / (perspective - treadDepth);
-      if (screenY > thumbTakeoffY) continue;
-      delete rig.dataset.thumbTakeoff;
-      rig.dispatchEvent(new Event('escalator-tread-visible', { bubbles: true }));
     }
     // Use the same projection as the track to place the signoff without a DOM read.
     const lastStep = geometry.at(-1);
